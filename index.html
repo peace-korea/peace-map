@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>평화·역사 현장 지도</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <style>
+    :root {
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #94a3b8;
+      --border-color: #e2e8f0;
+      --primary: #0f172a;
+      --accent-indigo: #4f46e5;
+      --accent-indigo-hover: #4338ca;
+      --accent-indigo-bg: #eef2ff;
+      --accent-indigo-border: #c7d2fe;
+      --status-green: #047857;
+      --status-green-bg: #d1fae5;
+      --shadow-lg: 0 10px 25px -5px rgba(15, 23, 42, 0.14), 0 4px 10px -4px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; width: 100%; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", sans-serif; color: var(--text-main); background: #eef2f6; }
+
+    /* 상단 헤더 */
+    .app-header {
+      position: fixed; top: 0; left: 0; right: 0; height: 58px;
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-color);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 14px; z-index: 1000;
+    }
+    .header-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .menu-btn {
+      height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--border-color);
+      background: #fff; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 13px; font-weight: 700; color: var(--text-main); flex-shrink: 0;
+    }
+    .menu-btn:hover { background: var(--bg-subtle); }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 10px; background: var(--primary); color: #fff;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .brand-text { min-width: 0; }
+    .brand-title { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 11px; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .btn-report {
+      background: var(--primary); color: #fff; border: none; border-radius: 10px;
+      padding: 8px 13px; font-size: 13px; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; gap: 5px;
+    }
+    .btn-report:hover { opacity: 0.92; }
+    .btn-admin {
+      background: #fff; color: var(--text-main); border: 1px solid var(--border-color);
+      border-radius: 10px; padding: 8px 12px; font-size: 13px; font-weight: 600; cursor: pointer;
+      display: flex; align-items: center; gap: 5px;
+    }
+    .btn-admin:hover { background: var(--bg-subtle); }
+
+    /* 지도 영역 */
+    #map {
+      position: fixed; top: 58px; left: 0; right: 0; bottom: 0; z-index: 1;
+    }
+
+    /* 커스텀 누끼 이미지 마커 스타일 */
+    .custom-img-pin {
+      background: transparent;
+      border: none;
+    }
+    .img-marker-wrap {
+      position: relative;
+      width: 44px;
+      height: 58px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      transition: transform 0.16s ease;
+    }
+    .img-marker-wrap:hover {
+      transform: scale(1.12) translateY(-3px);
+      z-index: 999 !important;
+    }
+    .img-marker-wrap img {
+      width: 42px;
+      height: 50px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 1.8px #ffffff) drop-shadow(0 0 1.8px #ffffff) drop-shadow(0 3px 5px rgba(15, 23, 42, 0.38));
+      pointer-events: none;
+    }
+    .img-marker-pointer {
+      width: 0;
+      height: 0;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 8px solid #7c3aed;
+      margin-top: -2px;
+      filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.25));
+    }
+
+    /* 좌측 목록 사이드바 */
+    .sidebar {
+      position: fixed; top: 58px; left: 0; bottom: 0; width: 350px; max-width: 86vw;
+      background: #fff; border-right: 1px solid var(--border-color);
+      z-index: 900; display: flex; flex-direction: column;
+      transform: translateX(0); transition: transform 0.25s ease;
+      box-shadow: 4px 0 20px rgba(15, 23, 42, 0.06);
+    }
+    .sidebar.closed { transform: translateX(-102%); }
+    .sidebar-head {
+      padding: 14px 16px 12px; border-bottom: 1px solid var(--border-color); background: #fff;
+    }
+    .sidebar-title-row {
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;
+    }
+    .sidebar-title { font-size: 15px; font-weight: 800; }
+    .sidebar-close {
+      background: none; border: none; font-size: 20px; color: var(--text-sub); cursor: pointer; padding: 2px 6px;
+    }
+    .search-input {
+      width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border-color);
+      background: var(--bg-subtle); font-size: 13px; outline: none; margin-bottom: 10px;
+    }
+    .search-input:focus { border-color: var(--primary); background: #fff; }
+
+    .era-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; max-height: 150px; overflow-y: auto; }
+    .era-chip {
+      display: flex; align-items: center; justify-content: space-between; gap: 4px;
+      padding: 7px 10px; border-radius: 999px; border: 1px solid var(--border-color);
+      background: #fff; font-size: 12px; font-weight: 700; color: var(--text-main); cursor: pointer;
+      min-width: 0;
+    }
+    .era-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .era-chip-label { display: flex; align-items: center; gap: 6px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .era-count { font-size: 11px; opacity: 0.75; flex-shrink: 0; }
+
+    .sub-filter-row {
+      display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--text-sub); margin-bottom: 10px;
+    }
+    .check-label { display: flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; }
+    .sync-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 7px 11px; border-radius: 9px; background: #ecfdf5; border: 1px solid #a7f3d0;
+      font-size: 11.5px; font-weight: 600; color: #065f46;
+    }
+    .sync-bar.offline { background: #f8fafc; border-color: #e2e8f0; color: #475569; }
+    .sync-refresh {
+      background: none; border: none; color: inherit; font-weight: 800; text-decoration: underline; cursor: pointer; font-size: 11.5px;
+    }
+
+    .place-list {
+      flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; background: #f8fafc;
+    }
+    .place-card {
+      background: #fff; border: 1px solid var(--border-color); border-radius: 14px; padding: 13px;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .place-card:hover, .place-card.selected { border-color: var(--primary); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08); }
+    .card-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-bottom: 7px; }
+    .badge {
+      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+    }
+    .badge-status { background: #f1f5f9; color: #334155; }
+    .badge-status.done { background: var(--status-green-bg); color: var(--status-green); }
+    .badge-media { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+    .card-title { font-size: 14.5px; font-weight: 800; margin-bottom: 3px; line-height: 1.35; }
+    .card-addr { font-size: 12px; color: var(--text-sub); margin-bottom: 6px; }
+    .card-desc {
+      font-size: 12.5px; color: #334155; line-height: 1.45;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+
+    /* 하단 장소 상세 카드 */
+    .detail-sheet {
+      position: fixed; left: 366px; bottom: 18px; width: 410px; max-width: calc(100vw - 24px);
+      max-height: calc(100vh - 82px); overflow-y: auto;
+      background: #fff; border-radius: 18px; border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-lg); padding: 18px; z-index: 950;
+      display: none; transition: left 0.25s ease;
+    }
+    .sidebar.closed ~ .detail-sheet { left: 16px; }
+    .detail-sheet.open { display: block; }
+    .detail-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .detail-close {
+      background: none; border: none; width: 30px; height: 30px; border-radius: 50%;
+      font-size: 18px; color: var(--text-muted); cursor: pointer; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .detail-close:hover { background: #f1f5f9; color: var(--text-main); }
+    .detail-title { font-size: 18px; font-weight: 800; line-height: 1.35; margin-bottom: 4px; }
+    .detail-addr { font-size: 13px; color: var(--text-sub); margin-bottom: 2px; }
+    .detail-coords { font-size: 11.5px; color: var(--text-muted); font-family: monospace; margin-bottom: 12px; }
+    .detail-desc { font-size: 13.5px; line-height: 1.6; color: #1e293b; white-space: pre-line; margin-bottom: 14px; }
+
+    /* H열 미디어(유튜브/사진) 뷰어 영역 */
+    .media-section {
+      margin-bottom: 14px; padding-top: 12px; border-top: 1px solid var(--border-color);
+    }
+    .media-section-title {
+      font-size: 12px; font-weight: 800; color: var(--text-sub); margin-bottom: 8px;
+      display: flex; align-items: center; gap: 5px;
+    }
+    .media-grid { display: flex; flex-direction: column; gap: 10px; }
+    .yt-wrap { display: flex; flex-direction: column; gap: 6px; }
+    .yt-box {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px;
+      overflow: hidden; background: #000; border: 1px solid var(--border-color); cursor: pointer;
+    }
+    .yt-box img { width: 100%; height: 100%; object-fit: cover; opacity: 0.9; transition: transform 0.2s; }
+    .yt-box:hover img { transform: scale(1.03); }
+    .yt-play-btn {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 54px; height: 38px; border-radius: 10px; background: rgba(220, 38, 38, 0.94);
+      display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+    }
+    .yt-play-btn::after {
+      content: ""; border-style: solid; border-width: 8px 0 8px 14px;
+      border-color: transparent transparent transparent #fff; margin-left: 3px;
+    }
+    .yt-badge {
+      position: absolute; bottom: 8px; left: 8px; background: rgba(15, 23, 42, 0.8);
+      color: #fff; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px;
+    }
+    .yt-box iframe { width: 100%; height: 100%; border: 0; }
+
+    .photo-box {
+      position: relative; width: 100%; border-radius: 12px; overflow: hidden;
+      border: 1px solid var(--border-color); background: #f8fafc; cursor: zoom-in;
+    }
+    .photo-box img { width: 100%; max-height: 230px; object-fit: cover; display: block; }
+    .photo-zoom-hint {
+      position: absolute; bottom: 8px; right: 8px; background: rgba(15, 23, 42, 0.75);
+      color: #fff; font-size: 11px; padding: 3px 8px; border-radius: 6px;
+    }
+    .ext-link-btn {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 12px; border-radius: 9px; border: 1px solid var(--border-color);
+      background: #f8fafc; color: var(--text-main); text-decoration: none; font-size: 12px; font-weight: 700;
+    }
+    .ext-link-btn:hover { background: #f1f5f9; }
+
+    .detail-ref {
+      font-size: 11.5px; color: var(--text-sub); padding-top: 10px; border-top: 1px solid var(--border-color);
+      margin-bottom: 12px; line-height: 1.45;
+    }
+    .nav-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .nav-btn {
+      text-align: center; text-decoration: none; padding: 9px 6px; border-radius: 10px;
+      font-size: 12px; font-weight: 800; display: block;
+    }
+    .nav-kakao { background: #fee500; color: #191919; }
+    .nav-naver { background: #03c75a; color: #fff; }
+    .nav-google { background: #1e293b; color: #fff; }
+
+    /* 우측 하단 지도 종류 전환 */
+    .layer-switcher {
+      position: fixed; right: 16px; bottom: 22px; z-index: 850;
+      background: #fff; padding: 4px; border-radius: 12px; border: 1px solid var(--border-color);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12); display: flex; gap: 4px;
+    }
+    .layer-btn {
+      border: none; background: transparent; padding: 7px 11px; border-radius: 9px;
+      font-size: 12px; font-weight: 700; color: var(--text-sub); cursor: pointer;
+    }
+    .layer-btn.active { background: var(--primary); color: #fff; }
+
+    /* 모달 공통 */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 2000;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff; width: 100%; max-width: 500px; border-radius: 20px;
+      padding: 24px; box-shadow: var(--shadow-lg); max-height: 90vh; overflow-y: auto;
+    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .modal-title { font-size: 18px; font-weight: 800; color: var(--text-main); }
+    .form-group { margin-bottom: 13px; }
+    .form-label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; color: var(--text-main); }
+    .form-input, .form-select, .form-textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-color);
+      font-size: 13.5px; font-family: inherit;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus { outline: none; border-color: var(--accent-indigo); }
+    .form-textarea { min-height: 76px; resize: vertical; }
+    .btn-full {
+      width: 100%; padding: 11px; border-radius: 11px; border: none;
+      background: var(--primary); color: #fff; font-size: 13.5px; font-weight: 700; cursor: pointer;
+    }
+    .btn-full:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-form-link {
+      display: block; width: 100%; text-align: center; text-decoration: none;
+      padding: 11px; border-radius: 11px; background: var(--accent-indigo); color: #fff;
+      font-size: 13.5px; font-weight: 700; margin-bottom: 12px;
+    }
+    .btn-form-link:hover { background: var(--accent-indigo-hover); }
+
+    /* 관리자 도구 UI */
+    .admin-underline-tabs {
+      display: flex; gap: 22px; border-bottom: 1px solid var(--border-color);
+      margin-bottom: 18px; padding-left: 2px;
+    }
+    .admin-u-tab {
+      background: none; border: none; padding: 10px 4px 12px; font-size: 13.5px; font-weight: 700;
+      color: var(--text-sub); cursor: pointer; position: relative;
+    }
+    .admin-u-tab.active { color: var(--text-main); }
+    .admin-u-tab.active::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -1px;
+      height: 2.5px; background: var(--text-main); border-radius: 2px;
+    }
+
+    .coord-toggle-card {
+      background: var(--accent-indigo-bg);
+      border: 1px solid var(--accent-indigo-border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .coord-toggle-title { font-size: 14.5px; font-weight: 800; color: var(--text-main); margin-bottom: 4px; }
+    .coord-toggle-desc { font-size: 12px; color: var(--accent-indigo-hover); line-height: 1.45; }
+    .btn-mode-toggle {
+      background: var(--accent-indigo); color: #fff; border: none;
+      padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: background 0.15s;
+    }
+    .btn-mode-toggle:hover { background: var(--accent-indigo-hover); }
+    .btn-mode-toggle.active { background: #dc2626; }
+
+    .coord-result-card {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+    .coord-info-row {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 13px; margin-bottom: 10px; gap: 10px;
+    }
+    .coord-info-row:last-of-type { margin-bottom: 14px; }
+    .coord-info-label { color: var(--text-sub); font-weight: 600; flex-shrink: 0; }
+    .coord-info-val { color: var(--text-main); font-weight: 700; text-align: right; word-break: keep-all; }
+    .coord-info-val.indigo { color: var(--accent-indigo); font-family: monospace; font-size: 13.5px; }
+
+    .coord-copy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn-copy-outline {
+      background: #fff; color: var(--text-main); border: 1px solid #cbd5e1;
+      padding: 11px 10px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .btn-copy-outline:hover { background: #f1f5f9; }
+    .btn-copy-indigo {
+      background: var(--accent-indigo); color: #fff; border: none;
+      padding: 11px 10px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .btn-copy-indigo:hover { background: var(--accent-indigo-hover); }
+
+    .sheet-status-card {
+      background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 14px;
+      padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 16px;
+    }
+    .sheet-status-card.offline { background: #f8fafc; border-color: #e2e8f0; }
+    .sheet-status-text { font-size: 13.5px; font-weight: 800; color: #047857; }
+    .sheet-status-card.offline .sheet-status-text { color: #475569; }
+    .btn-sheet-refresh {
+      background: #ffffff; color: var(--text-main); border: 1px solid #cbd5e1;
+      border-radius: 9px; padding: 8px 13px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .btn-sheet-refresh:hover { background: #f1f5f9; }
+
+    .url-input-row { display: flex; align-items: center; gap: 8px; }
+    .btn-dark-inline {
+      background: #1e293b; color: #ffffff; border: none; border-radius: 10px;
+      padding: 10px 16px; font-size: 13px; font-weight: 700; cursor: pointer;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .btn-dark-inline:hover { background: #0f172a; }
+
+    .header-spec-card {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;
+      padding: 13px 15px; margin-bottom: 16px;
+    }
+    .header-spec-title { font-size: 12px; font-weight: 800; color: #475569; margin-bottom: 5px; }
+    .header-spec-cols { font-size: 12.5px; color: #334155; line-height: 1.55; }
+    .form-help-text { font-size: 11.5px; color: #64748b; margin-top: 6px; line-height: 1.45; }
+
+    .admin-modal-footer {
+      display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding-top: 6px;
+    }
+    .btn-footer-close {
+      background: none; border: none; color: var(--text-sub);
+      padding: 10px 14px; font-size: 13.5px; font-weight: 700; cursor: pointer; border-radius: 10px;
+    }
+    .btn-footer-close:hover { background: #f1f5f9; color: var(--text-main); }
+    .btn-footer-save {
+      background: var(--primary); color: #fff; border: none;
+      padding: 10px 18px; border-radius: 11px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+    }
+    .btn-footer-save:hover { opacity: 0.92; }
+
+    /* 사진 전체화면 라이트박스 */
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.9); z-index: 3000;
+      display: none; align-items: center; justify-content: center; padding: 16px; cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 96vw; max-height: 92vh; border-radius: 10px; object-fit: contain; }
+    .lightbox-close {
+      position: fixed; top: 16px; right: 16px; width: 38px; height: 38px; border-radius: 50%;
+      background: rgba(255,255,255,0.2); color: #fff; border: none; font-size: 22px; cursor: pointer;
+    }
+
+    /* 지도 위 좌표 수정 모드 상단 플로팅 바 */
+    .coord-banner {
+      position: fixed; top: 68px; left: 50%; transform: translateX(-50%); z-index: 960;
+      background: #0f172a; color: #fff; padding: 10px 14px; border-radius: 14px;
+      box-shadow: var(--shadow-lg); display: none; align-items: center; gap: 8px;
+      font-size: 12.5px; max-width: calc(100vw - 24px); flex-wrap: wrap; justify-content: center;
+    }
+    .coord-banner.open { display: flex; }
+    .banner-search-wrap {
+      display: flex; align-items: center; gap: 4px; background: #1e293b;
+      padding: 3px 4px 3px 8px; border-radius: 8px; border: 1px solid #334155;
+    }
+    .banner-search-input {
+      background: transparent; border: none; color: #fff; font-size: 12px;
+      width: 150px; outline: none;
+    }
+    .banner-search-input::placeholder { color: #94a3b8; }
+    .banner-btn-sub {
+      background: #334155; color: #fff; border: none; padding: 5px 10px; border-radius: 7px; font-weight: 700; cursor: pointer; font-size: 11.5px;
+    }
+    .banner-btn-primary {
+      background: #6366f1; color: #fff; border: none; padding: 5px 10px; border-radius: 7px; font-weight: 700; cursor: pointer; font-size: 11.5px;
+    }
+
+    /* 간단한 알림 토스트 */
+    .toast {
+      position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.94); color: #fff; padding: 10px 18px;
+      border-radius: 999px; font-size: 13px; font-weight: 600; z-index: 4000;
+      box-shadow: var(--shadow-lg); opacity: 0; pointer-events: none; transition: opacity 0.2s;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 768px) {
+      .brand-sub { display: none; }
+      .btn-report { padding: 7px 10px; font-size: 12px; }
+      .btn-admin { padding: 7px 10px; font-size: 12px; }
+      .detail-sheet { left: 12px !important; right: 12px; width: auto; bottom: 64px; max-height: 62vh; }
+      .layer-switcher { bottom: 14px; right: 12px; }
+      .coord-toggle-card { flex-direction: column; align-items: flex-start; }
+      .btn-mode-toggle { width: 100%; }
+      .banner-search-input { width: 120px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 헤더 -->
+  <header class="app-header">
+    <div class="header-left">
+      <button class="menu-btn" id="toggleSidebarBtn" title="목록 열기/닫기">목록</button>
+      <div class="brand-icon">📍</div>
+      <div class="brand-text">
+        <div class="brand-title">평화·역사 현장 지도</div>
+        <div class="brand-sub">일제강점기 · 한국전쟁 · 민주화운동 · 평화의 소녀상</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <button class="btn-report" id="openReportBtn">+ 현장 제보하기</button>
+      <button class="btn-admin" id="openAdminBtn">⚙ 관리자 도구</button>
+    </div>
+  </header>
+
+  <!-- 좌표 수정 모드 상단 플로팅 바 -->
+  <div class="coord-banner" id="coordBanner">
+    <div class="banner-search-wrap">
+      <input type="text" class="banner-search-input" id="bannerPlaceSearch" placeholder="주소·지역 빠른 이동" />
+      <button class="banner-btn-sub" id="bannerPlaceSearchBtn">이동</button>
+    </div>
+    <span id="coordBannerText">마커를 드래그하거나 지도를 클릭해 좌표를 추출하세요</span>
+    <button class="banner-btn-sub" id="bannerCopyCoordBtn" style="display:none;">좌표만 복사</button>
+    <button class="banner-btn-primary" id="bannerCopyRowBtn" style="display:none;">시트 1줄 복사</button>
+    <button class="banner-btn-sub" id="bannerOpenAdminBtn">관리자 창</button>
+    <button style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:15px;padding:0 4px;" id="closeCoordModeBtn" title="모드 끄기">✕</button>
+  </div>
+
+  <!-- 좌측 목록 사이드바 -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <div class="sidebar-title-row">
+        <span class="sidebar-title">현장 목록 및 필터</span>
+        <button class="sidebar-close" id="closeSidebarBtn">✕</button>
+      </div>
+      <input type="text" class="search-input" id="searchInput" placeholder="장소명, 지역, 사건 내용 검색..." />
+      <div class="era-filters" id="eraFilters"></div>
+      <div class="sub-filter-row">
+        <label class="check-label">
+          <input type="checkbox" id="signOnlyCheck" />
+          <span>팻말 설치 완료만 보기</span>
+        </label>
+        <span id="totalVisibleText">총 0곳</span>
+      </div>
+      <div class="sync-bar" id="syncBar">
+        <span id="syncStatusText">● 데이터 불러오는 중...</span>
+        <button class="sync-refresh" id="refreshSheetBtn">새로고침</button>
+      </div>
+    </div>
+    <div class="place-list" id="placeList"></div>
+  </aside>
+
+  <!-- 지도 -->
+  <div id="map"></div>
+
+  <!-- 하단 상세 카드 -->
+  <section class="detail-sheet" id="detailSheet">
+    <div class="detail-top">
+      <div class="card-badges" id="detailBadges"></div>
+      <button class="detail-close" id="closeDetailBtn">✕</button>
+    </div>
+    <h2 class="detail-title" id="detailTitle"></h2>
+    <div class="detail-addr" id="detailAddr"></div>
+    <div class="detail-coords" id="detailCoords"></div>
+    <div class="detail-desc" id="detailDesc"></div>
+
+    <!-- H열 사진 및 영상 미디어 섹션 -->
+    <div class="media-section" id="detailMediaSection" style="display:none;">
+      <div class="media-section-title">🎬 현장 사진 및 관련 영상</div>
+      <div class="media-grid" id="detailMediaGrid"></div>
+    </div>
+
+    <div class="detail-ref" id="detailRef" style="display:none;"></div>
+    <div class="nav-btns" id="detailNavBtns"></div>
+  </section>
+
+  <!-- 지도 레이어 전환 -->
+  <div class="layer-switcher">
+    <button class="layer-btn active" data-layer="roadmap">일반 지도</button>
+    <button class="layer-btn" data-layer="satellite">위성 지도</button>
+    <button class="layer-btn" data-layer="hybrid">하이브리드</button>
+  </div>
+
+  <!-- 현장 제보 모달 -->
+  <div class="modal-backdrop" id="reportModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span class="modal-title">현장 제보하기</span>
+        <button class="detail-close" onclick="closeModal('reportModal')">✕</button>
+      </div>
+
+      <a class="btn-form-link" id="reportGoogleFormBtn" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">
+        온라인 제보 폼 바로가기 ↗
+      </a>
+
+      <div class="form-group">
+        <label class="form-label">시대 구분</label>
+        <select class="form-select" id="repEra"></select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">현장 명칭 *</label>
+        <input type="text" class="form-input" id="repName" placeholder="예: OO지역 민간인 희생지 / OO 평화의 소녀상" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">주소 또는 위치 설명 *</label>
+        <input type="text" class="form-input" id="repAddr" placeholder="예: 경기도 OO시 OO면 OO리 산 12" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">사건 개요 및 현장 상태 (추모비/팻말 유무)</label>
+        <textarea class="form-textarea" id="repDesc" placeholder="알고 계신 역사적 사실이나 현재 현장 상태를 적어주세요."></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">참고 영상·사진 링크 (선택)</label>
+        <input type="text" class="form-input" id="repMedia" placeholder="유튜브 또는 사진 링크가 있다면 붙여넣어 주세요" />
+      </div>
+      <button class="btn-full" id="submitReportBtn">제보 접수하기</button>
+    </div>
+  </div>
+
+  <!-- 관리자 도구 모달 -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span class="modal-title">관리자 도구</span>
+        <button class="detail-close" onclick="closeModal('adminModal')">✕</button>
+      </div>
+
+      <!-- 비밀번호 인증 화면 -->
+      <div id="adminAuthView">
+        <p style="font-size:13px; color:var(--text-sub); margin-bottom:12px;">관리자 전용 영역입니다. 비밀번호를 입력하세요.</p>
+        <div class="form-group">
+          <input type="password" class="form-input" id="adminPinInput" autocomplete="off" />
+        </div>
+        <p id="adminAuthError" style="color:#dc2626; font-size:12px; margin-bottom:10px; display:none;">비밀번호가 일치하지 않습니다.</p>
+        <button class="btn-full" id="adminLoginBtn">확인</button>
+      </div>
+
+      <!-- 인증 후 관리 패널 -->
+      <div id="adminPanelView" style="display:none;">
+        <div class="admin-underline-tabs">
+          <button class="admin-u-tab active" data-tab="coordTab">좌표 수정 모드</button>
+          <button class="admin-u-tab" data-tab="sheetTab">시트 연동 &amp; 설정</button>
+        </div>
+
+        <!-- 탭 1: 좌표 수정 모드 -->
+        <div id="coordTab">
+          <div class="coord-toggle-card">
+            <div>
+              <div class="coord-toggle-title">지도에서 좌표 수정 모드</div>
+              <div class="coord-toggle-desc">켜두면 마커를 드래그하거나 지도를 클릭해 정확한 좌표를 추출할 수 있습니다.</div>
+            </div>
+            <button class="btn-mode-toggle" id="toggleCoordModeBtn">모드 켜기</button>
+          </div>
+
+          <div class="coord-result-card">
+            <div class="coord-info-row">
+              <span class="coord-info-label">선택된 장소</span>
+              <span class="coord-info-val" id="modalSelectedPlaceName">-</span>
+            </div>
+            <div class="coord-info-row">
+              <span class="coord-info-label">추출된 좌표 (위도, 경도)</span>
+              <span class="coord-info-val indigo" id="modalExtractedCoords">아직 없음</span>
+            </div>
+            <div class="coord-copy-grid">
+              <button class="btn-copy-outline" id="modalCopyCoordOnlyBtn">좌표만 복사</button>
+              <button class="btn-copy-indigo" id="modalCopySheetRowBtn">구글 시트용 1줄 복사</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 탭 2: 시트 연동 & 설정 -->
+        <div id="sheetTab" style="display:none;">
+          <div class="sheet-status-card" id="adminSheetStatusCard">
+            <span class="sheet-status-text" id="adminSheetStatusText">구글 시트 실시간 동기화 완료</span>
+            <button type="button" class="btn-sheet-refresh" id="adminSyncNowBtn">지금 시트 새로고침</button>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">구글 시트 CSV URL</label>
+            <div class="url-input-row">
+              <input type="text" class="form-input" id="sheetUrlInput" placeholder="https://docs.google.com/spreadsheets/d/..." />
+              <button type="button" class="btn-dark-inline" id="adminLoadSheetBtn">불러오기</button>
+            </div>
+          </div>
+
+          <div class="header-spec-card">
+            <div class="header-spec-title">표준 9열 헤더 (D열에 구글 지도 URL / 전체 플러스 코드 입력도 자동 지원):</div>
+            <div class="header-spec-cols">시대 구분 | 장소명 | 주소 | 위도 | 경도 | 사건 개요 | 현장 팻말 유무 | 사진 링크 | 참고 자료</div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label">시민 제보 구글 폼 URL (선택 사항)</label>
+            <input type="text" class="form-input" id="formUrlInput" placeholder="https://forms.gle/..." />
+            <p class="form-help-text">입력해 두면 '현장 제보하기' 창에 온라인 제보 폼 바로가기 버튼이 표시됩니다.</p>
+          </div>
+        </div>
+
+        <!-- 하단 공통 푸터 -->
+        <div class="admin-modal-footer">
+          <button class="btn-footer-close" onclick="closeModal('adminModal')">닫기</button>
+          <button class="btn-footer-save" id="adminSaveSettingsBtn">설정 저장</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 사진 전체화면 라이트박스 -->
+  <div class="lightbox" id="photoLightbox">
+    <button class="lightbox-close" id="closeLightboxBtn">✕</button>
+    <img id="lightboxImg" src="" alt="현장 사진 확대" />
+  </div>
+
+  <!-- 토스트 알림 -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================
+    // 1. 기본 설정 (관리자 비밀번호, 구글 시트, 시민 제보 접수 URL)
+    // =========================================================
+    const APP_CONFIG = {
+      ADMIN_PIN: '061%',
+      DEFAULT_SHEET_URL: 'https://docs.google.com/spreadsheets/d/1RjhEit0ozq7z2hUIghxle9KH3aEB6ByUbQgTlR2A478/export?format=csv',
+      DEFAULT_REPORT_API_URL: 'https://script.google.com/macros/s/AKfycbwow2a0a9IdCadSnwT_IjBOVU0GA7OzYjiN2I_iT1BeCllOwrIUCFCPG3mjB9MBQE68/exec',
+      DEFAULT_FORM_URL: ''
+    };
+
+    // 카테고리별 커스텀 누끼 이미지 파일명 (peace-map\코드\마커이미지 폴더 자동 인식)
+    const CATEGORY_ICON_FILES = {
+      '평화의 소녀상': 'girl.png'
+    };
+
+    // index.html 위치에 따라 아래 폴더 경로를 순서대로 자동 탐색
+    const MARKER_IMAGE_DIRS = [
+      '코드/마커이미지/',
+      '마커이미지/',
+      ''
+    ];
+
+    // 기본 카테고리 순서 및 색상 (새 카테고리가 시트에 추가되면 아래 팔레트에서 자동 배정)
+    const BASE_CATEGORIES = ['일제강점기', '한국전쟁', '민주화운동', '평화의 소녀상'];
+
+    const FIXED_CATEGORY_STYLES = {
+      '일제강점기': { dot: '#b45309', bg: '#fef3c7', text: '#92400e' },
+      '한국전쟁': { dot: '#dc2626', bg: '#fee2e2', text: '#b91c1c' },
+      '민주화운동': { dot: '#2563eb', bg: '#dbeafe', text: '#1d4ed8' },
+      '평화의 소녀상': { dot: '#7c3aed', bg: '#ede9fe', text: '#5b21b6' }
+    };
+
+    const EXTRA_COLOR_PALETTE = [
+      { dot: '#0d9488', bg: '#ccfbf1', text: '#115e59' }, // 청록
+      { dot: '#db2777', bg: '#fce7f3', text: '#9d174d' }, // 분홍
+      { dot: '#ea580c', bg: '#ffedd5', text: '#9a3412' }, // 주황
+      { dot: '#059669', bg: '#d1fae5', text: '#065f46' }, // 초록
+      { dot: '#4f46e5', bg: '#e0e7ff', text: '#3730a3' }, // 남색
+      { dot: '#0284c7', bg: '#e0f2fe', text: '#075985' }  // 하늘
+    ];
+
+    const dynamicCategoryStyleMap = {};
+
+    function getCategoryStyle(eraRaw) {
+      const era = (eraRaw || '').trim();
+      if (FIXED_CATEGORY_STYLES[era]) return FIXED_CATEGORY_STYLES[era];
+      if (era.includes('일제')) return FIXED_CATEGORY_STYLES['일제강점기'];
+      if (era.includes('한국전쟁')) return FIXED_CATEGORY_STYLES['한국전쟁'];
+      if (era.includes('민주')) return FIXED_CATEGORY_STYLES['민주화운동'];
+      if (era.includes('소녀상')) return FIXED_CATEGORY_STYLES['평화의 소녀상'];
+
+      if (!dynamicCategoryStyleMap[era]) {
+        const idx = Object.keys(dynamicCategoryStyleMap).length % EXTRA_COLOR_PALETTE.length;
+        dynamicCategoryStyleMap[era] = EXTRA_COLOR_PALETTE[idx];
+      }
+      return dynamicCategoryStyleMap[era];
+    }
+
+    function getCategoryIconFile(eraRaw) {
+      const era = (eraRaw || '').trim();
+      if (CATEGORY_ICON_FILES[era]) return CATEGORY_ICON_FILES[era];
+      if (era.includes('소녀상') && CATEGORY_ICON_FILES['평화의 소녀상']) {
+        return CATEGORY_ICON_FILES['평화의 소녀상'];
+      }
+      return null;
+    }
+
+    function getActiveCategories() {
+      const set = new Set(BASE_CATEGORIES);
+      allPlaces.forEach(p => {
+        const era = (p.era || '').trim();
+        if (era) set.add(era);
+      });
+      return Array.from(set);
+    }
+
+    const FALLBACK_PLACES = [
+      {
+        id: 'f1',
+        era: '한국전쟁',
+        name: '한국전쟁중 강화지역민간인 희생자 추모비',
+        address: '인천광역시 강화군 길상면 온수리 산 21-10',
+        lat: 37.631071,
+        lng: 126.497455,
+        description: '1951년 1·4 후퇴 전후로 강화도·교동도·석모도 일대에서 부역 혐의 등을 이유로 희생된 민간인 430여 명을 기리는 사슬재 추모공원 및 위령지입니다.',
+        status: '추모비 있음, 팻말 설치 완료',
+        media: 'https://youtu.be/R5ES19SCLxI',
+        reference: '진실·화해를위한과거사정리위원회 강화 민간인 희생사건 보고서'
+      },
+      {
+        id: 'f2',
+        era: '한국전쟁',
+        name: '대전 산내 골령골 민간인 학살지',
+        address: '대전 동구 곤룡로 93',
+        lat: 36.281558,
+        lng: 127.476801,
+        description: '1950년 6월 말부터 7월 중순까지 대전형무소 재소자와 국민보도연맹원 등 수천 명의 민간인이 적법한 절차 없이 집단 희생된 현장입니다.',
+        status: '추모비 있음',
+        media: '',
+        reference: '진실·화해를위한과거사정리위원회 조사 보고서'
+      },
+      {
+        id: 'f3',
+        era: '한국전쟁',
+        name: '노근리 평화공원 쌍굴다리',
+        address: '충청북도 영동군 황간면 노근리',
+        lat: 36.212511,
+        lng: 127.881836,
+        description: '1950년 7월 피난길에 올랐던 민간인들이 경부선 철도 쌍굴다리 아래에서 미군의 공습과 기관총 사격으로 대규모 희생을 당한 현장입니다.',
+        status: '추모비 있음',
+        media: '',
+        reference: '노근리사건 진상규명 보고서'
+      },
+      {
+        id: 'f4',
+        era: '한국전쟁',
+        name: '제주 4·3 평화공원',
+        address: '제주특별자치도 제주시 명림로 430',
+        lat: 33.451200,
+        lng: 126.620720,
+        description: '1947년부터 1954년까지 제주도에서 발생한 무력 충돌과 진압 과정에서 희생된 제주 도민들의 넋을 기리고 화해와 상생을 다짐하는 공간입니다.',
+        status: '추모비 있음',
+        media: '',
+        reference: '제주4·3사건진상조사보고서'
+      },
+      {
+        id: 'f5',
+        era: '일제강점기',
+        name: '서대문형무소역사관',
+        address: '서울특별시 서대문구 통일로 251',
+        lat: 37.574300,
+        lng: 126.956200,
+        description: '일제강점기 수많은 독립운동가들이 투옥되어 고문과 순국을 당한 역사의 현장입니다.',
+        status: '추모비 있음',
+        media: '',
+        reference: '서대문형무소역사관 아카이브'
+      },
+      {
+        id: 'f6',
+        era: '민주화운동',
+        name: '국립 5·18 민주묘지',
+        address: '광주광역시 북구 민주로 200',
+        lat: 35.235463,
+        lng: 126.940134,
+        description: '1980년 5월 광주 민주화운동 당시 희생된 민주 영령들이 안장된 묘지입니다.',
+        status: '추모비 있음',
+        media: '',
+        reference: '5·18민주화운동기록관'
+      }
+    ];
+
+    // 전역 상태
+    let allPlaces = [];
+    let currentEra = 'ALL';
+    let signOnly = false;
+    let searchQuery = '';
+    let selectedPlaceId = null;
+    let markersLayer = null;
+    let map = null;
+    let tileLayers = {};
+
+    // 좌표 수정 모드 상태
+    let coordMode = false;
+    let tempCoordMarker = null;
+    let editedTargetPlace = null;
+    let extractedLat = null;
+    let extractedLng = null;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    // =========================================================
+    // 2. 좌표 자동 해석기 (위도/경도, 구글 지도 URL, 전체 플러스 코드)
+    // =========================================================
+    function decodeFullPlusCode(raw) {
+      if (!raw) return null;
+      const match = raw.toUpperCase().match(/\b([23456789CFGHJMPQRVWX]{8}\+[23456789CFGHJMPQRVWX]{2,3})\b/);
+      if (!match) return null;
+
+      const alphabet = '23456789CFGHJMPQRVWX';
+      const clean = match[1].replace('+', '');
+      let lat = -90.0;
+      let lng = -180.0;
+      let latRes = 20.0;
+      let lngRes = 20.0;
+
+      const pairLen = Math.min(clean.length, 10);
+      for (let i = 0; i < pairLen; i += 2) {
+        const latVal = alphabet.indexOf(clean[i]);
+        const lngVal = alphabet.indexOf(clean[i + 1]);
+        if (latVal < 0 || lngVal < 0) return null;
+        lat += latVal * latRes;
+        lng += lngVal * lngRes;
+        if (i + 2 < pairLen) {
+          latRes /= 20.0;
+          lngRes /= 20.0;
+        }
+      }
+
+      for (let i = 10; i < clean.length; i++) {
+        const val = alphabet.indexOf(clean[i]);
+        if (val < 0) return null;
+        latRes /= 5.0;
+        lngRes /= 4.0;
+        lat += Math.floor(val / 4) * latRes;
+        lng += (val % 4) * lngRes;
+      }
+
+      return {
+        lat: Number((lat + latRes / 2).toFixed(6)),
+        lng: Number((lng + lngRes / 2).toFixed(6))
+      };
+    }
+
+    function extractCoordsFromRow(colD, colE) {
+      const rawD = (colD || '').trim();
+      const rawE = (colE || '').trim();
+      const combined = `${rawD} ${rawE}`.trim();
+
+      const bangMatch = combined.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);
+      if (bangMatch) {
+        return { lat: parseFloat(bangMatch[1]), lng: parseFloat(bangMatch[2]) };
+      }
+      const atMatch = combined.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
+      if (atMatch) {
+        return { lat: parseFloat(atMatch[1]), lng: parseFloat(atMatch[2]) };
+      }
+
+      const plusDecoded = decodeFullPlusCode(combined);
+      if (plusDecoded) {
+        return plusDecoded;
+      }
+
+      const pairMatch = rawD.match(/^(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)$/);
+      if (pairMatch && !rawE) {
+        return { lat: parseFloat(pairMatch[1]), lng: parseFloat(pairMatch[2]) };
+      }
+
+      const lat = parseFloat(rawD.replace(/,/g, '').trim());
+      const lng = parseFloat(rawE.replace(/,/g, '').trim());
+      if (!isNaN(lat) && !isNaN(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180) {
+        return { lat, lng };
+      }
+
+      return null;
+    }
+
+    // =========================================================
+    // 3. 지도 초기화 (한국어 + 대한민국 동해 표기)
+    // =========================================================
+    function initMap() {
+      map = L.map('map', {
+        center: [36.35, 127.65],
+        zoom: 7,
+        zoomControl: true
+      });
+
+      tileLayers = {
+        roadmap: L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}&hl=ko&gl=KR', {
+          maxZoom: 20,
+          attribution: 'Map data © Google'
+        }),
+        satellite: L.tileLayer('https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}&hl=ko&gl=KR', {
+          maxZoom: 20,
+          attribution: 'Imagery © Google'
+        }),
+        hybrid: L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}&hl=ko&gl=KR', {
+          maxZoom: 20,
+          attribution: 'Map data © Google'
+        })
+      };
+
+      tileLayers.roadmap.addTo(map);
+      markersLayer = L.layerGroup().addTo(map);
+
+      map.on('click', (e) => {
+        if (!coordMode) return;
+        const lat = Number(e.latlng.lat.toFixed(6));
+        const lng = Number(e.latlng.lng.toFixed(6));
+
+        editedTargetPlace = null;
+        extractedLat = lat;
+        extractedLng = lng;
+
+        if (tempCoordMarker) map.removeLayer(tempCoordMarker);
+        tempCoordMarker = L.marker([lat, lng], { draggable: true }).addTo(map);
+        tempCoordMarker.on('dragend', (ev) => {
+          const pos = ev.target.getLatLng();
+          extractedLat = Number(pos.lat.toFixed(6));
+          extractedLng = Number(pos.lng.toFixed(6));
+          updateCoordExtractionUI();
+        });
+
+        updateCoordExtractionUI();
+      });
+    }
+
+    async function searchAndMoveMap() {
+      const q = document.getElementById('bannerPlaceSearch').value.trim();
+      if (!q) return;
+
+      const direct = extractCoordsFromRow(q, '');
+      if (direct) {
+        map.flyTo([direct.lat, direct.lng], 16, { duration: 0.6 });
+        showToast('해당 좌표로 이동했습니다. 정확한 지점을 클릭하세요.');
+        return;
+      }
+
+      try {
+        showToast('위치를 찾는 중...');
+        const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(q)}`;
+        const res = await fetch(url, { headers: { 'Accept-Language': 'ko' } });
+        const data = await res.json();
+        if (data && data.length > 0) {
+          const lat = parseFloat(data[0].lat);
+          const lng = parseFloat(data[0].lon);
+          map.flyTo([lat, lng], 16, { duration: 0.7 });
+          showToast('검색 위치로 이동했습니다. 정확한 지점을 클릭하세요.');
+        } else {
+          showToast('검색 결과가 없습니다. 시/군/구 + 동 이름으로 검색해 보세요.');
+        }
+      } catch (e) {
+        showToast('위치 검색 중 오류가 발생했습니다.');
+      }
+    }
+
+    function updateCoordExtractionUI() {
+      const placeLabel = editedTargetPlace ? editedTargetPlace.name : '지도 직접 지정 위치';
+      const coordDisplay = (extractedLat !== null && extractedLng !== null)
+        ? `${extractedLat.toFixed(6)}, ${extractedLng.toFixed(6)}`
+        : '아직 없음';
+
+      document.getElementById('modalSelectedPlaceName').textContent =
+        (extractedLat !== null) ? placeLabel : '-';
+      document.getElementById('modalExtractedCoords').textContent = coordDisplay;
+
+      if (extractedLat !== null && extractedLng !== null) {
+        document.getElementById('coordBannerText').textContent = `[${placeLabel}] ${coordDisplay}`;
+        document.getElementById('bannerCopyCoordBtn').style.display = 'inline-block';
+        document.getElementById('bannerCopyRowBtn').style.display = 'inline-block';
+      } else {
+        document.getElementById('coordBannerText').textContent = '마커를 드래그하거나 지도를 클릭해 좌표를 추출하세요';
+        document.getElementById('bannerCopyCoordBtn').style.display = 'none';
+        document.getElementById('bannerCopyRowBtn').style.display = 'none';
+      }
+    }
+
+    function setCoordEditMode(enabled) {
+      coordMode = enabled;
+      const btn = document.getElementById('toggleCoordModeBtn');
+      const banner = document.getElementById('coordBanner');
+
+      if (coordMode) {
+        btn.textContent = '모드 끄기';
+        btn.classList.add('active');
+        banner.classList.add('open');
+        closeModal('adminModal');
+        showToast('좌표 수정 모드가 켜졌습니다. 마커 드래그 또는 지도 클릭!');
+      } else {
+        btn.textContent = '모드 켜기';
+        btn.classList.remove('active');
+        banner.classList.remove('open');
+        if (tempCoordMarker) {
+          map.removeLayer(tempCoordMarker);
+          tempCoordMarker = null;
+        }
+      }
+      renderApp();
+    }
+
+    function copyCoordOnly() {
+      if (extractedLat === null || extractedLng === null) {
+        showToast('먼저 지도에서 마커를 움직이거나 위치를 클릭해 좌표를 추출하세요.');
+        return;
+      }
+      const text = `${extractedLat.toFixed(6)}\t${extractedLng.toFixed(6)}`;
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('위도·경도가 복사되었습니다. 시트 D열에 Ctrl+V로 붙여넣으세요.');
+      });
+    }
+
+    function copySheetOneRow() {
+      if (extractedLat === null || extractedLng === null) {
+        showToast('먼저 지도에서 좌표를 추출해 주세요.');
+        return;
+      }
+      const p = editedTargetPlace || {
+        era: currentEra !== 'ALL' ? currentEra : '한국전쟁',
+        name: '새 현장 명칭 입력',
+        address: '주소 입력',
+        description: '',
+        status: '추모비 있음',
+        media: '',
+        reference: ''
+      };
+      const clean = (v) => String(v || '').replace(/[\r\n\t]+/g, ' ').trim();
+      const rowText = [
+        clean(p.era),
+        clean(p.name),
+        clean(p.address),
+        extractedLat.toFixed(6),
+        extractedLng.toFixed(6),
+        clean(p.description),
+        clean(p.status),
+        clean(p.media),
+        clean(p.reference)
+      ].join('\t');
+
+      navigator.clipboard.writeText(rowText).then(() => {
+        showToast('구글 시트용 1줄(A~I열)이 복사되었습니다.');
+      });
+    }
+
+    // =========================================================
+    // 4. 구글 시트 URL 자동 변환 및 캐시 방지 CSV 로더
+    // =========================================================
+    function normalizeSheetCsvUrl(rawUrl) {
+      if (!rawUrl) return '';
+      const trimmed = rawUrl.trim();
+      const match = trimmed.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+      if (match) {
+        const sheetId = match[1];
+        const gidMatch = trimmed.match(/[?&#]gid=([0-9]+)/);
+        const gidParam = gidMatch ? `&gid=${gidMatch[1]}` : '';
+        return `https://docs.google.com/spreadsheets/d/${sheetId}/export?format=csv${gidParam}`;
+      }
+      return trimmed;
+    }
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let cell = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            cell += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            cell += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ',') {
+            row.push(cell);
+            cell = '';
+          } else if (ch === '\r' && next === '\n') {
+            row.push(cell);
+            rows.push(row);
+            row = [];
+            cell = '';
+            i++;
+          } else if (ch === '\n' || ch === '\r') {
+            row.push(cell);
+            rows.push(row);
+            row = [];
+            cell = '';
+          } else {
+            cell += ch;
+          }
+        }
+      }
+      if (cell.length > 0 || row.length > 0) {
+        row.push(cell);
+        rows.push(row);
+      }
+      return rows;
+    }
+
+    function updateSyncStatusUI(isSynced, sidebarMsg, adminMsg) {
+      const syncBar = document.getElementById('syncBar');
+      const syncText = document.getElementById('syncStatusText');
+      const adminCard = document.getElementById('adminSheetStatusCard');
+      const adminText = document.getElementById('adminSheetStatusText');
+
+      if (isSynced) {
+        syncBar.classList.remove('offline');
+        adminCard.classList.remove('offline');
+      } else {
+        syncBar.classList.add('offline');
+        adminCard.classList.add('offline');
+      }
+      syncText.textContent = sidebarMsg;
+      adminText.textContent = adminMsg;
+    }
+
+    async function loadPlacesData(showNotifyToast = false) {
+      const savedUrl = localStorage.getItem('peace_sheet_url') || APP_CONFIG.DEFAULT_SHEET_URL;
+      const csvBaseUrl = normalizeSheetCsvUrl(savedUrl);
+
+      if (!csvBaseUrl) {
+        allPlaces = [...FALLBACK_PLACES];
+        updateSyncStatusUI(false, '● 기본 현장 데이터 표시 중', '시트 URL이 설정되지 않았습니다');
+        renderApp();
+        return;
+      }
+
+      updateSyncStatusUI(true, '● 구글 시트 불러오는 중...', '구글 시트 동기화 중...');
+
+      try {
+        const sep = csvBaseUrl.includes('?') ? '&' : '?';
+        const bustUrl = `${csvBaseUrl}${sep}_t=${Date.now()}&r=${Math.random().toString(36).slice(2)}`;
+        const res = await fetch(bustUrl, { cache: 'no-store' });
+        if (!res.ok) throw new Error('Network error');
+        const csvText = await res.text();
+        const rows = parseCSV(csvText);
+
+        const parsed = [];
+        for (let i = 1; i < rows.length; i++) {
+          const r = rows[i];
+          if (!r || r.length < 4) continue;
+          const era = (r[0] || '').trim();
+          const name = (r[1] || '').trim();
+          const address = (r[2] || '').trim();
+          const coords = extractCoordsFromRow(r[3], r[4]);
+
+          if (!name || !coords) continue;
+
+          parsed.push({
+            id: `sheet_${i}`,
+            era: era || '한국전쟁',
+            name,
+            address,
+            lat: coords.lat,
+            lng: coords.lng,
+            description: (r[5] || '').trim(),
+            status: (r[6] || '').trim(),
+            media: (r[7] || '').trim(),
+            reference: (r[8] || '').trim()
+          });
+        }
+
+        if (parsed.length > 0) {
+          allPlaces = parsed;
+          updateSyncStatusUI(true, '● 구글 시트 실시간 연동 중', '구글 시트 실시간 동기화 완료');
+          if (showNotifyToast) showToast(`구글 시트에서 ${parsed.length}곳의 데이터를 불러왔습니다.`);
+        } else {
+          allPlaces = [...FALLBACK_PLACES];
+          updateSyncStatusUI(false, '● 시트 데이터 없음 (기본 표시)', '시트에 유효한 행이 없습니다');
+        }
+      } catch (err) {
+        allPlaces = [...FALLBACK_PLACES];
+        updateSyncStatusUI(false, '● 시트 연결 확인 필요 (기본 표시)', '시트 연결 실패 (공유 설정 확인)');
+        if (showNotifyToast) showToast('시트를 불러오지 못했습니다. 시트 공유 설정을 확인해 주세요.');
+      }
+
+      renderApp();
+    }
+
+    // =========================================================
+    // 5. H열 미디어(유튜브 & 사진) 파싱 및 렌더링
+    // =========================================================
+    function extractMediaItems(mediaRaw) {
+      if (!mediaRaw) return [];
+      const tokens = mediaRaw.split(/[\n,\s]+/).map(t => t.trim()).filter(Boolean);
+      const items = [];
+
+      tokens.forEach(url => {
+        if (!/^https?:\/\//i.test(url)) return;
+
+        const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|v\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+        if (ytMatch) {
+          items.push({ type: 'youtube', videoId: ytMatch[1], url });
+          return;
+        }
+
+        const driveMatch = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([a-zA-Z0-9_-]+)/);
+        if (driveMatch) {
+          items.push({
+            type: 'image',
+            src: `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w1200`,
+            url
+          });
+          return;
+        }
+
+        if (/\.(jpg|jpeg|png|webp|gif|bmp)(\?.*)?$/i.test(url)) {
+          items.push({ type: 'image', src: url, url });
+          return;
+        }
+
+        items.push({ type: 'link', url });
+      });
+
+      return items;
+    }
+
+    function renderMediaSection(mediaRaw) {
+      const section = document.getElementById('detailMediaSection');
+      const grid = document.getElementById('detailMediaGrid');
+      grid.innerHTML = '';
+
+      const items = extractMediaItems(mediaRaw);
+      if (items.length === 0) {
+        section.style.display = 'none';
+        return;
+      }
+
+      section.style.display = 'block';
+      items.forEach(item => {
+        if (item.type === 'youtube') {
+          const wrap = document.createElement('div');
+          wrap.className = 'yt-wrap';
+
+          const box = document.createElement('div');
+          box.className = 'yt-box';
+          box.innerHTML = `
+            <img src="https://img.youtube.com/vi/${item.videoId}/hqdefault.jpg" alt="유튜브 영상 썸네일" />
+            <div class="yt-play-btn"></div>
+            <span class="yt-badge">▶ 클릭하여 바로 재생</span>
+          `;
+          box.onclick = () => {
+            box.innerHTML = `<iframe src="https://www.youtube.com/embed/${item.videoId}?autoplay=1&rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+          };
+
+          const directLink = document.createElement('a');
+          directLink.className = 'ext-link-btn';
+          directLink.href = item.url;
+          directLink.target = '_blank';
+          directLink.rel = 'noopener noreferrer';
+          directLink.innerHTML = `<span>▶ 유튜브에서 직접 열기</span><span>↗</span>`;
+
+          wrap.appendChild(box);
+          wrap.appendChild(directLink);
+          grid.appendChild(wrap);
+        } else if (item.type === 'image') {
+          const box = document.createElement('div');
+          box.className = 'photo-box';
+          box.innerHTML = `
+            <img src="${item.src}" alt="현장 사진" onerror="this.parentElement.style.display='none'" />
+            <span class="photo-zoom-hint">🔍 클릭하여 크게 보기</span>
+          `;
+          box.onclick = () => openLightbox(item.src);
+          grid.appendChild(box);
+        } else {
+          const a = document.createElement('a');
+          a.className = 'ext-link-btn';
+          a.href = item.url;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.innerHTML = `<span>🔗 관련 영상·자료 원문 열기</span><span>↗</span>`;
+          grid.appendChild(a);
+        }
+      });
+    }
+
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('photoLightbox').classList.add('open');
+    }
+
+    // =========================================================
+    // 6. 동적 카테고리 필터, 목록 및 커스텀 마커 렌더링
+    // =========================================================
+    function buildFallbackPinHtml(dotColor) {
+      return `<div style="width:26px;height:26px;border-radius:50% 50% 50% 0;background:${dotColor};transform:rotate(-45deg);border:2.5px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,0.32);display:flex;align-items:center;justify-content:center;">
+                <div style="width:8px;height:8px;border-radius:50%;background:#fff;transform:rotate(45deg);"></div>
+              </div>`;
+    }
+
+    // 여러 후보 경로를 순서대로 시도하다가 모두 없으면 기본 핀으로 안전 대체
+    window.handleMarkerImgError = function(imgEl, dotColor) {
+      const fileName = imgEl.dataset.file || '';
+      const nextIdx = parseInt(imgEl.dataset.idx || '0', 10) + 1;
+      if (fileName && nextIdx < MARKER_IMAGE_DIRS.length) {
+        imgEl.dataset.idx = String(nextIdx);
+        imgEl.src = encodeURI(MARKER_IMAGE_DIRS[nextIdx] + fileName);
+      } else {
+        imgEl.parentElement.innerHTML = buildFallbackPinHtml(dotColor);
+      }
+    };
+
+    function createCustomMarkerIcon(era) {
+      const style = getCategoryStyle(era);
+      const imgFile = getCategoryIconFile(era);
+
+      // 전용 누끼 이미지가 지정된 카테고리 (예: 평화의 소녀상 -> 코드/마커이미지/girl.png)
+      if (imgFile) {
+        const firstSrc = encodeURI(MARKER_IMAGE_DIRS[0] + imgFile);
+        return L.divIcon({
+          className: 'custom-img-pin',
+          html: `
+            <div class="img-marker-wrap">
+              <img src="${firstSrc}" data-file="${imgFile}" data-idx="0" alt="${era}" onerror="window.handleMarkerImgError(this, '${style.dot}')" />
+              <div class="img-marker-pointer" style="border-top-color:${style.dot};"></div>
+            </div>
+          `,
+          iconSize: [44, 58],
+          iconAnchor: [22, 58]
+        });
+      }
+
+      // 기본 물방울 마커
+      return L.divIcon({
+        className: 'custom-pin',
+        html: buildFallbackPinHtml(style.dot),
+        iconSize: [26, 26],
+        iconAnchor: [13, 26]
+      });
+    }
+
+    function renderCategoryFilters() {
+      const categories = getActiveCategories();
+      const filterEl = document.getElementById('eraFilters');
+      filterEl.innerHTML = '';
+
+      const allBtn = document.createElement('button');
+      allBtn.className = `era-chip ${currentEra === 'ALL' ? 'active' : ''}`;
+      allBtn.innerHTML = `
+        <span class="era-chip-label">전체 보기</span>
+        <span class="era-count">${allPlaces.length}</span>
+      `;
+      allBtn.onclick = () => {
+        currentEra = 'ALL';
+        renderApp();
+      };
+      filterEl.appendChild(allBtn);
+
+      categories.forEach(cat => {
+        const style = getCategoryStyle(cat);
+        const count = allPlaces.filter(p => p.era === cat).length;
+        const btn = document.createElement('button');
+        btn.className = `era-chip ${currentEra === cat ? 'active' : ''}`;
+        btn.innerHTML = `
+          <span class="era-chip-label"><i class="dot" style="background:${style.dot}"></i>${cat}</span>
+          <span class="era-count">${count}</span>
+        `;
+        btn.onclick = () => {
+          currentEra = cat;
+          renderApp();
+        };
+        filterEl.appendChild(btn);
+      });
+
+      const repEraSelect = document.getElementById('repEra');
+      const prevVal = repEraSelect.value;
+      repEraSelect.innerHTML = '';
+      categories.forEach(cat => {
+        const opt = document.createElement('option');
+        opt.value = cat;
+        opt.textContent = cat;
+        repEraSelect.appendChild(opt);
+      });
+      if (prevVal && categories.includes(prevVal)) {
+        repEraSelect.value = prevVal;
+      }
+    }
+
+    function renderApp() {
+      renderCategoryFilters();
+
+      const filtered = allPlaces.filter(p => {
+        if (currentEra !== 'ALL' && p.era !== currentEra) return false;
+        if (signOnly && !(p.status || '').includes('팻말 설치 완료')) return false;
+        if (searchQuery) {
+          const hay = `${p.name} ${p.address} ${p.description} ${p.era}`.toLowerCase();
+          if (!hay.includes(searchQuery.toLowerCase())) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('totalVisibleText').textContent = `총 ${filtered.length}곳`;
+
+      const listEl = document.getElementById('placeList');
+      listEl.innerHTML = '';
+      markersLayer.clearLayers();
+
+      filtered.forEach(place => {
+        const catStyle = getCategoryStyle(place.era);
+        const mediaItems = extractMediaItems(place.media);
+        const hasVideo = mediaItems.some(m => m.type === 'youtube');
+        const hasPhoto = mediaItems.some(m => m.type === 'image');
+
+        const card = document.createElement('div');
+        card.className = `place-card ${place.id === selectedPlaceId ? 'selected' : ''}`;
+        card.innerHTML = `
+          <div class="card-badges">
+            <span class="badge" style="background:${catStyle.bg};color:${catStyle.text};">${place.era}</span>
+            ${place.status ? `<span class="badge badge-status ${place.status.includes('팻말 설치 완료') ? 'done' : ''}">${place.status}</span>` : ''}
+            ${hasVideo ? `<span class="badge badge-media">▶ 영상</span>` : ''}
+            ${hasPhoto ? `<span class="badge badge-status">📷 사진</span>` : ''}
+          </div>
+          <div class="card-title">${place.name}</div>
+          <div class="card-addr">${place.address}</div>
+          <div class="card-desc">${place.description || '상세 설명이 등록되지 않았습니다.'}</div>
+        `;
+        card.onclick = () => selectPlace(place, true);
+        listEl.appendChild(card);
+
+        const marker = L.marker([place.lat, place.lng], {
+          icon: createCustomMarkerIcon(place.era),
+          draggable: coordMode
+        }).addTo(markersLayer);
+
+        marker.on('click', () => {
+          if (coordMode) {
+            editedTargetPlace = place;
+            extractedLat = Number(place.lat.toFixed(6));
+            extractedLng = Number(place.lng.toFixed(6));
+            updateCoordExtractionUI();
+          }
+          selectPlace(place, false);
+        });
+
+        marker.on('dragend', (ev) => {
+          const pos = ev.target.getLatLng();
+          place.lat = Number(pos.lat.toFixed(6));
+          place.lng = Number(pos.lng.toFixed(6));
+          editedTargetPlace = place;
+          extractedLat = place.lat;
+          extractedLng = place.lng;
+          updateCoordExtractionUI();
+          if (selectedPlaceId === place.id) {
+            document.getElementById('detailCoords').textContent = `위도 ${place.lat.toFixed(6)}, 경도 ${place.lng.toFixed(6)}`;
+          }
+        });
+      });
+    }
+
+    function selectPlace(place, closeSidebarOnMobile) {
+      selectedPlaceId = place.id;
+      map.flyTo([place.lat, place.lng], Math.max(map.getZoom(), 14), { duration: 0.6 });
+
+      if (closeSidebarOnMobile && window.innerWidth <= 768) {
+        document.getElementById('sidebar').classList.add('closed');
+      }
+
+      const catStyle = getCategoryStyle(place.era);
+      const badgesEl = document.getElementById('detailBadges');
+      badgesEl.innerHTML = `
+        <span class="badge" style="background:${catStyle.bg};color:${catStyle.text};">${place.era}</span>
+        ${place.status ? `<span class="badge badge-status ${place.status.includes('팻말 설치 완료') ? 'done' : ''}">${place.status}</span>` : ''}
+      `;
+
+      document.getElementById('detailTitle').textContent = place.name;
+      document.getElementById('detailAddr').textContent = place.address;
+      document.getElementById('detailCoords').textContent = `위도 ${place.lat.toFixed(6)}, 경도 ${place.lng.toFixed(6)}`;
+      document.getElementById('detailDesc').textContent = place.description || '';
+
+      renderMediaSection(place.media);
+
+      const refEl = document.getElementById('detailRef');
+      if (place.reference) {
+        refEl.style.display = 'block';
+        refEl.textContent = `참고 자료: ${place.reference}`;
+      } else {
+        refEl.style.display = 'none';
+      }
+
+      const encodedName = encodeURIComponent(place.name);
+      document.getElementById('detailNavBtns').innerHTML = `
+        <a class="nav-btn nav-kakao" href="https://map.kakao.com/link/to/${encodedName},${place.lat},${place.lng}" target="_blank" rel="noopener">카카오맵 길찾기</a>
+        <a class="nav-btn nav-naver" href="https://map.naver.com/v5/search/${encodedName}" target="_blank" rel="noopener">네이버지도 길찾기</a>
+        <a class="nav-btn nav-google" href="https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lng}" target="_blank" rel="noopener">구글지도 길찾기</a>
+      `;
+
+      const detailSheet = document.getElementById('detailSheet');
+      detailSheet.scrollTop = 0;
+      detailSheet.classList.add('open');
+      renderApp();
+    }
+
+    // =========================================================
+    // 7. 이벤트 바인딩
+    // =========================================================
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initMap();
+      loadPlacesData(false);
+
+      if (window.innerWidth <= 768) {
+        document.getElementById('sidebar').classList.add('closed');
+      }
+
+      document.getElementById('toggleSidebarBtn').onclick = () => {
+        document.getElementById('sidebar').classList.toggle('closed');
+      };
+      document.getElementById('closeSidebarBtn').onclick = () => {
+        document.getElementById('sidebar').classList.add('closed');
+      };
+      document.getElementById('closeDetailBtn').onclick = () => {
+        document.getElementById('detailSheet').classList.remove('open');
+        selectedPlaceId = null;
+        renderApp();
+      };
+
+      document.getElementById('searchInput').oninput = (e) => {
+        searchQuery = e.target.value.trim();
+        renderApp();
+      };
+      document.getElementById('signOnlyCheck').onchange = (e) => {
+        signOnly = e.target.checked;
+        renderApp();
+      };
+
+      document.getElementById('refreshSheetBtn').onclick = () => loadPlacesData(true);
+
+      document.querySelectorAll('.layer-btn').forEach(btn => {
+        btn.onclick = () => {
+          document.querySelectorAll('.layer-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const target = btn.dataset.layer;
+          Object.values(tileLayers).forEach(layer => map.removeLayer(layer));
+          tileLayers[target].addTo(map);
+        };
+      });
+
+      document.getElementById('openReportBtn').onclick = () => {
+        const savedFormUrl = (localStorage.getItem('peace_form_url') || APP_CONFIG.DEFAULT_FORM_URL || '').trim();
+        const formBtn = document.getElementById('reportGoogleFormBtn');
+        if (savedFormUrl && /^https?:\/\//i.test(savedFormUrl)) {
+          formBtn.href = savedFormUrl;
+          formBtn.style.display = 'block';
+        } else {
+          formBtn.style.display = 'none';
+        }
+        document.getElementById('reportModal').classList.add('open');
+      };
+
+      document.getElementById('submitReportBtn').onclick = async () => {
+        const era = document.getElementById('repEra').value;
+        const name = document.getElementById('repName').value.trim();
+        const addr = document.getElementById('repAddr').value.trim();
+        const desc = document.getElementById('repDesc').value.trim();
+        const media = document.getElementById('repMedia').value.trim();
+
+        if (!name || !addr) {
+          showToast('현장 명칭과 주소를 입력해 주세요.');
+          return;
+        }
+
+        const btn = document.getElementById('submitReportBtn');
+        const apiUrl = APP_CONFIG.DEFAULT_REPORT_API_URL;
+
+        if (apiUrl) {
+          btn.disabled = true;
+          btn.textContent = '접수 중...';
+          try {
+            await fetch(apiUrl, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({ era, name, address: addr, description: desc, media })
+            });
+            document.getElementById('repName').value = '';
+            document.getElementById('repAddr').value = '';
+            document.getElementById('repDesc').value = '';
+            document.getElementById('repMedia').value = '';
+            closeModal('reportModal');
+            showToast('소중한 현장 제보가 접수되었습니다. 감사합니다!');
+          } catch (err) {
+            showToast('제보 전송 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.');
+          } finally {
+            btn.disabled = false;
+            btn.textContent = '제보 접수하기';
+          }
+        } else {
+          const line = `${era}\t${name}\t${addr}\t\t\t${desc}\t제보 접수\t${media}`;
+          navigator.clipboard.writeText(line).then(() => {
+            showToast('제보 내용이 복사되었습니다.');
+            closeModal('reportModal');
+          });
+        }
+      };
+
+      document.getElementById('openAdminBtn').onclick = () => {
+        document.getElementById('adminAuthError').style.display = 'none';
+        document.getElementById('adminPinInput').value = '';
+        document.getElementById('sheetUrlInput').value = localStorage.getItem('peace_sheet_url') || APP_CONFIG.DEFAULT_SHEET_URL;
+        document.getElementById('formUrlInput').value = localStorage.getItem('peace_form_url') || APP_CONFIG.DEFAULT_FORM_URL;
+        updateCoordExtractionUI();
+        document.getElementById('adminModal').classList.add('open');
+      };
+
+      document.getElementById('adminLoginBtn').onclick = () => {
+        const val = document.getElementById('adminPinInput').value;
+        if (val === APP_CONFIG.ADMIN_PIN) {
+          document.getElementById('adminAuthView').style.display = 'none';
+          document.getElementById('adminPanelView').style.display = 'block';
+        } else {
+          document.getElementById('adminAuthError').style.display = 'block';
+        }
+      };
+
+      document.getElementById('adminPinInput').onkeydown = (e) => {
+        if (e.key === 'Enter') document.getElementById('adminLoginBtn').click();
+      };
+
+      document.querySelectorAll('.admin-u-tab').forEach(btn => {
+        btn.onclick = () => {
+          document.querySelectorAll('.admin-u-tab').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById('coordTab').style.display = btn.dataset.tab === 'coordTab' ? 'block' : 'none';
+          document.getElementById('sheetTab').style.display = btn.dataset.tab === 'sheetTab' ? 'block' : 'none';
+        };
+      });
+
+      document.getElementById('toggleCoordModeBtn').onclick = () => setCoordEditMode(!coordMode);
+      document.getElementById('bannerPlaceSearchBtn').onclick = searchAndMoveMap;
+      document.getElementById('bannerPlaceSearch').onkeydown = (e) => {
+        if (e.key === 'Enter') searchAndMoveMap();
+      };
+
+      document.getElementById('closeCoordModeBtn').onclick = () => setCoordEditMode(false);
+      document.getElementById('bannerCopyCoordBtn').onclick = copyCoordOnly;
+      document.getElementById('bannerCopyRowBtn').onclick = copySheetOneRow;
+      document.getElementById('bannerOpenAdminBtn').onclick = () => {
+        updateCoordExtractionUI();
+        document.getElementById('adminModal').classList.add('open');
+      };
+
+      document.getElementById('modalCopyCoordOnlyBtn').onclick = copyCoordOnly;
+      document.getElementById('modalCopySheetRowBtn').onclick = copySheetOneRow;
+
+      document.getElementById('adminSyncNowBtn').onclick = () => loadPlacesData(true);
+      document.getElementById('adminLoadSheetBtn').onclick = () => {
+        const inputUrl = document.getElementById('sheetUrlInput').value.trim();
+        localStorage.setItem('peace_sheet_url', inputUrl);
+        loadPlacesData(true);
+      };
+      document.getElementById('adminSaveSettingsBtn').onclick = () => {
+        const inputUrl = document.getElementById('sheetUrlInput').value.trim();
+        const inputFormUrl = document.getElementById('formUrlInput').value.trim();
+        const prevUrl = localStorage.getItem('peace_sheet_url') || APP_CONFIG.DEFAULT_SHEET_URL;
+
+        localStorage.setItem('peace_sheet_url', inputUrl);
+        localStorage.setItem('peace_form_url', inputFormUrl);
+        closeModal('adminModal');
+
+        if (inputUrl !== prevUrl) {
+          loadPlacesData(true);
+        } else {
+          showToast('설정이 저장되었습니다.');
+        }
+      };
+
+      document.getElementById('photoLightbox').onclick = () => {
+        document.getElementById('photoLightbox').classList.remove('open');
+      };
+    });
+  </script>
+</body>
+</html>

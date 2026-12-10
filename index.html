@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>평화·역사 현장 지도</title>
+  <title>여기로 - 한국현대사의 아픈 기억이 있는 길(路)</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
   <style>
@@ -19,6 +19,14 @@
       --accent-indigo-hover: #4338ca;
       --accent-indigo-bg: #eef2ff;
       --accent-indigo-border: #c7d2fe;
+      --era-japanese: #92400e;
+      --era-japanese-bg: #fef3c7;
+      --era-war: #b91c1c;
+      --era-war-bg: #fee2e2;
+      --era-democracy: #1d4ed8;
+      --era-democracy-bg: #dbeafe;
+      --era-statue: #7e22ce;
+      --era-statue-bg: #f3e8ff;
       --status-green: #047857;
       --status-green-bg: #d1fae5;
       --shadow-lg: 0 10px 25px -5px rgba(15, 23, 42, 0.14), 0 4px 10px -4px rgba(15, 23, 42, 0.08);
@@ -39,12 +47,12 @@
     .menu-btn {
       height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--border-color);
       background: #fff; display: flex; align-items: center; justify-content: center;
-      cursor: pointer; font-size: 13px; font-weight: 700; color: var(--text-main); flex-shrink: 0;
+      cursor: pointer; font-size: 13px; font-weight: 700; color: var(--text-main); flex-shrink: 0; white-space: nowrap;
     }
     .menu-btn:hover { background: var(--bg-subtle); }
     .brand-icon {
       width: 34px; height: 34px; border-radius: 10px; background: var(--primary); color: #fff;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 16px;
     }
     .brand-text { min-width: 0; }
     .brand-title { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -69,40 +77,22 @@
       position: fixed; top: 58px; left: 0; right: 0; bottom: 0; z-index: 1;
     }
 
-    /* 커스텀 누끼 이미지 마커 스타일 */
+    /* 커스텀 이미지 마커 (평화나비) */
     .custom-img-pin {
-      background: transparent;
-      border: none;
-    }
-    .img-marker-wrap {
-      position: relative;
-      width: 44px;
-      height: 58px;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: flex-end;
-      transition: transform 0.16s ease;
+      justify-content: center;
+      position: relative;
     }
-    .img-marker-wrap:hover {
-      transform: scale(1.12) translateY(-3px);
-      z-index: 999 !important;
-    }
-    .img-marker-wrap img {
-      width: 42px;
-      height: 50px;
+    .custom-img-pin img {
+      width: 34px;
+      height: 34px;
       object-fit: contain;
-      filter: drop-shadow(0 0 1.8px #ffffff) drop-shadow(0 0 1.8px #ffffff) drop-shadow(0 3px 5px rgba(15, 23, 42, 0.38));
-      pointer-events: none;
+      filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.45)) drop-shadow(0 0 1px rgba(255, 255, 255, 0.9));
+      transition: transform 0.15s ease;
     }
-    .img-marker-pointer {
-      width: 0;
-      height: 0;
-      border-left: 6px solid transparent;
-      border-right: 6px solid transparent;
-      border-top: 8px solid #7c3aed;
-      margin-top: -2px;
-      filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.25));
+    .custom-img-pin:hover img {
+      transform: scale(1.15);
     }
 
     /* 좌측 목록 사이드바 */
@@ -130,17 +120,16 @@
     }
     .search-input:focus { border-color: var(--primary); background: #fff; }
 
-    .era-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; max-height: 150px; overflow-y: auto; }
+    .era-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
     .era-chip {
-      display: flex; align-items: center; justify-content: space-between; gap: 4px;
+      display: flex; align-items: center; justify-content: space-between;
       padding: 7px 10px; border-radius: 999px; border: 1px solid var(--border-color);
       background: #fff; font-size: 12px; font-weight: 700; color: var(--text-main); cursor: pointer;
-      min-width: 0;
     }
     .era-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .era-chip-label { display: flex; align-items: center; gap: 6px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .era-chip-label { display: flex; align-items: center; gap: 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
-    .era-count { font-size: 11px; opacity: 0.75; flex-shrink: 0; }
+    .era-count { font-size: 11px; opacity: 0.75; flex-shrink: 0; margin-left: 4px; }
 
     .sub-filter-row {
       display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--text-sub); margin-bottom: 10px;
@@ -168,6 +157,11 @@
     .badge {
       font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
     }
+    .badge-jp { background: var(--era-japanese-bg); color: var(--era-japanese); }
+    .badge-war { background: var(--era-war-bg); color: var(--era-war); }
+    .badge-dem { background: var(--era-democracy-bg); color: var(--era-democracy); }
+    .badge-statue { background: var(--era-statue-bg); color: var(--era-statue); }
+    .badge-etc { background: #e2e8f0; color: #334155; }
     .badge-status { background: #f1f5f9; color: #334155; }
     .badge-status.done { background: var(--status-green-bg); color: var(--status-green); }
     .badge-media { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
@@ -297,12 +291,6 @@
       background: var(--primary); color: #fff; font-size: 13.5px; font-weight: 700; cursor: pointer;
     }
     .btn-full:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-form-link {
-      display: block; width: 100%; text-align: center; text-decoration: none;
-      padding: 11px; border-radius: 11px; background: var(--accent-indigo); color: #fff;
-      font-size: 13.5px; font-weight: 700; margin-bottom: 12px;
-    }
-    .btn-form-link:hover { background: var(--accent-indigo-hover); }
 
     /* 관리자 도구 UI */
     .admin-underline-tabs {
@@ -324,10 +312,7 @@
       border: 1px solid var(--accent-indigo-border);
       border-radius: 14px;
       padding: 16px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
       margin-bottom: 14px;
     }
     .coord-toggle-title { font-size: 14.5px; font-weight: 800; color: var(--text-main); margin-bottom: 4px; }
@@ -341,11 +326,8 @@
     .btn-mode-toggle.active { background: #dc2626; }
 
     .coord-result-card {
-      background: #f8fafc;
-      border: 1px solid var(--border-color);
-      border-radius: 14px;
-      padding: 16px 18px;
-      margin-bottom: 18px;
+      background: #f8fafc; border: 1px solid var(--border-color);
+      border-radius: 14px; padding: 16px 18px; margin-bottom: 18px;
     }
     .coord-info-row {
       display: flex; align-items: center; justify-content: space-between;
@@ -386,8 +368,7 @@
     .url-input-row { display: flex; align-items: center; gap: 8px; }
     .btn-dark-inline {
       background: #1e293b; color: #ffffff; border: none; border-radius: 10px;
-      padding: 10px 16px; font-size: 13px; font-weight: 700; cursor: pointer;
-      white-space: nowrap; flex-shrink: 0;
+      padding: 10px 16px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0;
     }
     .btn-dark-inline:hover { background: #0f172a; }
 
@@ -433,23 +414,19 @@
       font-size: 12.5px; max-width: calc(100vw - 24px); flex-wrap: wrap; justify-content: center;
     }
     .coord-banner.open { display: flex; }
-    .banner-search-wrap {
-      display: flex; align-items: center; gap: 4px; background: #1e293b;
-      padding: 3px 4px 3px 8px; border-radius: 8px; border: 1px solid #334155;
-    }
-    .banner-search-input {
-      background: transparent; border: none; color: #fff; font-size: 12px;
-      width: 150px; outline: none;
-    }
-    .banner-search-input::placeholder { color: #94a3b8; }
     .banner-btn-sub {
       background: #334155; color: #fff; border: none; padding: 5px 10px; border-radius: 7px; font-weight: 700; cursor: pointer; font-size: 11.5px;
     }
     .banner-btn-primary {
       background: #6366f1; color: #fff; border: none; padding: 5px 10px; border-radius: 7px; font-weight: 700; cursor: pointer; font-size: 11.5px;
     }
+    .banner-search-input {
+      background: #1e293b; color: #fff; border: 1px solid #475569; border-radius: 7px;
+      padding: 4px 8px; font-size: 12px; width: 150px; outline: none;
+    }
+    .banner-search-input::placeholder { color: #94a3b8; }
 
-    /* 간단한 알림 토스트 */
+    /* 토스트 알림 */
     .toast {
       position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%);
       background: rgba(15, 23, 42, 0.94); color: #fff; padding: 10px 18px;
@@ -467,7 +444,6 @@
       .layer-switcher { bottom: 14px; right: 12px; }
       .coord-toggle-card { flex-direction: column; align-items: flex-start; }
       .btn-mode-toggle { width: 100%; }
-      .banner-search-input { width: 120px; }
     }
   </style>
 </head>
@@ -479,8 +455,8 @@
       <button class="menu-btn" id="toggleSidebarBtn" title="목록 열기/닫기">목록</button>
       <div class="brand-icon">📍</div>
       <div class="brand-text">
-        <div class="brand-title">평화·역사 현장 지도</div>
-        <div class="brand-sub">일제강점기 · 한국전쟁 · 민주화운동 · 평화의 소녀상</div>
+        <div class="brand-title">여기로</div>
+        <div class="brand-sub">&lt;여&gt;기 한국현대사의 아픈 &lt;기&gt;억이 있는 길(路)</div>
       </div>
     </div>
     <div class="header-right">
@@ -491,11 +467,9 @@
 
   <!-- 좌표 수정 모드 상단 플로팅 바 -->
   <div class="coord-banner" id="coordBanner">
-    <div class="banner-search-wrap">
-      <input type="text" class="banner-search-input" id="bannerPlaceSearch" placeholder="주소·지역 빠른 이동" />
-      <button class="banner-btn-sub" id="bannerPlaceSearchBtn">이동</button>
-    </div>
-    <span id="coordBannerText">마커를 드래그하거나 지도를 클릭해 좌표를 추출하세요</span>
+    <input type="text" class="banner-search-input" id="bannerQuickSearch" placeholder="지역·장소 빠른 이동" />
+    <button class="banner-btn-sub" id="bannerQuickSearchBtn">이동</button>
+    <span id="coordBannerText">마커 드래그 또는 지도 클릭</span>
     <button class="banner-btn-sub" id="bannerCopyCoordBtn" style="display:none;">좌표만 복사</button>
     <button class="banner-btn-primary" id="bannerCopyRowBtn" style="display:none;">시트 1줄 복사</button>
     <button class="banner-btn-sub" id="bannerOpenAdminBtn">관리자 창</button>
@@ -557,25 +531,23 @@
     <button class="layer-btn" data-layer="hybrid">하이브리드</button>
   </div>
 
-  <!-- 현장 제보 모달 -->
+  <!-- 현장 제보 입력 팝업 모달 -->
   <div class="modal-backdrop" id="reportModal">
     <div class="modal-box">
       <div class="modal-head">
         <span class="modal-title">현장 제보하기</span>
         <button class="detail-close" onclick="closeModal('reportModal')">✕</button>
       </div>
-
-      <a class="btn-form-link" id="reportGoogleFormBtn" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">
-        온라인 제보 폼 바로가기 ↗
-      </a>
-
+      <p style="font-size:12.5px; color:var(--text-sub); margin-bottom:14px; line-height:1.5;">
+        알고 계신 한국현대사의 기억 현장을 제보해 주시면 관리자 검토 후 &lt;여기로&gt; 지도에 등록됩니다.
+      </p>
       <div class="form-group">
-        <label class="form-label">시대 구분</label>
+        <label class="form-label">시대 구분 (카테고리)</label>
         <select class="form-select" id="repEra"></select>
       </div>
       <div class="form-group">
         <label class="form-label">현장 명칭 *</label>
-        <input type="text" class="form-input" id="repName" placeholder="예: OO지역 민간인 희생지 / OO 평화의 소녀상" />
+        <input type="text" class="form-input" id="repName" placeholder="예: OO지역 민간인 희생지" />
       </div>
       <div class="form-group">
         <label class="form-label">주소 또는 위치 설명 *</label>
@@ -589,7 +561,11 @@
         <label class="form-label">참고 영상·사진 링크 (선택)</label>
         <input type="text" class="form-input" id="repMedia" placeholder="유튜브 또는 사진 링크가 있다면 붙여넣어 주세요" />
       </div>
-      <button class="btn-full" id="submitReportBtn">제보 접수하기</button>
+      <div class="form-group" style="margin-bottom:16px;">
+        <label class="form-label">제보자 연락처 (선택)</label>
+        <input type="text" class="form-input" id="repContact" placeholder="추가 확인이 필요할 경우 연락받을 전화번호 또는 이메일" />
+      </div>
+      <button class="btn-full" id="submitReportBtn">제보 제출하기</button>
     </div>
   </div>
 
@@ -660,14 +636,14 @@
           </div>
 
           <div class="header-spec-card">
-            <div class="header-spec-title">표준 9열 헤더 (D열에 구글 지도 URL / 전체 플러스 코드 입력도 자동 지원):</div>
+            <div class="header-spec-title">표준 9열 헤더 (D열에 구글지도 URL / 플러스코드 입력 가능):</div>
             <div class="header-spec-cols">시대 구분 | 장소명 | 주소 | 위도 | 경도 | 사건 개요 | 현장 팻말 유무 | 사진 링크 | 참고 자료</div>
           </div>
 
           <div class="form-group" style="margin-bottom: 16px;">
-            <label class="form-label">시민 제보 구글 폼 URL (선택 사항)</label>
-            <input type="text" class="form-input" id="formUrlInput" placeholder="https://forms.gle/..." />
-            <p class="form-help-text">입력해 두면 '현장 제보하기' 창에 온라인 제보 폼 바로가기 버튼이 표시됩니다.</p>
+            <label class="form-label">시민 제보 자동 접수 URL (Apps Script 웹 앱 URL)</label>
+            <input type="text" class="form-input" id="formUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+            <p class="form-help-text">시민이 '현장 제보하기' 팝업에서 제출한 내용이 제보 접수함 구글 시트에 자동 저장됩니다.</p>
           </div>
         </div>
 
@@ -691,80 +667,20 @@
 
   <script>
     // =========================================================
-    // 1. 기본 설정 (관리자 비밀번호, 구글 시트, 시민 제보 접수 URL)
+    // 1. 기본 설정 및 카테고리별 커스텀 마커 이미지 설정
     // =========================================================
     const APP_CONFIG = {
       ADMIN_PIN: '061%',
       DEFAULT_SHEET_URL: 'https://docs.google.com/spreadsheets/d/1RjhEit0ozq7z2hUIghxle9KH3aEB6ByUbQgTlR2A478/export?format=csv',
-      DEFAULT_REPORT_API_URL: 'https://script.google.com/macros/s/AKfycbwow2a0a9IdCadSnwT_IjBOVU0GA7OzYjiN2I_iT1BeCllOwrIUCFCPG3mjB9MBQE68/exec',
-      DEFAULT_FORM_URL: ''
+      DEFAULT_REPORT_API_URL: 'https://script.google.com/macros/s/AKfycbwow2a0a9IdCadSnwT_IjBOVU0GA7OzYjiN2I_iT1BeCllOwrIUCFCPG3mjB9MBQE68/exec'
     };
 
-    // 카테고리별 커스텀 누끼 이미지 파일명 (peace-map\코드\마커이미지 폴더 자동 인식)
-    const CATEGORY_ICON_FILES = {
-      '평화의 소녀상': 'girl.png'
+    // 카테고리별 전용 누끼 이미지 파일명 (향후 다른 카테고리도 한 줄씩 추가 가능)
+    const CATEGORY_ICON_IMAGES = {
+      '평화의 소녀상': '평화나비.png'
     };
 
-    // index.html 위치에 따라 아래 폴더 경로를 순서대로 자동 탐색
-    const MARKER_IMAGE_DIRS = [
-      '코드/마커이미지/',
-      '마커이미지/',
-      ''
-    ];
-
-    // 기본 카테고리 순서 및 색상 (새 카테고리가 시트에 추가되면 아래 팔레트에서 자동 배정)
-    const BASE_CATEGORIES = ['일제강점기', '한국전쟁', '민주화운동', '평화의 소녀상'];
-
-    const FIXED_CATEGORY_STYLES = {
-      '일제강점기': { dot: '#b45309', bg: '#fef3c7', text: '#92400e' },
-      '한국전쟁': { dot: '#dc2626', bg: '#fee2e2', text: '#b91c1c' },
-      '민주화운동': { dot: '#2563eb', bg: '#dbeafe', text: '#1d4ed8' },
-      '평화의 소녀상': { dot: '#7c3aed', bg: '#ede9fe', text: '#5b21b6' }
-    };
-
-    const EXTRA_COLOR_PALETTE = [
-      { dot: '#0d9488', bg: '#ccfbf1', text: '#115e59' }, // 청록
-      { dot: '#db2777', bg: '#fce7f3', text: '#9d174d' }, // 분홍
-      { dot: '#ea580c', bg: '#ffedd5', text: '#9a3412' }, // 주황
-      { dot: '#059669', bg: '#d1fae5', text: '#065f46' }, // 초록
-      { dot: '#4f46e5', bg: '#e0e7ff', text: '#3730a3' }, // 남색
-      { dot: '#0284c7', bg: '#e0f2fe', text: '#075985' }  // 하늘
-    ];
-
-    const dynamicCategoryStyleMap = {};
-
-    function getCategoryStyle(eraRaw) {
-      const era = (eraRaw || '').trim();
-      if (FIXED_CATEGORY_STYLES[era]) return FIXED_CATEGORY_STYLES[era];
-      if (era.includes('일제')) return FIXED_CATEGORY_STYLES['일제강점기'];
-      if (era.includes('한국전쟁')) return FIXED_CATEGORY_STYLES['한국전쟁'];
-      if (era.includes('민주')) return FIXED_CATEGORY_STYLES['민주화운동'];
-      if (era.includes('소녀상')) return FIXED_CATEGORY_STYLES['평화의 소녀상'];
-
-      if (!dynamicCategoryStyleMap[era]) {
-        const idx = Object.keys(dynamicCategoryStyleMap).length % EXTRA_COLOR_PALETTE.length;
-        dynamicCategoryStyleMap[era] = EXTRA_COLOR_PALETTE[idx];
-      }
-      return dynamicCategoryStyleMap[era];
-    }
-
-    function getCategoryIconFile(eraRaw) {
-      const era = (eraRaw || '').trim();
-      if (CATEGORY_ICON_FILES[era]) return CATEGORY_ICON_FILES[era];
-      if (era.includes('소녀상') && CATEGORY_ICON_FILES['평화의 소녀상']) {
-        return CATEGORY_ICON_FILES['평화의 소녀상'];
-      }
-      return null;
-    }
-
-    function getActiveCategories() {
-      const set = new Set(BASE_CATEGORIES);
-      allPlaces.forEach(p => {
-        const era = (p.era || '').trim();
-        if (era) set.add(era);
-      });
-      return Array.from(set);
-    }
+    const DEFAULT_CATEGORIES = ['일제강점기', '한국전쟁', '민주화운동', '평화의 소녀상'];
 
     const FALLBACK_PLACES = [
       {
@@ -867,83 +783,7 @@
     }
 
     // =========================================================
-    // 2. 좌표 자동 해석기 (위도/경도, 구글 지도 URL, 전체 플러스 코드)
-    // =========================================================
-    function decodeFullPlusCode(raw) {
-      if (!raw) return null;
-      const match = raw.toUpperCase().match(/\b([23456789CFGHJMPQRVWX]{8}\+[23456789CFGHJMPQRVWX]{2,3})\b/);
-      if (!match) return null;
-
-      const alphabet = '23456789CFGHJMPQRVWX';
-      const clean = match[1].replace('+', '');
-      let lat = -90.0;
-      let lng = -180.0;
-      let latRes = 20.0;
-      let lngRes = 20.0;
-
-      const pairLen = Math.min(clean.length, 10);
-      for (let i = 0; i < pairLen; i += 2) {
-        const latVal = alphabet.indexOf(clean[i]);
-        const lngVal = alphabet.indexOf(clean[i + 1]);
-        if (latVal < 0 || lngVal < 0) return null;
-        lat += latVal * latRes;
-        lng += lngVal * lngRes;
-        if (i + 2 < pairLen) {
-          latRes /= 20.0;
-          lngRes /= 20.0;
-        }
-      }
-
-      for (let i = 10; i < clean.length; i++) {
-        const val = alphabet.indexOf(clean[i]);
-        if (val < 0) return null;
-        latRes /= 5.0;
-        lngRes /= 4.0;
-        lat += Math.floor(val / 4) * latRes;
-        lng += (val % 4) * lngRes;
-      }
-
-      return {
-        lat: Number((lat + latRes / 2).toFixed(6)),
-        lng: Number((lng + lngRes / 2).toFixed(6))
-      };
-    }
-
-    function extractCoordsFromRow(colD, colE) {
-      const rawD = (colD || '').trim();
-      const rawE = (colE || '').trim();
-      const combined = `${rawD} ${rawE}`.trim();
-
-      const bangMatch = combined.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);
-      if (bangMatch) {
-        return { lat: parseFloat(bangMatch[1]), lng: parseFloat(bangMatch[2]) };
-      }
-      const atMatch = combined.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
-      if (atMatch) {
-        return { lat: parseFloat(atMatch[1]), lng: parseFloat(atMatch[2]) };
-      }
-
-      const plusDecoded = decodeFullPlusCode(combined);
-      if (plusDecoded) {
-        return plusDecoded;
-      }
-
-      const pairMatch = rawD.match(/^(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)$/);
-      if (pairMatch && !rawE) {
-        return { lat: parseFloat(pairMatch[1]), lng: parseFloat(pairMatch[2]) };
-      }
-
-      const lat = parseFloat(rawD.replace(/,/g, '').trim());
-      const lng = parseFloat(rawE.replace(/,/g, '').trim());
-      if (!isNaN(lat) && !isNaN(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180) {
-        return { lat, lng };
-      }
-
-      return null;
-    }
-
-    // =========================================================
-    // 3. 지도 초기화 (한국어 + 대한민국 동해 표기)
+    // 2. 지도 초기화 (한국어 + 동해 표기 hl=ko&gl=KR)
     // =========================================================
     function initMap() {
       map = L.map('map', {
@@ -992,35 +832,6 @@
       });
     }
 
-    async function searchAndMoveMap() {
-      const q = document.getElementById('bannerPlaceSearch').value.trim();
-      if (!q) return;
-
-      const direct = extractCoordsFromRow(q, '');
-      if (direct) {
-        map.flyTo([direct.lat, direct.lng], 16, { duration: 0.6 });
-        showToast('해당 좌표로 이동했습니다. 정확한 지점을 클릭하세요.');
-        return;
-      }
-
-      try {
-        showToast('위치를 찾는 중...');
-        const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(q)}`;
-        const res = await fetch(url, { headers: { 'Accept-Language': 'ko' } });
-        const data = await res.json();
-        if (data && data.length > 0) {
-          const lat = parseFloat(data[0].lat);
-          const lng = parseFloat(data[0].lon);
-          map.flyTo([lat, lng], 16, { duration: 0.7 });
-          showToast('검색 위치로 이동했습니다. 정확한 지점을 클릭하세요.');
-        } else {
-          showToast('검색 결과가 없습니다. 시/군/구 + 동 이름으로 검색해 보세요.');
-        }
-      } catch (e) {
-        showToast('위치 검색 중 오류가 발생했습니다.');
-      }
-    }
-
     function updateCoordExtractionUI() {
       const placeLabel = editedTargetPlace ? editedTargetPlace.name : '지도 직접 지정 위치';
       const coordDisplay = (extractedLat !== null && extractedLng !== null)
@@ -1036,7 +847,7 @@
         document.getElementById('bannerCopyCoordBtn').style.display = 'inline-block';
         document.getElementById('bannerCopyRowBtn').style.display = 'inline-block';
       } else {
-        document.getElementById('coordBannerText').textContent = '마커를 드래그하거나 지도를 클릭해 좌표를 추출하세요';
+        document.getElementById('coordBannerText').textContent = '마커 드래그 또는 지도 클릭';
         document.getElementById('bannerCopyCoordBtn').style.display = 'none';
         document.getElementById('bannerCopyRowBtn').style.display = 'none';
       }
@@ -1082,7 +893,7 @@
         return;
       }
       const p = editedTargetPlace || {
-        era: currentEra !== 'ALL' ? currentEra : '한국전쟁',
+        era: '한국전쟁',
         name: '새 현장 명칭 입력',
         address: '주소 입력',
         description: '',
@@ -1106,6 +917,67 @@
       navigator.clipboard.writeText(rowText).then(() => {
         showToast('구글 시트용 1줄(A~I열)이 복사되었습니다.');
       });
+    }
+
+    // =========================================================
+    // 3. 좌표 자동 파싱 (위도/경도, 구글지도 URL, 전체 플러스 코드)
+    // =========================================================
+    function decodeFullPlusCode(code) {
+      const ALPHABET = '23456789CFGHJMPQRVWX';
+      const clean = code.toUpperCase().replace(/\s+/g, '');
+      if (!/^[23456789CFGHJMPQRVWX]{8}\+[23456789CFGHJMPQRVWX]{2,}$/.test(clean)) return null;
+      const stripped = clean.replace('+', '');
+      let lat = 0, lng = 0;
+      let latRes = 20, lngRes = 20;
+      for (let i = 0; i < Math.min(stripped.length, 10); i += 2) {
+        const latVal = ALPHABET.indexOf(stripped[i]);
+        const lngVal = ALPHABET.indexOf(stripped[i + 1]);
+        if (latVal < 0 || lngVal < 0) return null;
+        lat += latVal * latRes;
+        lng += lngVal * lngRes;
+        latRes /= 20;
+        lngRes /= 20;
+      }
+      lat = lat - 90 + (latRes * 10);
+      lng = lng - 180 + (lngRes * 10);
+      return { lat, lng };
+    }
+
+    function parseCoordinates(rawD, rawE) {
+      const d = String(rawD || '').trim();
+      const e = String(rawE || '').trim();
+
+      // 1) 구글 지도 URL에서 좌표 추출 (!3d...!4d... 우선, 없으면 @lat,lng)
+      if (/^https?:\/\//i.test(d)) {
+        const pinMatch = d.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);
+        if (pinMatch) return { lat: parseFloat(pinMatch[1]), lng: parseFloat(pinMatch[2]) };
+        const atMatch = d.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
+        if (atMatch) return { lat: parseFloat(atMatch[1]), lng: parseFloat(atMatch[2]) };
+        const qMatch = d.match(/[?&](?:q|ll)=(-?\d+\.\d+),(-?\d+\.\d+)/);
+        if (qMatch) return { lat: parseFloat(qMatch[1]), lng: parseFloat(qMatch[2]) };
+      }
+
+      // 2) 전체 플러스 코드 (예: 8Q98HXPX+2R)
+      if (d.includes('+')) {
+        const pc = decodeFullPlusCode(d);
+        if (pc) return pc;
+      }
+
+      // 3) D열 한 칸에 "위도, 경도"가 같이 들어간 경우
+      if (d.includes(',') && !e) {
+        const parts = d.split(',').map(s => parseFloat(s.trim()));
+        if (parts.length >= 2 && !isNaN(parts[0]) && !isNaN(parts[1])) {
+          return { lat: parts[0], lng: parts[1] };
+        }
+      }
+
+      // 4) 일반 위도(D열), 경도(E열)
+      const lat = parseFloat(d.replace(/,/g, ''));
+      const lng = parseFloat(e.replace(/,/g, ''));
+      if (!isNaN(lat) && !isNaN(lng)) {
+        return { lat, lng };
+      }
+      return null;
     }
 
     // =========================================================
@@ -1216,7 +1088,7 @@
           const era = (r[0] || '').trim();
           const name = (r[1] || '').trim();
           const address = (r[2] || '').trim();
-          const coords = extractCoordsFromRow(r[3], r[4]);
+          const coords = parseCoordinates(r[3], r[4]);
 
           if (!name || !coords) continue;
 
@@ -1354,100 +1226,111 @@
     }
 
     // =========================================================
-    // 6. 동적 카테고리 필터, 목록 및 커스텀 마커 렌더링
+    // 6. 동적 카테고리, 목록 및 커스텀 마커(평화나비) 렌더링
     // =========================================================
-    function buildFallbackPinHtml(dotColor) {
-      return `<div style="width:26px;height:26px;border-radius:50% 50% 50% 0;background:${dotColor};transform:rotate(-45deg);border:2.5px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,0.32);display:flex;align-items:center;justify-content:center;">
-                <div style="width:8px;height:8px;border-radius:50%;background:#fff;transform:rotate(45deg);"></div>
-              </div>`;
+    function getEraColor(era) {
+      if (era.includes('일제')) return '#b45309';
+      if (era.includes('한국전쟁')) return '#dc2626';
+      if (era.includes('민주')) return '#2563eb';
+      if (era.includes('소녀상')) return '#eab308';
+      return '#0f766e';
     }
 
-    // 여러 후보 경로를 순서대로 시도하다가 모두 없으면 기본 핀으로 안전 대체
-    window.handleMarkerImgError = function(imgEl, dotColor) {
-      const fileName = imgEl.dataset.file || '';
-      const nextIdx = parseInt(imgEl.dataset.idx || '0', 10) + 1;
-      if (fileName && nextIdx < MARKER_IMAGE_DIRS.length) {
-        imgEl.dataset.idx = String(nextIdx);
-        imgEl.src = encodeURI(MARKER_IMAGE_DIRS[nextIdx] + fileName);
+    function getEraBadgeClass(era) {
+      if (era.includes('일제')) return 'badge-jp';
+      if (era.includes('한국전쟁')) return 'badge-war';
+      if (era.includes('민주')) return 'badge-dem';
+      if (era.includes('소녀상')) return 'badge-statue';
+      return 'badge-etc';
+    }
+
+    function getCategoryImageFile(era) {
+      for (const [key, filename] of Object.entries(CATEGORY_ICON_IMAGES)) {
+        if (era.includes(key) || (key === '평화의 소녀상' && era.includes('소녀상'))) {
+          return filename;
+        }
+      }
+      return null;
+    }
+
+    // 이미지 로드 실패 시 경로 순차 탐색 -> 모두 실패 시 기본 핀 표시
+    window.handleMarkerImgError = function(imgEl, filename, fallbackColor) {
+      const step = parseInt(imgEl.dataset.step || '0', 10);
+      const candidates = [
+        `마커이미지/${filename}`,
+        `코드/마커이미지/${filename}`,
+        `${filename}`
+      ];
+      if (step + 1 < candidates.length) {
+        imgEl.dataset.step = String(step + 1);
+        imgEl.src = candidates[step + 1];
       } else {
-        imgEl.parentElement.innerHTML = buildFallbackPinHtml(dotColor);
+        const parent = imgEl.parentElement;
+        if (parent) {
+          parent.innerHTML = `<div style="width:26px;height:26px;border-radius:50% 50% 50% 0;background:${fallbackColor};transform:rotate(-45deg);border:2.5px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,0.32);display:flex;align-items:center;justify-content:center;"><div style="width:8px;height:8px;border-radius:50%;background:#fff;transform:rotate(45deg);"></div></div>`;
+        }
       }
     };
 
     function createCustomMarkerIcon(era) {
-      const style = getCategoryStyle(era);
-      const imgFile = getCategoryIconFile(era);
+      const color = getEraColor(era);
+      const imgFile = getCategoryImageFile(era);
 
-      // 전용 누끼 이미지가 지정된 카테고리 (예: 평화의 소녀상 -> 코드/마커이미지/girl.png)
       if (imgFile) {
-        const firstSrc = encodeURI(MARKER_IMAGE_DIRS[0] + imgFile);
         return L.divIcon({
           className: 'custom-img-pin',
-          html: `
-            <div class="img-marker-wrap">
-              <img src="${firstSrc}" data-file="${imgFile}" data-idx="0" alt="${era}" onerror="window.handleMarkerImgError(this, '${style.dot}')" />
-              <div class="img-marker-pointer" style="border-top-color:${style.dot};"></div>
-            </div>
-          `,
-          iconSize: [44, 58],
-          iconAnchor: [22, 58]
+          html: `<img src="마커이미지/${imgFile}" data-step="0" alt="${era}" onerror="handleMarkerImgError(this, '${imgFile}', '${color}')" />`,
+          iconSize: [34, 34],
+          iconAnchor: [17, 17]
         });
       }
 
-      // 기본 물방울 마커
       return L.divIcon({
         className: 'custom-pin',
-        html: buildFallbackPinHtml(style.dot),
+        html: `<div style="width:26px;height:26px;border-radius:50% 50% 50% 0;background:${color};transform:rotate(-45deg);border:2.5px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,0.32);display:flex;align-items:center;justify-content:center;">
+                 <div style="width:8px;height:8px;border-radius:50%;background:#fff;transform:rotate(45deg);"></div>
+               </div>`,
         iconSize: [26, 26],
         iconAnchor: [13, 26]
       });
     }
 
     function renderCategoryFilters() {
-      const categories = getActiveCategories();
+      const categories = [...DEFAULT_CATEGORIES];
+      allPlaces.forEach(p => {
+        if (p.era && !categories.includes(p.era)) {
+          categories.push(p.era);
+        }
+      });
+
       const filterEl = document.getElementById('eraFilters');
       filterEl.innerHTML = '';
 
+      // 전체 보기 버튼
       const allBtn = document.createElement('button');
       allBtn.className = `era-chip ${currentEra === 'ALL' ? 'active' : ''}`;
-      allBtn.innerHTML = `
-        <span class="era-chip-label">전체 보기</span>
-        <span class="era-count">${allPlaces.length}</span>
-      `;
-      allBtn.onclick = () => {
-        currentEra = 'ALL';
-        renderApp();
-      };
+      allBtn.innerHTML = `<span class="era-chip-label">전체 보기</span><span class="era-count">${allPlaces.length}</span>`;
+      allBtn.onclick = () => { currentEra = 'ALL'; renderApp(); };
       filterEl.appendChild(allBtn);
 
+      // 각 카테고리 버튼
       categories.forEach(cat => {
-        const style = getCategoryStyle(cat);
         const count = allPlaces.filter(p => p.era === cat).length;
         const btn = document.createElement('button');
         btn.className = `era-chip ${currentEra === cat ? 'active' : ''}`;
         btn.innerHTML = `
-          <span class="era-chip-label"><i class="dot" style="background:${style.dot}"></i>${cat}</span>
+          <span class="era-chip-label"><i class="dot" style="background:${getEraColor(cat)};"></i>${cat}</span>
           <span class="era-count">${count}</span>
         `;
-        btn.onclick = () => {
-          currentEra = cat;
-          renderApp();
-        };
+        btn.onclick = () => { currentEra = cat; renderApp(); };
         filterEl.appendChild(btn);
       });
 
-      const repEraSelect = document.getElementById('repEra');
-      const prevVal = repEraSelect.value;
-      repEraSelect.innerHTML = '';
-      categories.forEach(cat => {
-        const opt = document.createElement('option');
-        opt.value = cat;
-        opt.textContent = cat;
-        repEraSelect.appendChild(opt);
-      });
-      if (prevVal && categories.includes(prevVal)) {
-        repEraSelect.value = prevVal;
-      }
+      // 제보 모달 선택 목록 갱신
+      const repSelect = document.getElementById('repEra');
+      const prevVal = repSelect.value;
+      repSelect.innerHTML = categories.map(c => `<option value="${c}">${c}</option>`).join('');
+      if (prevVal && categories.includes(prevVal)) repSelect.value = prevVal;
     }
 
     function renderApp() {
@@ -1470,7 +1353,6 @@
       markersLayer.clearLayers();
 
       filtered.forEach(place => {
-        const catStyle = getCategoryStyle(place.era);
         const mediaItems = extractMediaItems(place.media);
         const hasVideo = mediaItems.some(m => m.type === 'youtube');
         const hasPhoto = mediaItems.some(m => m.type === 'image');
@@ -1479,7 +1361,7 @@
         card.className = `place-card ${place.id === selectedPlaceId ? 'selected' : ''}`;
         card.innerHTML = `
           <div class="card-badges">
-            <span class="badge" style="background:${catStyle.bg};color:${catStyle.text};">${place.era}</span>
+            <span class="badge ${getEraBadgeClass(place.era)}">${place.era}</span>
             ${place.status ? `<span class="badge badge-status ${place.status.includes('팻말 설치 완료') ? 'done' : ''}">${place.status}</span>` : ''}
             ${hasVideo ? `<span class="badge badge-media">▶ 영상</span>` : ''}
             ${hasPhoto ? `<span class="badge badge-status">📷 사진</span>` : ''}
@@ -1529,10 +1411,9 @@
         document.getElementById('sidebar').classList.add('closed');
       }
 
-      const catStyle = getCategoryStyle(place.era);
       const badgesEl = document.getElementById('detailBadges');
       badgesEl.innerHTML = `
-        <span class="badge" style="background:${catStyle.bg};color:${catStyle.text};">${place.era}</span>
+        <span class="badge ${getEraBadgeClass(place.era)}">${place.era}</span>
         ${place.status ? `<span class="badge badge-status ${place.status.includes('팻말 설치 완료') ? 'done' : ''}">${place.status}</span>` : ''}
       `;
 
@@ -1591,6 +1472,7 @@
         renderApp();
       };
 
+      // 검색 및 필터
       document.getElementById('searchInput').oninput = (e) => {
         searchQuery = e.target.value.trim();
         renderApp();
@@ -1602,6 +1484,7 @@
 
       document.getElementById('refreshSheetBtn').onclick = () => loadPlacesData(true);
 
+      // 지도 레이어 전환
       document.querySelectorAll('.layer-btn').forEach(btn => {
         btn.onclick = () => {
           document.querySelectorAll('.layer-btn').forEach(b => b.classList.remove('active'));
@@ -1612,73 +1495,91 @@
         };
       });
 
-      document.getElementById('openReportBtn').onclick = () => {
-        const savedFormUrl = (localStorage.getItem('peace_form_url') || APP_CONFIG.DEFAULT_FORM_URL || '').trim();
-        const formBtn = document.getElementById('reportGoogleFormBtn');
-        if (savedFormUrl && /^https?:\/\//i.test(savedFormUrl)) {
-          formBtn.href = savedFormUrl;
-          formBtn.style.display = 'block';
-        } else {
-          formBtn.style.display = 'none';
+      // 좌표 수정 모드 빠른 지역 이동 검색
+      async function quickMoveToRegion() {
+        const q = document.getElementById('bannerQuickSearch').value.trim();
+        if (!q) return;
+        try {
+          const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(q)}&limit=1`);
+          const data = await res.json();
+          if (data && data.length > 0) {
+            map.flyTo([parseFloat(data[0].lat), parseFloat(data[0].lon)], 15);
+            showToast(`'${q}' 위치로 이동했습니다.`);
+          } else {
+            showToast('검색 결과를 찾지 못했습니다.');
+          }
+        } catch (err) {
+          showToast('검색 중 오류가 발생했습니다.');
         }
+      }
+      document.getElementById('bannerQuickSearchBtn').onclick = quickMoveToRegion;
+      document.getElementById('bannerQuickSearch').onkeydown = (e) => {
+        if (e.key === 'Enter') quickMoveToRegion();
+      };
+
+      // 현장 제보 팝업 열기
+      document.getElementById('openReportBtn').onclick = () => {
         document.getElementById('reportModal').classList.add('open');
       };
 
+      // 제보 제출하기
       document.getElementById('submitReportBtn').onclick = async () => {
         const era = document.getElementById('repEra').value;
         const name = document.getElementById('repName').value.trim();
-        const addr = document.getElementById('repAddr').value.trim();
-        const desc = document.getElementById('repDesc').value.trim();
+        const address = document.getElementById('repAddr').value.trim();
+        const description = document.getElementById('repDesc').value.trim();
         const media = document.getElementById('repMedia').value.trim();
+        const contact = document.getElementById('repContact').value.trim();
 
-        if (!name || !addr) {
+        if (!name || !address) {
           showToast('현장 명칭과 주소를 입력해 주세요.');
           return;
         }
 
-        const btn = document.getElementById('submitReportBtn');
-        const apiUrl = APP_CONFIG.DEFAULT_REPORT_API_URL;
+        const apiUrl = (localStorage.getItem('peace_report_api_url') || APP_CONFIG.DEFAULT_REPORT_API_URL || '').trim();
+        if (!apiUrl || !/^https?:\/\//i.test(apiUrl)) {
+          showToast('아직 관리자 도구에 제보 자동 접수 URL이 연결되지 않았습니다.');
+          return;
+        }
 
-        if (apiUrl) {
-          btn.disabled = true;
-          btn.textContent = '접수 중...';
-          try {
-            await fetch(apiUrl, {
-              method: 'POST',
-              mode: 'no-cors',
-              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-              body: JSON.stringify({ era, name, address: addr, description: desc, media })
-            });
-            document.getElementById('repName').value = '';
-            document.getElementById('repAddr').value = '';
-            document.getElementById('repDesc').value = '';
-            document.getElementById('repMedia').value = '';
-            closeModal('reportModal');
-            showToast('소중한 현장 제보가 접수되었습니다. 감사합니다!');
-          } catch (err) {
-            showToast('제보 전송 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.');
-          } finally {
-            btn.disabled = false;
-            btn.textContent = '제보 접수하기';
-          }
-        } else {
-          const line = `${era}\t${name}\t${addr}\t\t\t${desc}\t제보 접수\t${media}`;
-          navigator.clipboard.writeText(line).then(() => {
-            showToast('제보 내용이 복사되었습니다.');
-            closeModal('reportModal');
+        const btn = document.getElementById('submitReportBtn');
+        btn.disabled = true;
+        btn.textContent = '제출 중...';
+
+        try {
+          await fetch(apiUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ era, name, address, description, media, contact })
           });
+
+          document.getElementById('repName').value = '';
+          document.getElementById('repAddr').value = '';
+          document.getElementById('repDesc').value = '';
+          document.getElementById('repMedia').value = '';
+          document.getElementById('repContact').value = '';
+          closeModal('reportModal');
+          showToast('제보가 정상적으로 접수되었습니다. 감사합니다!');
+        } catch (err) {
+          showToast('전송 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '제보 제출하기';
         }
       };
 
+      // 관리자 모달 열기
       document.getElementById('openAdminBtn').onclick = () => {
         document.getElementById('adminAuthError').style.display = 'none';
         document.getElementById('adminPinInput').value = '';
         document.getElementById('sheetUrlInput').value = localStorage.getItem('peace_sheet_url') || APP_CONFIG.DEFAULT_SHEET_URL;
-        document.getElementById('formUrlInput').value = localStorage.getItem('peace_form_url') || APP_CONFIG.DEFAULT_FORM_URL;
+        document.getElementById('formUrlInput').value = localStorage.getItem('peace_report_api_url') || APP_CONFIG.DEFAULT_REPORT_API_URL;
         updateCoordExtractionUI();
         document.getElementById('adminModal').classList.add('open');
       };
 
+      // 비밀번호 확인
       document.getElementById('adminLoginBtn').onclick = () => {
         const val = document.getElementById('adminPinInput').value;
         if (val === APP_CONFIG.ADMIN_PIN) {
@@ -1693,6 +1594,7 @@
         if (e.key === 'Enter') document.getElementById('adminLoginBtn').click();
       };
 
+      // 밑줄 탭 전환
       document.querySelectorAll('.admin-u-tab').forEach(btn => {
         btn.onclick = () => {
           document.querySelectorAll('.admin-u-tab').forEach(b => b.classList.remove('active'));
@@ -1703,11 +1605,6 @@
       });
 
       document.getElementById('toggleCoordModeBtn').onclick = () => setCoordEditMode(!coordMode);
-      document.getElementById('bannerPlaceSearchBtn').onclick = searchAndMoveMap;
-      document.getElementById('bannerPlaceSearch').onkeydown = (e) => {
-        if (e.key === 'Enter') searchAndMoveMap();
-      };
-
       document.getElementById('closeCoordModeBtn').onclick = () => setCoordEditMode(false);
       document.getElementById('bannerCopyCoordBtn').onclick = copyCoordOnly;
       document.getElementById('bannerCopyRowBtn').onclick = copySheetOneRow;
@@ -1725,13 +1622,14 @@
         localStorage.setItem('peace_sheet_url', inputUrl);
         loadPlacesData(true);
       };
+
       document.getElementById('adminSaveSettingsBtn').onclick = () => {
         const inputUrl = document.getElementById('sheetUrlInput').value.trim();
-        const inputFormUrl = document.getElementById('formUrlInput').value.trim();
+        const inputReportApiUrl = document.getElementById('formUrlInput').value.trim();
         const prevUrl = localStorage.getItem('peace_sheet_url') || APP_CONFIG.DEFAULT_SHEET_URL;
 
         localStorage.setItem('peace_sheet_url', inputUrl);
-        localStorage.setItem('peace_form_url', inputFormUrl);
+        localStorage.setItem('peace_report_api_url', inputReportApiUrl);
         closeModal('adminModal');
 
         if (inputUrl !== prevUrl) {

@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>여기로 - 한국현대사의 아픈 기억이 있는 길(路)</title>
-  <link rel="stylesheet" href="[https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css](https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css)" />
-  <link rel="stylesheet" href="[https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css](https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css)" />
-  <link rel="stylesheet" href="[https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.Default.css](https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.Default.css)" />
-  <script src="[https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js](https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js)"></script>
-  <script src="[https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js](https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js)"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
   <style>
     :root {
       --bg-surface: #ffffff;
@@ -698,7 +698,7 @@
           <div class="form-group">
             <label class="form-label">구글 시트 CSV URL</label>
             <div class="url-input-row">
-              <input type="text" class="form-input" id="sheetUrlInput" placeholder="[https://docs.google.com/spreadsheets/d/](https://docs.google.com/spreadsheets/d/)..." />
+              <input type="text" class="form-input" id="sheetUrlInput" placeholder="https://docs.google.com/spreadsheets/d/..." />
               <button type="button" class="btn-dark-inline" id="adminLoadSheetBtn">불러오기</button>
             </div>
           </div>
@@ -710,7 +710,7 @@
 
           <div class="form-group" style="margin-bottom: 16px;">
             <label class="form-label">시민 제보 구글 폼 URL (선택 사항)</label>
-            <input type="text" class="form-input" id="formUrlInput" placeholder="[https://forms.gle/](https://forms.gle/)..." />
+            <input type="text" class="form-input" id="formUrlInput" placeholder="https://forms.gle/..." />
             <p class="form-help-text">입력해 두면 '현장 제보하기' 창에 온라인 제보 폼 바로가기 버튼이 표시됩니다.</p>
           </div>
         </div>
@@ -733,13 +733,10 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // =========================================================
-    // 1. 기본 설정 및 경로 자동 탐색
-    // =========================================================
     const APP_CONFIG = {
       ADMIN_PIN: '061%',
-      DEFAULT_SHEET_URL: '[https://docs.google.com/spreadsheets/d/1RjhEit0ozq7z2hUIghxle9KH3aEB6ByUbQgTlR2A478/export?format=csv](https://docs.google.com/spreadsheets/d/1RjhEit0ozq7z2hUIghxle9KH3aEB6ByUbQgTlR2A478/export?format=csv)',
-      DEFAULT_REPORT_API_URL: '[https://script.google.com/macros/s/AKfycbwow2a0a9IdCadSnwT_IjBOVU0GA7OzYjiN2I_iT1BeCllOwrIUCFCPG3mjB9MBQE68/exec](https://script.google.com/macros/s/AKfycbwow2a0a9IdCadSnwT_IjBOVU0GA7OzYjiN2I_iT1BeCllOwrIUCFCPG3mjB9MBQE68/exec)',
+      DEFAULT_SHEET_URL: 'https://docs.google.com/spreadsheets/d/1RjhEit0ozq7z2hUIghxle9KH3aEB6ByUbQgTlR2A478/export?format=csv',
+      DEFAULT_REPORT_API_URL: 'https://script.google.com/macros/s/AKfycbwow2a0a9IdCadSnwT_IjBOVU0GA7OzYjiN2I_iT1BeCllOwrIUCFCPG3mjB9MBQE68/exec',
       DEFAULT_FORM_URL: ''
     };
 
@@ -829,7 +826,7 @@
         lng: 127.295000,
         description: '한국전쟁 당시 용인 지역에서 발생한 민간인 희생 사건과 관련된 추모 현장입니다.',
         status: '추모비 있음, 팻말 설치 완료',
-        media: '[https://youtu.be/27Z-RP3S15g](https://youtu.be/27Z-RP3S15g)',
+        media: 'https://youtu.be/27Z-RP3S15g',
         reference: '진실·화해를위한과거사정리위원회 보고서'
       },
       {
@@ -841,7 +838,7 @@
         lng: 126.497455,
         description: '1951년 1·4 후퇴 전후로 강화도·교동도·석모도 일대에서 부역 혐의 등을 이유로 희생된 민간인 430여 명을 기리는 사슬재 추모공원 및 위령지입니다.',
         status: '추모비 있음, 팻말 설치 완료',
-        media: '[https://youtu.be/R5ES19SCLxI](https://youtu.be/R5ES19SCLxI)',
+        media: 'https://youtu.be/R5ES19SCLxI',
         reference: '진실·화해를위한과거사정리위원회 강화 민간인 희생사건 보고서'
       },
       {
@@ -950,9 +947,6 @@
         .replace(/"/g, '&quot;');
     }
 
-    // =========================================================
-    // 2. 좌표 자동 해석기
-    // =========================================================
     function decodeFullPlusCode(raw) {
       if (!raw) return null;
       const match = raw.toUpperCase().match(/\b([23456789CFGHJMPQRVWX]{8}\+[23456789CFGHJMPQRVWX]{2,3})\b/);
@@ -1019,9 +1013,6 @@
       return null;
     }
 
-    // =========================================================
-    // 3. 지도 초기화 및 마커 클러스터링
-    // =========================================================
     function initMap() {
       map = L.map('map', {
         center: [36.35, 127.65],
@@ -1030,15 +1021,15 @@
       });
 
       tileLayers = {
-        roadmap: L.tileLayer('[https://mt1.google.com/vt/lyrs=m&x=](https://mt1.google.com/vt/lyrs=m&x=){x}&y={y}&z={z}&hl=ko&gl=KR', {
+        roadmap: L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}&hl=ko&gl=KR', {
           maxZoom: 20,
           attribution: 'Map data © Google'
         }),
-        satellite: L.tileLayer('[https://mt1.google.com/vt/lyrs=s&x=](https://mt1.google.com/vt/lyrs=s&x=){x}&y={y}&z={z}&hl=ko&gl=KR', {
+        satellite: L.tileLayer('https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}&hl=ko&gl=KR', {
           maxZoom: 20,
           attribution: 'Imagery © Google'
         }),
-        hybrid: L.tileLayer('[https://mt1.google.com/vt/lyrs=y&x=](https://mt1.google.com/vt/lyrs=y&x=){x}&y={y}&z={z}&hl=ko&gl=KR', {
+        hybrid: L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}&hl=ko&gl=KR', {
           maxZoom: 20,
           attribution: 'Map data © Google'
         })
@@ -1113,7 +1104,7 @@
 
       try {
         showToast('위치를 찾는 중...');
-        const url = `[https://nominatim.openstreetmap.org/search?format=json&limit=1&q=$](https://nominatim.openstreetmap.org/search?format=json&limit=1&q=$){encodeURIComponent(q)}`;
+        const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(q)}`;
         const res = await fetch(url, { headers: { 'Accept-Language': 'ko' } });
         const data = await res.json();
         if (data && data.length > 0) {
@@ -1215,9 +1206,6 @@
       });
     }
 
-    // =========================================================
-    // 4. 구글 시트 로더
-    // =========================================================
     function normalizeSheetCsvUrl(rawUrl) {
       if (!rawUrl) return '';
       const trimmed = rawUrl.trim();
@@ -1226,7 +1214,7 @@
         const sheetId = match[1];
         const gidMatch = trimmed.match(/[?&#]gid=([0-9]+)/);
         const gidParam = gidMatch ? `&gid=${gidMatch[1]}` : '';
-        return `[https://docs.google.com/spreadsheets/d/$](https://docs.google.com/spreadsheets/d/$){sheetId}/export?format=csv${gidParam}`;
+        return `https://docs.google.com/spreadsheets/d/${sheetId}/export?format=csv${gidParam}`;
       }
       return trimmed;
     }
@@ -1358,9 +1346,6 @@
       renderApp();
     }
 
-    // =========================================================
-    // 5. H열 미디어(유튜브 & 사진) 파싱 및 렌더링
-    // =========================================================
     function extractMediaItems(mediaRaw) {
       if (!mediaRaw) return [];
       const tokens = mediaRaw.split(/[\n,\s]+/).map(t => t.trim()).filter(Boolean);
@@ -1379,7 +1364,7 @@
         if (driveMatch) {
           items.push({
             type: 'image',
-            src: `[https://drive.google.com/thumbnail?id=$](https://drive.google.com/thumbnail?id=$){driveMatch[1]}&sz=w1200`,
+            src: `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w1200`,
             url
           });
           return;
@@ -1416,12 +1401,12 @@
           const box = document.createElement('div');
           box.className = 'yt-box';
           box.innerHTML = `
-            <img src="[https://img.youtube.com/vi/$](https://img.youtube.com/vi/$){item.videoId}/hqdefault.jpg" alt="유튜브 영상 썸네일" />
+            <img src="https://img.youtube.com/vi/${item.videoId}/hqdefault.jpg" alt="유튜브 영상 썸네일" />
             <div class="yt-play-btn"></div>
             <span class="yt-badge">▶ 클릭하여 바로 재생</span>
           `;
           box.onclick = () => {
-            box.innerHTML = `<iframe src="[https://www.youtube.com/embed/$](https://www.youtube.com/embed/$){item.videoId}?autoplay=1&rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+            box.innerHTML = `<iframe src="https://www.youtube.com/embed/${item.videoId}?autoplay=1&rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
           };
 
           const directLink = document.createElement('a');
@@ -1460,9 +1445,6 @@
       document.getElementById('photoLightbox').classList.add('open');
     }
 
-    // =========================================================
-    // 6. 동적 카테고리 필터, 가로 호버 툴팁 및 클러스터 마커
-    // =========================================================
     function buildFallbackPinHtml(dotColor) {
       return `<div style="width:26px;height:26px;border-radius:50% 50% 50% 0;background:${dotColor};transform:rotate(-45deg);border:2.5px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,0.32);display:flex;align-items:center;justify-content:center;">
                 <div style="width:8px;height:8px;border-radius:50%;background:#fff;transform:rotate(45deg);"></div>
@@ -1712,9 +1694,9 @@
 
       const encodedName = encodeURIComponent(place.name);
       document.getElementById('detailNavBtns').innerHTML = `
-        <a class="nav-btn nav-kakao" href="[https://map.kakao.com/link/to/$](https://map.kakao.com/link/to/$){encodedName},${place.lat},${place.lng}" target="_blank" rel="noopener">카카오맵 길찾기</a>
-        <a class="nav-btn nav-naver" href="[https://map.naver.com/v5/search/$](https://map.naver.com/v5/search/$){encodedName}" target="_blank" rel="noopener">네이버지도 길찾기</a>
-        <a class="nav-btn nav-google" href="[https://www.google.com/maps/dir/?api=1&destination=$](https://www.google.com/maps/dir/?api=1&destination=$){place.lat},${place.lng}" target="_blank" rel="noopener">구글지도 길찾기</a>
+        <a class="nav-btn nav-kakao" href="https://map.kakao.com/link/to/${encodedName},${place.lat},${place.lng}" target="_blank" rel="noopener">카카오맵 길찾기</a>
+        <a class="nav-btn nav-naver" href="https://map.naver.com/v5/search/${encodedName}" target="_blank" rel="noopener">네이버지도 길찾기</a>
+        <a class="nav-btn nav-google" href="https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lng}" target="_blank" rel="noopener">구글지도 길찾기</a>
       `;
 
       const detailSheet = document.getElementById('detailSheet');
@@ -1723,9 +1705,6 @@
       updateSelectedCardUI();
     }
 
-    // =========================================================
-    // 7. 이벤트 바인딩
-    // =========================================================
     function closeModal(id) {
       document.getElementById(id).classList.remove('open');
     }

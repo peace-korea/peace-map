@@ -1,648 +1,461 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>여기로 — 한국현대사의 아픈 기억이 있는 길(路)</title>
-  <meta name="description" content="여기로(<여>기 한국현대사의 아픈 <기>억이 있는 길(路))는 일제강점기, 한국전쟁, 민주화운동 현장과 평화의 소녀상, 추모비 및 현장 팻말 기록을 연결하는 평화·역사 지도입니다." />
-  <style>
-    :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --ink: #0f172a;
-      --sub: #475569;
-      --muted: #64748b;
-      --line: #e2e8f0;
-      --accent: #0f172a;
-      --accent-soft: #eef2ff;
-      --accent-ink: #3730a3;
-      --war: #b91c1c;
-      --war-bg: #fee2e2;
-      --jp: #92400e;
-      --jp-bg: #fef3c7;
-      --dem: #1d4ed8;
-      --dem-bg: #dbeafe;
-      --green: #047857;
-      --green-bg: #d1fae5;
-      --shadow: 0 12px 30px -10px rgba(15, 23, 42, 0.14);
-    }
+: 68px 20px;
+}
+.section-label {
+color: var(--accent);
+font-size: 14px;
+font-weight: 800;
+margin-bottom: 8px;
+}
+.section-title {
+font-size: 32px;
+font-weight: 900;
+letter-spacing: -0.02em;
+margin-bottom: 12px;
+}
+.section-sub {
+font-size: 16px;
+color: var(--text-sub);
+margin-bottom: 32px;
+/* 3단 기능 카드 */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.feature-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 28px 24px;
+  box-shadow: var(--shadow-sm);
+}
+.feature-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-bottom: 18px;
+}
+.feature-card h3 {
+  font-size: 19px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+.feature-card p {
+  font-size: 14.5px;
+  color: var(--text-sub);
+  line-height: 1.65;
+}
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+/* 워너피스 스토리 배너 */
+.story-card {
+  background: linear-gradient(135deg, #f0fdf9 0%, #ffffff 55%, #f8fafc 100%);
+  border: 1px solid #ccebe1;
+  border-radius: 28px;
+  padding: 40px 38px;
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 32px;
+  align-items: center;
+}
+.story-badge {
+  display: inline-block;
+  background: #ffffff;
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+.story-card h2 {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+  line-height: 1.3;
+}
+.story-card p {
+  font-size: 15.5px;
+  color: var(--text-sub);
+  margin-bottom: 12px;
+  line-height: 1.7;
+}
+.story-regions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.region-chip {
+  background: #fff;
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+.story-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+.photo-circles {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 170px;
+}
+.circle-main {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid #fff;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+  background: #e2e8f0;
+}
+.circle-sub {
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #fff;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+  margin-right: -28px;
+  z-index: 2;
+  background: #e2e8f0;
+}
+.photo-placeholder {
+  background: #ffffff;
+  border: 1px dashed #99d5c4;
+  border-radius: 20px;
+  padding: 22px 24px;
+  text-align: center;
+  max-width: 290px;
+}
+.photo-placeholder strong {
+  display: block;
+  font-size: 15px;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.photo-placeholder span {
+  font-size: 13px;
+  color: var(--text-sub);
+}
+.support-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #e6f6f0;
+  color: #0f5f58;
+  border: 1px solid #b5e4d4;
+  padding: 11px 20px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.support-btn:hover { background: #d5f0e6; }
 
-    html {
-      scroll-behavior: smooth;
-    }
+/* 현장 영상 갤러리 */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.video-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+.video-thumb-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #111827;
+  cursor: pointer;
+  overflow: hidden;
+}
+.video-thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.25s;
+}
+.video-thumb-wrap:hover img { transform: scale(1.04); }
+.play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(17, 24, 39, 0.8);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  padding-left: 3px;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+.video-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.video-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+.video-title {
+  font-size: 16.5px;
+  font-weight: 800;
+  color: var(--text-main);
+}
+.video-desc {
+  font-size: 13.5px;
+  color: var(--text-sub);
+}
+.video-footer {
+  margin-top: auto;
+  padding-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.video-tag {
+  display: inline-block;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.video-ext {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+.video-ext:hover { color: var(--text-main); }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.6;
-    }
+/* 시대별 기록 칩 섹션 */
+.era-box {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 36px;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 32px;
+  align-items: center;
+}
+.era-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.era-item {
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+}
+.era-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+.era-item strong { font-size: 15px; display: block; margin-bottom: 4px; }
+.era-item span { font-size: 13px; color: var(--text-sub); }
 
-    /* 마우스 호버 시 말풍선 제목 표시 */
-    [data-hover-title] {
-      position: relative;
-    }
+/* FAQ 섹션 */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.faq-item {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px 24px;
+}
+.faq-q {
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.faq-a {
+  font-size: 14.5px;
+  color: var(--text-sub);
+}
 
-    .hover-title-bubble {
-      position: fixed;
-      z-index: 9999;
-      pointer-events: none;
-      background: #0f172a;
-      color: #ffffff;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 6px 11px;
-      border-radius: 8px;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
-      white-space: nowrap;
-      opacity: 0;
-      transform: translateY(4px);
-      transition: opacity 0.14s ease, transform 0.14s ease;
-    }
+/* 하단 CTA 배너 */
+.bottom-cta {
+  background: var(--primary);
+  color: #fff;
+  border-radius: 28px;
+  padding: 52px 28px;
+  text-align: center;
+  margin-bottom: 60px;
+}
+.bottom-cta h2 {
+  font-size: 30px;
+  font-weight: 900;
+  margin-bottom: 12px;
+}
+.bottom-cta p {
+  color: #cbd5e1;
+  font-size: 16px;
+  margin-bottom: 26px;
+}
+.btn-white {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  color: var(--primary);
+  text-decoration: none;
+  padding: 15px 28px;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 800;
+}
 
-    .hover-title-bubble.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
+/* 푸터 */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 32px 20px;
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--text-muted);
+  background: #fff;
+}
 
-    /* 상단 네비게이션 */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
-    }
+/* 모달 */
+.modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1000;
+}
+.modal-bg.open { display: flex; }
+.modal-card {
+  background: #fff;
+  width: 100%;
+  max-width: 440px;
+  border-radius: 22px;
+  padding: 26px;
+  box-shadow: var(--shadow-lg);
+}
+.modal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.modal-top h3 { font-size: 18px; font-weight: 800; }
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+.guide-box {
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  font-size: 13.5px;
+}
+.guide-box strong { display: block; margin-bottom: 4px; color: var(--text-main); }
+.guide-box p { color: var(--text-sub); }
 
-    .header-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand-link {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--ink);
-    }
-
-    .brand-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: var(--accent);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-
-    .brand-name-wrap {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .brand-name {
-      font-size: 17px;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-    }
-
-    .brand-tagline {
-      font-size: 11.5px;
-      color: var(--sub);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 10px 16px;
-      border-radius: 11px;
-      font-size: 13.5px;
-      font-weight: 800;
-      text-decoration: none;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: transform 0.14s ease, background 0.14s ease, opacity 0.14s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-1px);
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      opacity: 0.92;
-    }
-
-    .btn-secondary {
-      background: #ffffff;
-      color: var(--ink);
-      border-color: var(--line);
-    }
-
-    .btn-secondary:hover {
-      background: #f1f5f9;
-    }
-
-    .btn-lg {
-      padding: 13px 22px;
-      font-size: 15px;
-      border-radius: 13px;
-    }
-
-    /* 히어로 영역 */
-    .hero {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 44px 20px 36px;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 28px;
-      align-items: center;
-    }
-
-    .hero-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent-ink);
-      font-size: 12px;
-      font-weight: 800;
-      margin-bottom: 14px;
-    }
-
-    .hero-title {
-      font-size: 36px;
-      font-weight: 900;
-      line-height: 1.25;
-      letter-spacing: -0.03em;
-      margin-bottom: 12px;
-    }
-
-    .hero-acrostic {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--accent-ink);
-      background: var(--accent-soft);
-      border: 1px solid #c7d2fe;
-      border-radius: 12px;
-      padding: 10px 14px;
-      margin-bottom: 16px;
-      display: inline-block;
-    }
-
-    .hero-desc {
-      font-size: 15px;
-      color: var(--sub);
-      margin-bottom: 22px;
-    }
-
-    .hero-cta-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-
-    .hero-note {
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-
-    /* 스마트폰 미리보기 */
-    .preview-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      padding: 18px;
-      box-shadow: var(--shadow);
-      position: relative;
-    }
-
-    .preview-badge {
-      position: relative;
-      z-index: 20;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #0f172a;
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 6px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-
-    .phone-frame {
-      background: #f1f5f9;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 16px;
-    }
-
-    .phone-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid #e2e8f0;
-    }
-
-    .phone-app-title {
-      font-size: 14px;
-      font-weight: 900;
-    }
-
-    .phone-chip {
-      font-size: 11px;
-      font-weight: 700;
-      background: var(--green-bg);
-      color: var(--green);
-      padding: 3px 8px;
-      border-radius: 999px;
-    }
-
-    .sample-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .sample-item {
-      background: #ffffff;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 10px 12px;
-    }
-
-    .sample-era {
-      display: inline-block;
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-      margin-bottom: 4px;
-    }
-
-    .era-war { background: var(--war-bg); color: var(--war); }
-    .era-jp { background: var(--jp-bg); color: var(--jp); }
-    .era-dem { background: var(--dem-bg); color: var(--dem); }
-
-    .sample-name {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--ink);
-    }
-
-    .sample-meta {
-      font-size: 11.5px;
-      color: var(--sub);
-    }
-
-    /* 섹션 공통 */
-    .section {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 24px 20px;
-    }
-
-    .section-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 28px 24px;
-      box-shadow: 0 6px 20px -8px rgba(15, 23, 42, 0.08);
-    }
-
-    .section-label {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--accent-ink);
-      margin-bottom: 6px;
-    }
-
-    .section-heading {
-      font-size: 24px;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      margin-bottom: 10px;
-    }
-
-    .section-lead {
-      font-size: 14.5px;
-      color: var(--sub);
-      margin-bottom: 20px;
-    }
-
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    .feature-box {
-      background: #f8fafc;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 18px;
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-
-    .feature-box:hover {
-      border-color: #94a3b8;
-      transform: translateY(-2px);
-    }
-
-    .feature-icon {
-      font-size: 22px;
-      margin-bottom: 8px;
-    }
-
-    .feature-title {
-      font-size: 16px;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .feature-text {
-      font-size: 13.5px;
-      color: var(--sub);
-    }
-
-    /* 하단 시작 배너 */
-    .bottom-cta {
-      max-width: 1120px;
-      margin: 8px auto 48px;
-      padding: 0 20px;
-    }
-
-    .bottom-cta-box {
-      background: var(--accent);
-      color: #ffffff;
-      border-radius: 22px;
-      padding: 30px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .bottom-cta-title {
-      font-size: 22px;
-      font-weight: 900;
-      margin-bottom: 6px;
-    }
-
-    .bottom-cta-sub {
-      font-size: 14px;
-      color: #cbd5e1;
-    }
-
-    .btn-light {
-      background: #ffffff;
-      color: var(--ink);
-    }
-
-    .site-footer {
-      border-top: 1px solid var(--line);
-      background: #ffffff;
-      padding: 20px;
-      text-align: center;
-      font-size: 12.5px;
-      color: var(--sub);
-    }
-
-    @media (max-width: 860px) {
-      .hero {
-        grid-template-columns: 1fr;
-        padding-top: 28px;
-      }
-      .hero-title {
-        font-size: 28px;
-      }
-      .feature-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- 마우스 호버 제목 말풍선 -->
-  <div class="hover-title-bubble" id="hoverTitleBubble" role="tooltip"></div>
-
-  <!-- 상단 헤더 -->
-  <header class="site-header" title="여기로 상단 메뉴" data-hover-title="여기로 상단 메뉴">
-    <div class="header-inner">
-      <a class="brand-link" href="#top" title="여기로 홈으로 이동" data-hover-title="여기로 홈으로 이동">
-        <div class="brand-mark" title="여기로 로고" data-hover-title="여기로 로고">길</div>
-        <div class="brand-name-wrap">
-          <span class="brand-name" title="여기로" data-hover-title="여기로">여기로</span>
-          <span class="brand-tagline" title="<여>기 한국현대사의 아픈 <기>억이 있는 길(路)" data-hover-title="<여>기 한국현대사의 아픈 <기>억이 있는 길(路)">&lt;여&gt;기 한국현대사의 아픈 &lt;기&gt;억이 있는 길(路)</span>
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 40px;
+    text-align: center;
+  }
+  .hero h1 { font-size: 34px; }
+  .hero-desc { margin: 0 auto 26px; }
+  .hero-actions, .hero-checks { justify-content: center; }
+  .nav-links { display: none; }
+  .feature-grid, .video-grid { grid-template-columns: 1fr; }
+  .story-card { grid-template-columns: 1fr; padding: 28px 22px; }
+  .era-box { grid-template-columns: 1fr; padding: 24px; }
+  .era-list { grid-template-columns: 1fr; }
+  .float-tag { display: none; }
+}
+<!-- 스마트폰 미리보기 -->
+<div class="phone-stage">
+  <div class="float-tag tag-top">📍 전국 평화·역사 현장 수록</div>
+  <div class="phone-frame">
+    <div class="phone-screen">
+      <div class="mock-header">
+        <span class="mock-title">여기로 지도</span>
+        <span class="mock-pill">+ 현장 제보하기</span>
+      </div>
+      <div class="mock-map">
+        <div class="mock-grid"></div>
+        <div class="mock-pin pin-1">42</div>
+        <div class="mock-pin pin-2">15</div>
+        <div class="mock-pin pin-3">28</div>
+        <div class="mock-pin pin-4">19</div>
+        <div class="mock-card">
+          <span class="mock-card-badge">한국전쟁</span>
+          <div class="mock-card-title">강화지역 민간인 희생자 추모비</div>
+          <div class="mock-card-sub">현장 설명 · 유튜브 기록 · 카카오/네이버 길찾기</div>
+          <a class="mock-card-btn" href="map.html">실제 지도에서 보기 →</a>
         </div>
-      </a>
-
-      <div class="nav-actions">
-        <a class="btn btn-secondary" href="#features" title="주요 기능 살펴보기" data-hover-title="주요 기능 살펴보기">주요 기능</a>
-        <a class="btn btn-primary" href="map.html" title="지도 바로 열기 (map.html)" data-hover-title="지도 바로 열기 (map.html)">🗺️ 지도 바로 열기</a>
       </div>
     </div>
-  </header>
-
-  <!-- 메인 히어로 -->
-  <main id="top">
-    <section class="hero" title="여기로 소개 메인" data-hover-title="여기로 소개 메인">
-      <div>
-        <div class="hero-pill" title="한국현대사 평화·역사 아카이브 지도" data-hover-title="한국현대사 평화·역사 아카이브 지도">한국현대사 평화·역사 지도</div>
-        <h1 class="hero-title" title="여기로 — 한국현대사의 아픈 기억이 있는 길(路)" data-hover-title="여기로 — 한국현대사의 아픈 기억이 있는 길(路)">여기로</h1>
-        <div class="hero-acrostic" title="<여>기 한국현대사의 아픈 <기>억이 있는 길(路)" data-hover-title="<여>기 한국현대사의 아픈 <기>억이 있는 길(路)">
-          &lt;여&gt;기 한국현대사의 아픈 &lt;기&gt;억이 있는 길(路)
-        </div>
-        <p class="hero-desc" title="일제강점기, 한국전쟁, 민주화운동의 현장과 평화의 소녀상, 추모비 및 팻말 설치 현장을 한눈에 찾아보고 영상·자료·길찾기까지 연결하는 지도 서비스입니다." data-hover-title="일제강점기, 한국전쟁, 민주화운동의 현장과 평화의 소녀상, 추모비 및 팻말 설치 현장을 한눈에 찾아보고 영상·자료·길찾기까지 연결하는 지도 서비스입니다.">
-          일제강점기, 한국전쟁, 민주화운동의 현장과 평화의 소녀상, 추모비 및 팻말 설치 현장을 한눈에 찾아보고 기록 영상·참고 자료·길찾기까지 바로 연결합니다.
-        </p>
-
-        <div class="hero-cta-row">
-          <a class="btn btn-primary btn-lg" href="map.html" title="🗺️ 지도 바로 열기" data-hover-title="🗺️ 지도 바로 열기">🗺️ 지도 바로 열기</a>
-          <a class="btn btn-secondary btn-lg" href="#features" title="서비스 안내 보기" data-hover-title="서비스 안내 보기">서비스 안내 보기</a>
-        </div>
-        <p class="hero-note" title="버튼을 누르면 실제 현장 지도가 열립니다." data-hover-title="버튼을 누르면 실제 현장 지도가 열립니다.">
-          현재 웹 지도 화면으로 바로 연결되며, 추후 앱 안내도 함께 이어갈 수 있도록 구성되어 있습니다.
-        </p>
+  </div>
+  <div class="float-tag tag-bottom">🎬 현장 사진·유튜브 영상 연결</div>
+</div>
+<!-- 구글 시트 연동 동그란 활동 사진 + 응원 준비중 버튼 -->
+  <div class="story-visual">
+    <div class="photo-circles" id="activityPhotosContainer">
+      <div class="photo-placeholder">
+        <strong>청년 동아리 &lt;워너피스&gt;</strong>
+        <span>강화 · 용인 · 여주에 이어<br />매년 전국의 기억을 팻말로 잇습니다.</span>
       </div>
-
-      <!-- 우측 미리보기 -->
-      <div class="preview-card" title="여기로 지도 미리보기" data-hover-title="여기로 지도 미리보기">
-        <div class="preview-badge" title="📍 전국 평화·역사 현장 수록" data-hover-title="📍 전국 평화·역사 현장 수록">📍 전국 평화·역사 현장 수록</div>
-        <div class="phone-frame" title="현장 목록 및 필터 미리보기" data-hover-title="현장 목록 및 필터 미리보기">
-          <div class="phone-top">
-            <span class="phone-app-title" title="여기로 현장 지도" data-hover-title="여기로 현장 지도">여기로 현장 지도</span>
-            <span class="phone-chip" title="실시간 시트 연동" data-hover-title="실시간 시트 연동">실시간 연동</span>
-          </div>
-          <div class="sample-list">
-            <div class="sample-item" title="한국전쟁 — 강화지역 민간인 희생자 추모비" data-hover-title="한국전쟁 — 강화지역 민간인 희생자 추모비">
-              <span class="sample-era era-war" title="한국전쟁" data-hover-title="한국전쟁">한국전쟁</span>
-              <div class="sample-name">강화지역 민간인 희생자 추모비</div>
-              <div class="sample-meta">추모비 · 현장 팻말 · 영상 기록 연결</div>
-            </div>
-            <div class="sample-item" title="일제강점기 — 평화의 소녀상 및 독립·항일 현장" data-hover-title="일제강점기 — 평화의 소녀상 및 독립·항일 현장">
-              <span class="sample-era era-jp" title="일제강점기" data-hover-title="일제강점기">일제강점기</span>
-              <div class="sample-name">평화의 소녀상 및 역사 현장</div>
-              <div class="sample-meta">시대별 필터 · 위치 검색 · 상세 설명</div>
-            </div>
-            <div class="sample-item" title="민주화운동 — 민주주의 현장 기록" data-hover-title="민주화운동 — 민주주의 현장 기록">
-              <span class="sample-era era-dem" title="민주화운동" data-hover-title="민주화운동">민주화운동</span>
-              <div class="sample-name">민주화운동 역사 현장</div>
-              <div class="sample-meta">카카오맵 · 네이버지도 · 구글지도 길찾기</div>
-            </div>
-          </div>
-          <a class="btn btn-primary" style="width:100%;" href="map.html" title="실제 지도에서 보기 →" data-hover-title="실제 지도에서 보기 →">실제 지도에서 보기 →</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 주요 기능 -->
-    <section class="section" id="features" title="여기로 주요 기능" data-hover-title="여기로 주요 기능">
-      <div class="section-card">
-        <div class="section-label" title="주요 기능 안내" data-hover-title="주요 기능 안내">주요 기능</div>
-        <h2 class="section-heading" title="기억의 현장을 찾고, 보고, 연결합니다" data-hover-title="기억의 현장을 찾고, 보고, 연결합니다">기억의 현장을 찾고, 보고, 연결합니다</h2>
-        <p class="section-lead" title="지도 화면에서 시대별 필터, 현장 팻말 필터, 영상·사진 확인, 시민 제보 기능을 사용할 수 있습니다." data-hover-title="지도 화면에서 시대별 필터, 현장 팻말 필터, 영상·사진 확인, 시민 제보 기능을 사용할 수 있습니다.">
-          지도 화면에서 시대별 필터, 현장 팻말 필터, 기록 영상·사진 확인, 시민 제보 및 길찾기 기능을 바로 이용할 수 있습니다.
-        </p>
-
-        <div class="feature-grid">
-          <div class="feature-box" title="1. 시대별·팻말별 현장 탐색" data-hover-title="1. 시대별·팻말별 현장 탐색">
-            <div class="feature-icon" title="지도 탐색" data-hover-title="지도 탐색">🗺️</div>
-            <h3 class="feature-title" title="시대별·팻말별 현장 탐색" data-hover-title="시대별·팻말별 현장 탐색">시대별·팻말별 현장 탐색</h3>
-            <p class="feature-text">일제강점기, 한국전쟁, 민주화운동 구분과 팻말 설치 완료 여부, 검색어로 전국 현장을 빠르게 찾을 수 있습니다.</p>
-          </div>
-
-          <div class="feature-box" title="2. 영상·사진·참고 자료 보기" data-hover-title="2. 영상·사진·참고 자료 보기">
-            <div class="feature-icon" title="영상 및 자료 보기" data-hover-title="영상 및 자료 보기">🎬</div>
-            <h3 class="feature-title" title="영상·사진·참고 자료 보기" data-hover-title="영상·사진·참고 자료 보기">영상·사진·참고 자료 보기</h3>
-            <p class="feature-text">선택한 현장의 기록 영상과 사진, 출처·참고 자료를 상세 창에서 바로 확인하고 길찾기 앱으로 연결합니다.</p>
-          </div>
-
-          <div class="feature-box" title="3. 현장 제보 및 실시간 업데이트" data-hover-title="3. 현장 제보 및 실시간 업데이트">
-            <div class="feature-icon" title="현장 제보하기" data-hover-title="현장 제보하기">✍️</div>
-            <h3 class="feature-title" title="현장 제보 및 실시간 업데이트" data-hover-title="현장 제보 및 실시간 업데이트">현장 제보 및 실시간 업데이트</h3>
-            <p class="feature-text">알고 있는 역사 현장이나 팻말·추모비 정보를 시민이 직접 제보하고 연동된 데이터로 반영할 수 있습니다.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 하단 시작하기 -->
-    <section class="bottom-cta" title="여기로 지도 시작하기" data-hover-title="여기로 지도 시작하기">
-      <div class="bottom-cta-box">
-        <div>
-          <div class="bottom-cta-title" title="여기로 지도 시작하기" data-hover-title="여기로 지도 시작하기">여기로 지도 시작하기</div>
-          <div class="bottom-cta-sub" title="한국현대사의 아픈 기억이 있는 현장을 지금 지도에서 확인해 보세요." data-hover-title="한국현대사의 아픈 기억이 있는 현장을 지금 지도에서 확인해 보세요.">한국현대사의 아픈 기억이 있는 현장을 지금 지도에서 확인해 보세요.</div>
-        </div>
-        <a class="btn btn-light btn-lg" href="map.html" title="🗺️ 여기로 지도 시작하기" data-hover-title="🗺️ 여기로 지도 시작하기">🗺️ 여기로 지도 시작하기</a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer" title="여기로 — 한국현대사의 아픈 기억이 있는 길(路)" data-hover-title="여기로 — 한국현대사의 아픈 기억이 있는 길(路)">
-    여기로 (&lt;여&gt;기 한국현대사의 아픈 &lt;기&gt;억이 있는 길(路))
-  </footer>
-
-  <script>
-    (function () {
-      const bubble = document.getElementById('hoverTitleBubble');
-      if (!bubble) return;
-
-      function getHoverLabel(target) {
-        const el = target.closest('[data-hover-title], [title]');
-        if (!el) return '';
-        const custom = el.getAttribute('data-hover-title');
-        if (custom && custom.trim()) return custom.trim();
-        const nativeTitle = el.getAttribute('title');
-        return nativeTitle ? nativeTitle.trim() : '';
-      }
-
-      function positionBubble(x, y) {
-        const offset = 14;
-        const rect = bubble.getBoundingClientRect();
-        let left = x + offset;
-        let top = y + offset;
-
-        if (left + rect.width > window.innerWidth - 10) {
-          left = Math.max(10, x - rect.width - offset);
-        }
-        if (top + rect.height > window.innerHeight - 10) {
-          top = Math.max(10, y - rect.height - offset);
-        }
-
-        bubble.style.left = left + 'px';
-        bubble.style.top = top + 'px';
-      }
-
-      document.addEventListener('mouseover', (e) => {
-        const label = getHoverLabel(e.target);
-        if (!label) {
-          bubble.classList.remove('show');
-          return;
-        }
-        bubble.textContent = label;
-        bubble.classList.add('show');
-        positionBubble(e.clientX, e.clientY);
-      });
-
-      document.addEventListener('mousemove', (e) => {
-        if (!bubble.classList.contains('show')) return;
-        positionBubble(e.clientX, e.clientY);
-      });
-
-      document.addEventListener('mouseout', (e) => {
-        if (!e.relatedTarget || !e.relatedTarget.closest('[data-hover-title], [title]')) {
-          bubble.classList.remove('show');
-        }
-      });
-
-      document.addEventListener('scroll', () => {
-        bubble.classList.remove('show');
-      }, true);
-    })();
-  </script>
-</body>
-</html>
+    </div>
+    <button class="support-btn" onclick="openModal('supportModal')">
+      ❤️ 팻말 설치 활동 응원·후원 (준비중)
+    </button>
+  </div>
+</div>

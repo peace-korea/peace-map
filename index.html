@@ -1,461 +1,1184 @@
-: 68px 20px;
-}
-.section-label {
-color: var(--accent);
-font-size: 14px;
-font-weight: 800;
-margin-bottom: 8px;
-}
-.section-title {
-font-size: 32px;
-font-weight: 900;
-letter-spacing: -0.02em;
-margin-bottom: 12px;
-}
-.section-sub {
-font-size: 16px;
-color: var(--text-sub);
-margin-bottom: 32px;
-/* 3단 기능 카드 */
-.feature-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-.feature-card {
-  background: var(--bg-white);
-  border: 1px solid var(--border);
-  border-radius: 22px;
-  padding: 28px 24px;
-  box-shadow: var(--shadow-sm);
-}
-.feature-icon {
-  width: 46px;
-  height: 46px;
-  border-radius: 14px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 22px;
-  margin-bottom: 18px;
-}
-.feature-card h3 {
-  font-size: 19px;
-  font-weight: 800;
-  margin-bottom: 10px;
-}
-.feature-card p {
-  font-size: 14.5px;
-  color: var(--text-sub);
-  line-height: 1.65;
-}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>여기로 | 한국현대사의 아픈 기억이 있는 길(路)</title>
+  <meta name="description" content="일제강점기, 한국전쟁, 민주화운동, 평화의 소녀상까지. 청년 동아리 워너피스가 전국에 세운 안내 팻말과 한국현대사 기억의 현장을 한눈에 보고 함께 걷는 지도입니다." />
+  <style>
+    :root {
+      --bg-page: #f8faf9;
+      --bg-white: #ffffff;
+      --text-main: #111827;
+      --text-sub: #4b5563;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #111827;
+      --accent: #0f766e;
+      --accent-soft: #ecfdf5;
+      --accent-border: #a7f3d0;
+      --shadow-sm: 0 2px 8px rgba(17, 24, 39, 0.05);
+      --shadow-lg: 0 20px 45px -12px rgba(17, 24, 39, 0.14);
+    }
 
-/* 워너피스 스토리 배너 */
-.story-card {
-  background: linear-gradient(135deg, #f0fdf9 0%, #ffffff 55%, #f8fafc 100%);
-  border: 1px solid #ccebe1;
-  border-radius: 28px;
-  padding: 40px 38px;
-  box-shadow: var(--shadow-sm);
-  display: grid;
-  grid-template-columns: 1.35fr 0.85fr;
-  gap: 32px;
-  align-items: center;
-}
-.story-badge {
-  display: inline-block;
-  background: #ffffff;
-  border: 1px solid var(--accent-border);
-  color: var(--accent);
-  font-size: 12.5px;
-  font-weight: 800;
-  padding: 5px 12px;
-  border-radius: 999px;
-  margin-bottom: 14px;
-}
-.story-card h2 {
-  font-size: 28px;
-  font-weight: 900;
-  letter-spacing: -0.02em;
-  margin-bottom: 14px;
-  line-height: 1.3;
-}
-.story-card p {
-  font-size: 15.5px;
-  color: var(--text-sub);
-  margin-bottom: 12px;
-  line-height: 1.7;
-}
-.story-regions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 16px;
-}
-.region-chip {
-  background: #fff;
-  border: 1px solid var(--border);
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--text-main);
-}
-.story-visual {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
-}
-.photo-circles {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  min-height: 170px;
-}
-.circle-main {
-  width: 170px;
-  height: 170px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 5px solid #fff;
-  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
-  background: #e2e8f0;
-}
-.circle-sub {
-  width: 108px;
-  height: 108px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 4px solid #fff;
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
-  margin-right: -28px;
-  z-index: 2;
-  background: #e2e8f0;
-}
-.photo-placeholder {
-  background: #ffffff;
-  border: 1px dashed #99d5c4;
-  border-radius: 20px;
-  padding: 22px 24px;
-  text-align: center;
-  max-width: 290px;
-}
-.photo-placeholder strong {
-  display: block;
-  font-size: 15px;
-  color: var(--accent);
-  margin-bottom: 6px;
-}
-.photo-placeholder span {
-  font-size: 13px;
-  color: var(--text-sub);
-}
-.support-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  background: #e6f6f0;
-  color: #0f5f58;
-  border: 1px solid #b5e4d4;
-  padding: 11px 20px;
-  border-radius: 999px;
-  font-size: 14px;
-  font-weight: 800;
-  cursor: pointer;
-  transition: background 0.15s;
-}
-.support-btn:hover { background: #d5f0e6; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", sans-serif;
+      color: var(--text-main);
+      background: var(--bg-page);
+      line-height: 1.6;
+      word-break: keep-all;
+    }
 
-/* 현장 영상 갤러리 */
-.video-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-.video-card {
-  background: var(--bg-white);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  flex-direction: column;
-}
-.video-thumb-wrap {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: #111827;
-  cursor: pointer;
-  overflow: hidden;
-}
-.video-thumb-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.25s;
-}
-.video-thumb-wrap:hover img { transform: scale(1.04); }
-.play-btn {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: rgba(17, 24, 39, 0.8);
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 20px;
-  padding-left: 3px;
-  border: 2px solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-}
-.video-iframe {
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-.video-body {
-  padding: 18px 20px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  flex: 1;
-}
-.video-title {
-  font-size: 16.5px;
-  font-weight: 800;
-  color: var(--text-main);
-}
-.video-desc {
-  font-size: 13.5px;
-  color: var(--text-sub);
-}
-.video-footer {
-  margin-top: auto;
-  padding-top: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.video-tag {
-  display: inline-block;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-size: 12px;
-  font-weight: 700;
-  padding: 3px 10px;
-  border-radius: 999px;
-}
-.video-ext {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--text-muted);
-  text-decoration: none;
-}
-.video-ext:hover { color: var(--text-main); }
+    /* 상단 네비게이션 */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+    .brand img {
+      height: 38px;
+      width: auto;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+    .brand-fallback {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+    }
+    .brand-name {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-sub);
+      font-size: 14.5px;
+      font-weight: 600;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--text-main); }
+    .nav-cta {
+      background: var(--primary);
+      color: #fff !important;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    .nav-cta:hover { opacity: 0.9; transform: translateY(-1px); }
 
-/* 시대별 기록 칩 섹션 */
-.era-box {
-  background: var(--bg-white);
-  border: 1px solid var(--border);
-  border-radius: 24px;
-  padding: 36px;
-  display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: 32px;
-  align-items: center;
-}
-.era-list {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-.era-item {
-  padding: 16px;
-  border-radius: 16px;
-  background: var(--bg-page);
-  border: 1px solid var(--border);
-}
-.era-dot {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  margin-right: 6px;
-}
-.era-item strong { font-size: 15px; display: block; margin-bottom: 4px; }
-.era-item span { font-size: 13px; color: var(--text-sub); }
+    /* 히어로 섹션 */
+    .hero {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 64px 20px 80px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: 46px;
+      line-height: 1.22;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+      color: var(--text-main);
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero-desc {
+      font-size: 17px;
+      color: var(--text-sub);
+      margin-bottom: 30px;
+      max-width: 520px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      padding: 15px 26px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(17, 24, 39, 0.16);
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); opacity: 0.94; }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #fff;
+      color: var(--text-main);
+      border: 1px solid #d1d5db;
+      padding: 15px 22px;
+      border-radius: 14px;
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn-secondary:hover { background: #f3f4f6; border-color: #9ca3af; }
 
-/* FAQ 섹션 */
-.faq-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.faq-item {
-  background: var(--bg-white);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 20px 24px;
-}
-.faq-q {
-  font-size: 16px;
-  font-weight: 800;
-  margin-bottom: 8px;
-}
-.faq-a {
-  font-size: 14.5px;
-  color: var(--text-sub);
-}
+    .hero-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .hero-checks span { display: inline-flex; align-items: center; gap: 5px; }
+    .hero-checks i { color: var(--accent); font-style: normal; font-weight: 900; }
 
-/* 하단 CTA 배너 */
-.bottom-cta {
-  background: var(--primary);
-  color: #fff;
-  border-radius: 28px;
-  padding: 52px 28px;
-  text-align: center;
-  margin-bottom: 60px;
-}
-.bottom-cta h2 {
-  font-size: 30px;
-  font-weight: 900;
-  margin-bottom: 12px;
-}
-.bottom-cta p {
-  color: #cbd5e1;
-  font-size: 16px;
-  margin-bottom: 26px;
-}
-.btn-white {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: #fff;
-  color: var(--primary);
-  text-decoration: none;
-  padding: 15px 28px;
-  border-radius: 14px;
-  font-size: 16px;
-  font-weight: 800;
-}
+    /* 오른쪽 스마트폰 미리보기 목업 */
+    .phone-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+    .phone-frame {
+      width: 310px;
+      background: #111827;
+      border-radius: 42px;
+      padding: 12px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      z-index: 1;
+    }
+    .phone-screen {
+      background: #eef2f6;
+      border-radius: 32px;
+      overflow: hidden;
+      height: 540px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .mock-header {
+      background: #fff;
+      padding: 16px 14px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .mock-title { font-size: 14px; font-weight: 800; }
+    .mock-pill {
+      background: var(--primary);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+    .mock-map {
+      flex: 1;
+      position: relative;
+      background:
+        radial-gradient(circle at 25% 30%, #d1fae5 0%, transparent 45%),
+        radial-gradient(circle at 75% 70%, #dbeafe 0%, transparent 45%),
+        linear-gradient(135deg, #e2e8f0 0%, #f1f5f9 100%);
+      overflow: hidden;
+    }
+    .mock-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.6) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.6) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    .mock-pin {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 12px;
+      border-radius: 50%;
+      border: 2.5px solid #fff;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.25);
+    }
+    .pin-1 { width: 38px; height: 38px; background: #991b1b; top: 24%; left: 32%; }
+    .pin-2 { width: 32px; height: 32px; background: #b45309; top: 44%; left: 60%; }
+    .pin-3 { width: 34px; height: 34px; background: #2563eb; top: 58%; left: 26%; }
+    .pin-4 { width: 30px; height: 30px; background: #7c3aed; top: 34%; left: 68%; }
 
-/* 푸터 */
-footer {
-  border-top: 1px solid var(--border);
-  padding: 32px 20px;
-  text-align: center;
-  font-size: 13.5px;
-  color: var(--text-muted);
-  background: #fff;
-}
+    .mock-card {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 14px;
+      background: #fff;
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
+    }
+    .mock-card-badge {
+      display: inline-block;
+      background: #fee2e2;
+      color: #b91c1c;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .mock-card-title { font-size: 14px; font-weight: 800; margin-bottom: 3px; }
+    .mock-card-sub { font-size: 11.5px; color: var(--text-sub); margin-bottom: 10px; }
+    .mock-card-btn {
+      display: block;
+      text-align: center;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 9px;
+      border-radius: 10px;
+    }
 
-/* 모달 */
-.modal-bg {
-  position: fixed;
-  inset: 0;
-  background: rgba(15, 23, 42, 0.55);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  z-index: 1000;
-}
-.modal-bg.open { display: flex; }
-.modal-card {
-  background: #fff;
-  width: 100%;
-  max-width: 440px;
-  border-radius: 22px;
-  padding: 26px;
-  box-shadow: var(--shadow-lg);
-}
-.modal-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 14px;
-}
-.modal-top h3 { font-size: 18px; font-weight: 800; }
-.modal-close {
-  background: none;
-  border: none;
-  font-size: 20px;
-  cursor: pointer;
-  color: var(--text-muted);
-}
-.guide-box {
-  background: var(--bg-page);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 14px 16px;
-  margin-bottom: 12px;
-  font-size: 13.5px;
-}
-.guide-box strong { display: block; margin-bottom: 4px; color: var(--text-main); }
-.guide-box p { color: var(--text-sub); }
+    /* 떠있는 말풍선 배지 */
+    .float-tag {
+      position: absolute;
+      z-index: 20;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(17, 24, 39, 0.1);
+      white-space: nowrap;
+    }
+    .tag-top { top: 44px; left: -24px; }
+    .tag-bottom { bottom: 135px; right: -22px; }
 
-@media (max-width: 900px) {
-  .hero {
-    grid-template-columns: 1fr;
-    padding-top: 40px;
-    text-align: center;
-  }
-  .hero h1 { font-size: 34px; }
-  .hero-desc { margin: 0 auto 26px; }
-  .hero-actions, .hero-checks { justify-content: center; }
-  .nav-links { display: none; }
-  .feature-grid, .video-grid { grid-template-columns: 1fr; }
-  .story-card { grid-template-columns: 1fr; padding: 28px 22px; }
-  .era-box { grid-template-columns: 1fr; padding: 24px; }
-  .era-list { grid-template-columns: 1fr; }
-  .float-tag { display: none; }
-}
-<!-- 스마트폰 미리보기 -->
-<div class="phone-stage">
-  <div class="float-tag tag-top">📍 전국 평화·역사 현장 수록</div>
-  <div class="phone-frame">
-    <div class="phone-screen">
-      <div class="mock-header">
-        <span class="mock-title">여기로 지도</span>
-        <span class="mock-pill">+ 현장 제보하기</span>
+    /* 공통 섹션 스타일 */
+    .section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 68px 20px;
+    }
+    .section-label {
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .section-sub {
+      font-size: 16px;
+      color: var(--text-sub);
+      margin-bottom: 32px;
+    }
+
+    /* 3단 기능 카드 */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .feature-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .feature-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 18px;
+    }
+    .feature-card h3 {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .feature-card p {
+      font-size: 14.5px;
+      color: var(--text-sub);
+      line-height: 1.65;
+    }
+
+    /* 워너피스 스토리 배너 */
+    .story-card {
+      background: linear-gradient(135deg, #f0fdf9 0%, #ffffff 55%, #f8fafc 100%);
+      border: 1px solid #ccebe1;
+      border-radius: 28px;
+      padding: 40px 38px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .story-badge {
+      display: inline-block;
+      background: #ffffff;
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .story-card h2 {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+      line-height: 1.3;
+    }
+    .story-card p {
+      font-size: 15.5px;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+      line-height: 1.7;
+    }
+    .story-regions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .region-chip {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .story-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    .photo-circles {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      min-height: 170px;
+    }
+    .circle-main {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid #fff;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+      background: #e2e8f0;
+    }
+    .circle-sub {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #fff;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+      margin-right: -28px;
+      z-index: 2;
+      background: #e2e8f0;
+    }
+    .photo-placeholder {
+      background: #ffffff;
+      border: 1px dashed #99d5c4;
+      border-radius: 20px;
+      padding: 22px 24px;
+      text-align: center;
+      max-width: 290px;
+    }
+    .photo-placeholder strong {
+      display: block;
+      font-size: 15px;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .photo-placeholder span {
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+    .support-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #e6f6f0;
+      color: #0f5f58;
+      border: 1px solid #b5e4d4;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .support-btn:hover { background: #d5f0e6; }
+
+    /* 현장 영상 갤러리 */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .video-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+    .video-thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #111827;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .video-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.25s;
+    }
+    .video-thumb-wrap:hover img { transform: scale(1.04); }
+    .play-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: rgba(17, 24, 39, 0.8);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      padding-left: 3px;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+    .video-iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .video-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .video-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .video-desc {
+      font-size: 13.5px;
+      color: var(--text-sub);
+    }
+    .video-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .video-tag {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .video-ext {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+    .video-ext:hover { color: var(--text-main); }
+
+    /* 시대별 기록 칩 섹션 */
+    .era-box {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .era-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .era-item {
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+    }
+    .era-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+    .era-item strong { font-size: 15px; display: block; margin-bottom: 4px; }
+    .era-item span { font-size: 13px; color: var(--text-sub); }
+
+    /* FAQ 섹션 */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .faq-item {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 24px;
+    }
+    .faq-q {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .faq-a {
+      font-size: 14.5px;
+      color: var(--text-sub);
+    }
+
+    /* 하단 CTA 배너 */
+    .bottom-cta {
+      background: var(--primary);
+      color: #fff;
+      border-radius: 28px;
+      padding: 52px 28px;
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .bottom-cta h2 {
+      font-size: 30px;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+    .bottom-cta p {
+      color: #cbd5e1;
+      font-size: 16px;
+      margin-bottom: 26px;
+    }
+    .btn-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      color: var(--primary);
+      text-decoration: none;
+      padding: 15px 28px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    /* 푸터 */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 20px;
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      background: #fff;
+    }
+
+    /* 모달 */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      background: #fff;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: var(--shadow-lg);
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .modal-top h3 { font-size: 18px; font-weight: 800; }
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+    .guide-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      font-size: 13.5px;
+    }
+    .guide-box strong { display: block; margin-bottom: 4px; color: var(--text-main); }
+    .guide-box p { color: var(--text-sub); }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 40px;
+        text-align: center;
+      }
+      .hero h1 { font-size: 34px; }
+      .hero-desc { margin: 0 auto 26px; }
+      .hero-actions, .hero-checks { justify-content: center; }
+      .nav-links { display: none; }
+      .feature-grid, .video-grid { grid-template-columns: 1fr; }
+      .story-card { grid-template-columns: 1fr; padding: 28px 22px; }
+      .era-box { grid-template-columns: 1fr; padding: 24px; }
+      .era-list { grid-template-columns: 1fr; }
+      .float-tag { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 네비게이션 -->
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#">
+        <img
+          src="코드/마커이미지/여기로.png"
+          alt="여기로 로고"
+          data-idx="0"
+          onerror="fallbackLogo(this)"
+        />
+        <span class="brand-name">여기로</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">주요 기능</a>
+        <a href="#wannapeace">워너피스 활동</a>
+        <a href="#videos">현장 영상</a>
+        <a href="#eras">시대별 기록</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="nav-cta" href="map.html">지도 바로 열기</a>
+    </div>
+  </header>
+
+  <!-- 히어로 섹션 -->
+  <section class="hero">
+    <div>
+      <div class="hero-badge">한국현대사 평화·역사 현장 지도</div>
+      <h1>잊지 말아야 할 기억,<br />발걸음이 닿는 <span>여기로</span>.</h1>
+      <p class="hero-desc">
+        &lt;여&gt;기 한국현대사의 아픈 &lt;기&gt;억이 있는 길(路).<br />
+        전국 곳곳에 남아있는 역사의 현장과 평화의 기록을 지도에서 한눈에 보고, 영상과 길찾기로 직접 걸어보세요.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="map.html">🗺️ 지도 바로 열기</a>
+        <button class="btn-secondary" onclick="openModal('installModal')">📱 스마트폰 앱처럼 설치</button>
       </div>
-      <div class="mock-map">
-        <div class="mock-grid"></div>
-        <div class="mock-pin pin-1">42</div>
-        <div class="mock-pin pin-2">15</div>
-        <div class="mock-pin pin-3">28</div>
-        <div class="mock-pin pin-4">19</div>
-        <div class="mock-card">
-          <span class="mock-card-badge">한국전쟁</span>
-          <div class="mock-card-title">강화지역 민간인 희생자 추모비</div>
-          <div class="mock-card-sub">현장 설명 · 유튜브 기록 · 카카오/네이버 길찾기</div>
-          <a class="mock-card-btn" href="map.html">실제 지도에서 보기 →</a>
+      <div class="hero-checks">
+        <span><i>✓</i> 완전 무료 이용</span>
+        <span><i>✓</i> 회원가입 없이 바로 시작</span>
+        <span><i>✓</i> PC · 스마트폰 모두 지원</span>
+        <span><i>✓</i> 시민 현장 제보 참여</span>
+      </div>
+    </div>
+
+    <!-- 스마트폰 미리보기 -->
+    <div class="phone-stage">
+      <div class="float-tag tag-top">📍 전국 평화·역사 현장 수록</div>
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="mock-header">
+            <span class="mock-title">여기로 지도</span>
+            <span class="mock-pill">+ 현장 제보하기</span>
+          </div>
+          <div class="mock-map">
+            <div class="mock-grid"></div>
+            <div class="mock-pin pin-1">42</div>
+            <div class="mock-pin pin-2">15</div>
+            <div class="mock-pin pin-3">28</div>
+            <div class="mock-pin pin-4">19</div>
+            <div class="mock-card">
+              <span class="mock-card-badge">한국전쟁</span>
+              <div class="mock-card-title">강화지역 민간인 희생자 추모비</div>
+              <div class="mock-card-sub">현장 설명 · 유튜브 기록 · 카카오/네이버 길찾기</div>
+              <a class="mock-card-btn" href="map.html">실제 지도에서 보기 →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="float-tag tag-bottom">🎬 현장 사진·유튜브 영상 연결</div>
+    </div>
+  </section>
+
+  <!-- 주요 기능 섹션 -->
+  <section class="section" id="features">
+    <div class="section-label">이런 점이 달라요</div>
+    <h2 class="section-title">역사의 현장을 가장 쉽고 정확하게</h2>
+    <p class="section-sub">
+      청년 동아리 <strong>&lt;워너피스&gt;</strong>가 전국 민간인 학살 희생지에 직접 세운 안내 팻말 위치까지 한눈에 확인할 수 있어요.
+    </p>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🧭</div>
+        <h3>시대별·팻말별 맞춤 탐색</h3>
+        <p>일제강점기, 한국전쟁, 민주화운동, 평화의 소녀상과 워너피스가 직접 팻말을 세운 현장까지 원하는 조건만 골라 찾아볼 수 있어요.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎬</div>
+        <h3>현장 영상·사진과 원클릭 길찾기</h3>
+        <p>각 장소의 사건 개요와 현장 사진, 유튜브 기록 영상을 바로 확인하고 카카오맵·네이버지도·구글지도로 곧장 길찾기를 시작하세요.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🤝</div>
+        <h3>시민이 함께 채워가는 지도</h3>
+        <p>아직 기록되지 않은 지역의 아픈 기억이나 추모 현장을 알고 계신가요? 누구나 클릭 한 번으로 현장을 제보해 함께 만들 수 있어요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 워너피스 활동 스토리 섹션 -->
+  <section class="section" id="wannapeace" style="padding-top: 20px;">
+    <div class="story-card">
+      <div>
+        <span class="story-badge">워너피스 활동 스토리</span>
+        <h2>청년 동아리 &lt;워너피스&gt;가<br />직접 발로 걸으며 만든 지도</h2>
+        <p>
+          청년 동아리 <strong>&lt;워너피스&gt;</strong>는 한국전쟁 중 민간인 학살 희생지와 추모비가 사람들의 기억에서 잊히지 않도록 강화도, 용인, 여주 등 현장을 직접 찾아다니며 안내 팻말을 세우고 있습니다.
+        </p>
+        <p>
+          직접 세운 팻말과 추모비를 많은 분께 알리고자 기존 지도 앱에 등록을 요청했지만 받아들여지지 않아, 아픈 역사의 현장을 누구나 찾을 수 있도록 직접 <strong>&lt;여기로&gt;</strong> 지도를 만들게 되었습니다.
+        </p>
+        <p style="margin-bottom: 0;">
+          앞으로도 &lt;워너피스&gt;는 <strong>매년 전국 곳곳을 찾아다니며 안내 팻말을 계속 세우고 기록해 나가겠습니다.</strong>
+        </p>
+        <div class="story-regions">
+          <span class="region-chip">📍 강화 팻말 설치 완료</span>
+          <span class="region-chip">📍 용인 팻말 설치 완료</span>
+          <span class="region-chip">📍 여주 팻말 설치 완료</span>
+          <span class="region-chip">🌱 매년 전국 확대 예정</span>
+        </div>
+      </div>
+
+      <!-- 구글 시트 연동 동그란 활동 사진 + 응원 준비중 버튼 -->
+      <div class="story-visual">
+        <div class="photo-circles" id="activityPhotosContainer">
+          <div class="photo-placeholder">
+            <strong>청년 동아리 &lt;워너피스&gt;</strong>
+            <span>강화 · 용인 · 여주에 이어<br />매년 전국의 기억을 팻말로 잇습니다.</span>
+          </div>
+        </div>
+        <button class="support-btn" onclick="openModal('supportModal')">
+          ❤️ 팻말 설치 활동 응원·후원 (준비중)
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 워너피스 팻말 설치 현장 영상 섹션 (구글 시트 자동 연동) -->
+  <section class="section" id="videos" style="padding-top: 24px;">
+    <div class="section-label">현장 기록 영상</div>
+    <h2 class="section-title">워너피스 팻말 설치 현장 영상</h2>
+    <p class="section-sub">
+      청년 동아리 &lt;워너피스&gt;가 직접 팻말을 세우며 기록한 현장 영상을 홈페이지에서 바로 시청해 보세요.
+    </p>
+    <div class="video-grid" id="videoGrid"></div>
+  </section>
+
+  <!-- 시대별 기록 안내 -->
+  <section class="section" id="eras">
+    <div class="era-box">
+      <div>
+        <div class="section-label">기록의 범위</div>
+        <h2 class="section-title" style="margin-bottom: 14px;">우리가 기억해야 할<br />네 갈래의 길</h2>
+        <p style="color: var(--text-sub); font-size: 15px;">
+          지역마다 흩어져 잊혀 가던 기억의 장소들을 하나의 지도 위에 차곡차곡 모으고 있습니다.
+        </p>
+      </div>
+      <div class="era-list">
+        <div class="era-item">
+          <strong><i class="era-dot" style="background:#b45309;"></i>일제강점기</strong>
+          <span>독립운동 사적지 및 강제동원·수난의 현장</span>
+        </div>
+        <div class="era-item">
+          <strong><i class="era-dot" style="background:#dc2626;"></i>한국전쟁</strong>
+          <span>민간인 희생지, 위령비, 팻말 설치 추모 현장</span>
+        </div>
+        <div class="era-item">
+          <strong><i class="era-dot" style="background:#2563eb;"></i>민주화운동</strong>
+          <span>민주주의를 지켜낸 항쟁과 기억의 공간</span>
+        </div>
+        <div class="era-item">
+          <strong><i class="era-dot" style="background:#7c3aed;"></i>평화의 소녀상</strong>
+          <span>전국 곳곳에 세워진 평화와 인권의 상징</span>
         </div>
       </div>
     </div>
-  </div>
-  <div class="float-tag tag-bottom">🎬 현장 사진·유튜브 영상 연결</div>
-</div>
-<!-- 구글 시트 연동 동그란 활동 사진 + 응원 준비중 버튼 -->
-  <div class="story-visual">
-    <div class="photo-circles" id="activityPhotosContainer">
-      <div class="photo-placeholder">
-        <strong>청년 동아리 &lt;워너피스&gt;</strong>
-        <span>강화 · 용인 · 여주에 이어<br />매년 전국의 기억을 팻말로 잇습니다.</span>
+  </section>
+
+  <!-- 자주 묻는 질문 -->
+  <section class="section" id="faq">
+    <div class="section-label">FAQ</div>
+    <h2 class="section-title">자주 묻는 질문</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">Q. 앱을 따로 설치하지 않아도 쓸 수 있나요?</div>
+        <div class="faq-a">네, 회원가입이나 별도 설치 없이 [지도 바로 열기] 버튼만 누르면 PC와 스마트폰 어디서나 바로 이용하실 수 있습니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Q. 워너피스가 세운 안내 팻말 위치만 따로 볼 수 있나요?</div>
+        <div class="faq-a">네, 지도에 들어가신 뒤 목록 필터에서 ‘팻말 설치 완료’ 항목을 확인하시면 강화·용인·여주를 비롯해 워너피스가 직접 팻말을 세운 현장을 쉽게 찾아보실 수 있습니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Q. 알고 있는 역사 현장을 제보하고 싶어요.</div>
+        <div class="faq-a">지도 화면 오른쪽 위 [+ 현장 제보하기] 버튼을 눌러 장소명과 위치, 간단한 설명을 남겨주시면 검토 후 지도에 반영됩니다.</div>
       </div>
     </div>
-    <button class="support-btn" onclick="openModal('supportModal')">
-      ❤️ 팻말 설치 활동 응원·후원 (준비중)
-    </button>
+  </section>
+
+  <!-- 하단 배너 -->
+  <section class="section" style="padding-top: 10px;">
+    <div class="bottom-cta">
+      <h2>지금 바로 기억의 길을 열어보세요</h2>
+      <p>가까운 우리 동네의 역사 현장부터 워너피스가 세운 팻말까지 한눈에 볼 수 있습니다.</p>
+      <a class="btn-white" href="map.html">🗺️ 여기로 지도 시작하기</a>
+    </div>
+  </section>
+
+  <footer>
+    <strong>여기로</strong> · &lt;여&gt;기 한국현대사의 아픈 &lt;기&gt;억이 있는 길(路)<br />
+    <span style="font-size: 12.5px;">청년 동아리 &lt;워너피스&gt; 평화·역사 현장 기록 프로젝트</span>
+  </footer>
+
+  <!-- 스마트폰 앱처럼 설치 안내 모달 -->
+  <div class="modal-bg" id="installModal" onclick="if(event.target===this) closeModal('installModal')">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3>📱 스마트폰 홈 화면에 앱처럼 추가</h3>
+        <button class="modal-close" onclick="closeModal('installModal')">✕</button>
+      </div>
+      <div class="guide-box">
+        <strong>안드로이드 (갤럭시 · 크롬/삼성인터넷)</strong>
+        <p>1. 먼저 [지도 바로 열기]로 지도에 들어갑니다.<br />2. 화면 오른쪽 위 <strong>점 3개(⋮)</strong> 또는 <strong>메뉴(≡)</strong>를 누릅니다.<br />3. <strong>[홈 화면에 추가]</strong>를 선택하면 바탕화면에 앱 아이콘이 생깁니다.</p>
+      </div>
+      <div class="guide-box">
+        <strong>아이폰 (Safari 브라우저)</strong>
+        <p>1. Safari에서 [지도 바로 열기]로 지도에 들어갑니다.<br />2. 화면 맨 아래 가운데 <strong>공유 버튼(□↑)</strong>을 누릅니다.<br />3. 아래로 내려 <strong>[홈 화면에 추가]</strong>를 누르면 앱처럼 바로 열 수 있습니다.</p>
+      </div>
+      <a class="btn-primary" href="map.html" style="width:100%; padding:13px;">지도 열어서 바로 추가하기</a>
+    </div>
   </div>
-</div>
+
+  <!-- 응원·후원 준비중 안내 모달 -->
+  <div class="modal-bg" id="supportModal" onclick="if(event.target===this) closeModal('supportModal')">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3>❤️ 팻말 설치 활동 응원·후원 안내</h3>
+        <button class="modal-close" onclick="closeModal('supportModal')">✕</button>
+      </div>
+      <div class="guide-box" style="margin-bottom: 16px;">
+        <strong>함께해 주실 준비를 하고 있습니다</strong>
+        <p>청년 동아리 &lt;워너피스&gt;는 매년 전국의 한국전쟁 민간인 희생지와 역사의 현장에 안내 팻말을 세우는 활동을 이어갈 예정입니다. 응원 및 후원 기능은 곧 오픈할 예정이니 많은 관심 부탁드립니다.</p>
+      </div>
+      <button class="btn-primary" style="width:100%; padding:13px; border:none; cursor:pointer;" onclick="closeModal('supportModal')">확인</button>
+    </div>
+  </div>
+
+  <script>
+    // [여기로 홈페이지 사진·영상 관리] 구글 시트 연결 주소
+    const MEDIA_SHEET_CSV_URL =
+      'https://docs.google.com/spreadsheets/d/1HjzNAUecNqMLJXI-AGbMXjuHU5i2XNncz0nhRYiE2wc/gviz/tq?tqx=out:csv';
+
+    // 시트 공유 설정 전에도 바로 보이도록 넣어둔 기본 영상 3편
+    const FALLBACK_VIDEOS = [
+      {
+        title: '강화지역 민간인 희생자 추모비',
+        desc: '워너피스 팻말 설치 현장 기록',
+        link: 'https://youtu.be/R5ES19SCLxI'
+      },
+      {
+        title: '용인지역 부역혐의자 학살터',
+        desc: '워너피스 팻말 설치 현장 기록',
+        link: 'https://youtu.be/27Z-RP3S15g'
+      },
+      {
+        title: '여주 양섬 평화공원·추모비',
+        desc: '워너피스 팻말 설치 현장 기록',
+        link: 'https://youtu.be/5P8yGRfQziw'
+      }
+    ];
+
+    const LOGO_PATHS = ['코드/마커이미지/여기로.png', '마커이미지/여기로.png', '여기로.png'];
+    function fallbackLogo(img) {
+      const next = Number(img.dataset.idx || 0) + 1;
+      if (next < LOGO_PATHS.length) {
+        img.dataset.idx = next;
+        img.src = LOGO_PATHS[next];
+      } else {
+        img.outerHTML = '<div class="brand-fallback">路</div>';
+      }
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    // CSV 파싱 (따옴표/줄바꿈 안전 처리)
+    function parseCSV(text) {
+      const rows = [];
+      let row = [], cell = '', inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i], next = text[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') { cell += '"'; i++; }
+          else if (ch === '"') inQuotes = false;
+          else cell += ch;
+        } else {
+          if (ch === '"') inQuotes = true;
+          else if (ch === ',') { row.push(cell.trim()); cell = ''; }
+          else if (ch === '\n' || ch === '\r') {
+            if (ch === '\r' && next === '\n') i++;
+            row.push(cell.trim());
+            if (row.some(v => v !== '')) rows.push(row);
+            row = []; cell = '';
+          } else cell += ch;
+        }
+      }
+      if (cell.length > 0 || row.length > 0) {
+        row.push(cell.trim());
+        if (row.some(v => v !== '')) rows.push(row);
+      }
+      return rows;
+    }
+
+    // 구글 드라이브 사진 공유 링크를 실제 이미지 주소로 변환
+    function toDirectImageUrl(rawUrl) {
+      const url = (rawUrl || '').trim();
+      if (!url) return '';
+      const driveMatch = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (driveMatch) {
+        return `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w1000`;
+      }
+      return url;
+    }
+
+    // 유튜브 URL에서 영상 ID 추출
+    function extractYouTubeId(rawUrl) {
+      const url = (rawUrl || '').trim();
+      const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : '';
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    // 동그란 활동 사진 렌더링
+    function renderActivityPhotos(photos) {
+      const box = document.getElementById('activityPhotosContainer');
+      const valid = photos
+        .map(p => ({ ...p, imgUrl: toDirectImageUrl(p.link) }))
+        .filter(p => p.imgUrl);
+
+      if (valid.length === 0) return;
+
+      if (valid.length === 1) {
+        box.innerHTML = `<img class="circle-main" src="${escapeHtml(valid[0].imgUrl)}" alt="${escapeHtml(valid[0].title)}" />`;
+      } else {
+        box.innerHTML = `
+          <img class="circle-sub" src="${escapeHtml(valid[1].imgUrl)}" alt="${escapeHtml(valid[1].title)}" />
+          <img class="circle-main" src="${escapeHtml(valid[0].imgUrl)}" alt="${escapeHtml(valid[0].title)}" />
+        `;
+      }
+    }
+
+    // 유튜브 현장 영상 카드 렌더링
+    function renderVideos(videos) {
+      const grid = document.getElementById('videoGrid');
+      const valid = videos
+        .map(v => ({ ...v, ytId: extractYouTubeId(v.link) }))
+        .filter(v => v.ytId);
+
+      const list = valid.length > 0 ? valid : FALLBACK_VIDEOS.map(v => ({ ...v, ytId: extractYouTubeId(v.link) }));
+
+      grid.innerHTML = list.map((v, idx) => `
+        <div class="video-card">
+          <div class="video-thumb-wrap" id="vwrap-${idx}" onclick="playVideo(${idx}, '${v.ytId}')">
+            <img src="https://img.youtube.com/vi/${v.ytId}/hqdefault.jpg" alt="${escapeHtml(v.title)}" />
+            <div class="play-btn">▶</div>
+          </div>
+          <div class="video-body">
+            <div class="video-title">${escapeHtml(v.title)}</div>
+            <div class="video-desc">${escapeHtml(v.desc || '워너피스 팻말 설치 현장 기록')}</div>
+            <div class="video-footer">
+              <span class="video-tag">현장 기록 영상</span>
+              <a class="video-ext" href="https://youtu.be/${v.ytId}" target="_blank" rel="noopener">유튜브에서 보기 ↗</a>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function playVideo(idx, ytId) {
+      const wrap = document.getElementById(`vwrap-${idx}`);
+      if (!wrap) return;
+      wrap.onclick = null;
+      wrap.innerHTML = `
+        <iframe class="video-iframe"
+          src="https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0"
+          title="현장 기록 영상"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      `;
+    }
+
+    // 페이지 열릴 때 구글 시트에서 최신 사진·영상 자동 불러오기
+    async function loadHomepageMedia() {
+      renderVideos(FALLBACK_VIDEOS);
+      try {
+        const res = await fetch(`${MEDIA_SHEET_CSV_URL}&_t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const text = await res.text();
+        if (text.trim().startsWith('<')) return;
+
+        const rows = parseCSV(text);
+        if (rows.length < 2) return;
+
+        const photos = [];
+        const videos = [];
+
+        for (let i = 1; i < rows.length; i++) {
+          const [type, title, desc, link, visible] = rows[i];
+          if ((visible || '').includes('숨김')) continue;
+          if (!link) continue;
+
+          if ((type || '').includes('사진')) {
+            photos.push({ title, desc, link });
+          } else if ((type || '').includes('영상')) {
+            videos.push({ title, desc, link });
+          }
+        }
+
+        if (photos.length > 0) renderActivityPhotos(photos);
+        if (videos.length > 0) renderVideos(videos);
+      } catch (err) {
+        console.warn('홈페이지 미디어 시트 불러오기 대기 중:', err);
+      }
+    }
+
+    loadHomepageMedia();
+  </script>
+</body>
+</html>

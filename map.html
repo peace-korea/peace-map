@@ -209,7 +209,10 @@
     .era-count { font-size: 11px; opacity: 0.75; flex-shrink: 0; }
 
     .sub-filter-row {
-      display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--text-sub); margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--text-sub); margin-bottom: 6px;
+    }
+    .sub-filter-extra {
+      display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: var(--text-sub); margin-bottom: 10px;
     }
     .check-label { display: flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; }
     .sync-bar {
@@ -571,6 +574,20 @@
         </label>
         <span id="totalVisibleText">총 0곳</span>
       </div>
+      <div class="sub-filter-extra">
+        <label class="check-label">
+          <input type="checkbox" id="memorialOnlyCheck" />
+          <span>추모비 있음만 보기</span>
+        </label>
+        <label class="check-label">
+          <input type="checkbox" id="leftPerpCheck" />
+          <span>좌익(적대세력)에 의한 학살</span>
+        </label>
+        <label class="check-label">
+          <input type="checkbox" id="rightPerpCheck" />
+          <span>우익(군경·치안대)에 의한 학살</span>
+        </label>
+      </div>
       <div class="sync-bar" id="syncBar">
         <span id="syncStatusText">● 데이터 불러오는 중...</span>
         <button class="sync-refresh" id="refreshSheetBtn">새로고침</button>
@@ -839,7 +856,6 @@
         imgEl.dataset.cutoutDone = '1';
         imgEl.src = dataUrl;
       } catch (e) {
-        // 로컬 file:// 환경 등에서 캔버스 보안 제한 시 흰 배경 투명 블렌드 대체
         imgEl.classList.add('bg-multiply-fallback');
       }
     }
@@ -1006,6 +1022,9 @@
     let allPlaces = [];
     let currentEra = 'ALL';
     let signOnly = false;
+    let memorialOnly = false;
+    let leftPerpOnly = false;
+    let rightPerpOnly = false;
     let searchQuery = '';
     let selectedPlaceId = null;
     let markerClusterGroup = null;
@@ -1430,7 +1449,8 @@
             description: (r[5] || '').trim(),
             status: (r[6] || '').trim(),
             media: (r[7] || '').trim(),
-            reference: (r[8] || '').trim()
+            reference: (r[8] || '').trim(),
+            perpetrator: (r[9] || '').trim()
           });
         }
 
@@ -1666,12 +1686,35 @@
       });
     }
 
+    function hasMemorial(place) {
+      const status = (place.status || '').trim();
+      if (status.includes('추모비 없음')) return false;
+      const text = `${status} ${place.name || ''}`;
+      return /(추모비|위령비|위령탑|추모공원|원혼비|백비|순교탑|충혼탑|형제묘|합동묘)/.test(text);
+    }
+
+    function isLeftPerpetrator(place) {
+      const text = `${place.perpetrator || ''} ${place.name || ''} ${place.description || ''} ${place.reference || ''}`;
+      return /(적대세력|좌익|인민군|인민유격대|빨치산|반공|자유수호|순교|전시납북|북한군|지방좌익|내무서|분주소)/.test(text);
+    }
+
+    function isRightPerpetrator(place) {
+      const text = `${place.perpetrator || ''} ${place.name || ''} ${place.description || ''} ${place.reference || ''}`;
+      return /(군경|치안대|경찰|국군|보도연맹|예비검속|부역|형무소|토벌|태극단|우익)/.test(text);
+    }
+
     function renderApp() {
       renderCategoryFilters();
 
       const filtered = allPlaces.filter(p => {
         if (currentEra !== 'ALL' && p.era !== currentEra) return false;
         if (signOnly && !(p.status || '').includes('팻말 설치 완료')) return false;
+        if (memorialOnly && !hasMemorial(p)) return false;
+        if (leftPerpOnly || rightPerpOnly) {
+          const matchLeft = leftPerpOnly && isLeftPerpetrator(p);
+          const matchRight = rightPerpOnly && isRightPerpetrator(p);
+          if (!matchLeft && !matchRight) return false;
+        }
         if (searchQuery) {
           const hay = `${p.name} ${p.address} ${p.description} ${p.era}`.toLowerCase();
           if (!hay.includes(searchQuery.toLowerCase())) return false;
@@ -1843,6 +1886,18 @@
       };
       document.getElementById('signOnlyCheck').onchange = (e) => {
         signOnly = e.target.checked;
+        renderApp();
+      };
+      document.getElementById('memorialOnlyCheck').onchange = (e) => {
+        memorialOnly = e.target.checked;
+        renderApp();
+      };
+      document.getElementById('leftPerpCheck').onchange = (e) => {
+        leftPerpOnly = e.target.checked;
+        renderApp();
+      };
+      document.getElementById('rightPerpCheck').onchange = (e) => {
+        rightPerpOnly = e.target.checked;
         renderApp();
       };
 

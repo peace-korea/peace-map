@@ -760,7 +760,8 @@
     };
 
     const CATEGORY_ICON_IMAGES = {
-      '평화의 소녀상': '평화나비.png'
+      '평화의 소녀상': '평화나비.png',
+      '한국전쟁': '한국전쟁.png'
     };
 
     const BASE_CATEGORIES = ['일제강점기', '한국전쟁', '민주화운동', '평화의 소녀상'];
@@ -803,6 +804,9 @@
       if (CATEGORY_ICON_IMAGES[era]) return CATEGORY_ICON_IMAGES[era];
       if (era.includes('소녀상') && CATEGORY_ICON_IMAGES['평화의 소녀상']) {
         return CATEGORY_ICON_IMAGES['평화의 소녀상'];
+      }
+      if (era.includes('한국전쟁') && CATEGORY_ICON_IMAGES['한국전쟁']) {
+        return CATEGORY_ICON_IMAGES['한국전쟁'];
       }
       return null;
     }

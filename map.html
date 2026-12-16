@@ -1694,8 +1694,8 @@
     }
 
     function isLeftPerpetrator(place) {
-      const text = `${place.perpetrator || ''} ${place.name || ''} ${place.description || ''} ${place.reference || ''}`;
-      return /(적대세력|좌익|인민군|인민유격대|빨치산|반공|자유수호|순교|전시납북|북한군|지방좌익|내무서|분주소)/.test(text);
+      const text = `${place.name || ''} ${place.description || ''}`;
+      return /(적대세력|자유수호|순교|전시납북)/.test(text);
     }
 
     function isRightPerpetrator(place) {

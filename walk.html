@@ -87,17 +87,18 @@
 
     .header-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .profile-pill {
-      height: 36px; padding: 0 11px 0 6px; border-radius: 999px;
+      height: 36px; padding: 0 11px 0 5px; border-radius: 999px;
       border: 1px solid var(--accent-border); background: var(--accent-soft);
       color: var(--accent); font-size: 12.5px; font-weight: 800;
       cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
     }
     .profile-pill:hover { filter: brightness(0.97); }
     .pill-avatar-mini {
-      width: 24px; height: 24px; border-radius: 50%; background: #fff;
+      width: 26px; height: 26px; border-radius: 50%; background: #fff;
       border: 1.5px solid var(--accent); display: flex; align-items: center; justify-content: center;
       overflow: hidden; flex-shrink: 0;
     }
+    .pill-avatar-mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .icon-btn {
       height: 34px; padding: 0 10px; border-radius: 9px;
       border: 1px solid var(--border); background: #fff; color: var(--text-main);
@@ -156,6 +157,19 @@
     .mini-badge.gold { background: var(--gold-bg); color: #92400e; border-color: var(--gold-border); }
     .mini-badge.gray { background: #f1f5f9; color: #64748b; border-color: #e2e8f0; }
 
+    /* 이월 대기 거리 배너 (패널 & 팝업 공용) */
+    .carry-banner {
+      background: linear-gradient(135deg, #fff1f2 0%, #fef3c7 100%);
+      border: 1.5px solid #fb7185; border-radius: 14px; padding: 11px 13px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.1);
+    }
+    .carry-banner-text { font-size: 12.5px; font-weight: 800; color: #9f1239; line-height: 1.4; }
+    .carry-pill {
+      background: #e11d48; color: #fff; font-size: 12px; font-weight: 900;
+      padding: 4px 10px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
+    }
+
     /* 최상단 출발 기준점 설정 카드 */
     .origin-card {
       background: #fff; border: 1.5px solid var(--accent-border); border-radius: 16px;
@@ -180,9 +194,7 @@
     .btn-outline-sm.picking { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
 
     /* 요약 통계 3칸 */
-    .stats-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-    }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .stat-box {
       background: #fff; border: 1px solid var(--border);
       border-radius: 12px; padding: 9px 8px; text-align: center;
@@ -213,12 +225,8 @@
       width: 100%; height: 10px; background: rgba(255, 255, 255, 0.24);
       border-radius: 999px; overflow: hidden; margin-bottom: 7px;
     }
-    .progress-fill {
-      height: 100%; background: #fef08a; border-radius: 999px; transition: width 0.35s ease;
-    }
-    .progress-meta {
-      display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; opacity: 0.95;
-    }
+    .progress-fill { height: 100%; background: #fef08a; border-radius: 999px; transition: width 0.35s ease; }
+    .progress-meta { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; opacity: 0.95; }
     .quest-daily-tip {
       margin-top: 9px; padding: 8px 10px; border-radius: 10px;
       background: rgba(255, 255, 255, 0.14); font-size: 12px; line-height: 1.45;
@@ -284,9 +292,7 @@
       padding: 4px 8px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
     }
 
-    .period-box {
-      background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 12px;
-    }
+    .period-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
     .period-label { font-size: 12px; font-weight: 800; color: var(--text-main); margin-bottom: 6px; display: block; }
     .period-select {
       width: 100%; padding: 9px 11px; border-radius: 9px; border: 1px solid #cbd5e1;
@@ -370,13 +376,14 @@
     .rank-style { font-size: 11px; color: var(--text-sub); }
     .rank-score { font-size: 13.5px; font-weight: 900; color: var(--accent); white-space: nowrap; }
 
-    /* 지도 커스텀 마커 (SVG 아바타 & 전용 이미지 아이콘) */
+    /* 지도 커스텀 마커 (DiceBear 아바타 & 전용 이미지 아이콘) */
     .walk-avatar-marker {
-      width: 48px; height: 48px; border-radius: 50%; background: #ffffff;
-      border: 3px solid #e11d48;
-      box-shadow: 0 0 0 5px rgba(225, 29, 72, 0.22), 0 6px 16px rgba(15, 23, 42, 0.38);
+      width: 50px; height: 50px; border-radius: 50%; background: #ffffff;
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 0 3px #e11d48, 0 8px 18px rgba(15, 23, 42, 0.42);
       display: flex; align-items: center; justify-content: center; overflow: hidden;
     }
+    .walk-avatar-marker img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .walk-home-pin {
       width: 32px; height: 32px; border-radius: 50%; background: #1e293b; color: #fff;
       border: 2.5px solid #fff; box-shadow: 0 3px 9px rgba(0,0,0,0.32);
@@ -437,14 +444,14 @@
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12); cursor: pointer;
     }
 
-    /* 모달 & 아바타 꾸미기 */
+    /* 모달 & DiceBear 아바타 꾸미기 */
     .modal-bg {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.56); z-index: 2500;
       display: none; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-bg.open { display: flex; }
     .modal-card {
-      background: #fff; width: 100%; max-width: 490px; border-radius: 20px;
+      background: #fff; width: 100%; max-width: 500px; border-radius: 20px;
       padding: 22px; box-shadow: var(--shadow-lg); max-height: 92vh; overflow-y: auto;
     }
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
@@ -459,17 +466,25 @@
     .form-textarea { min-height: 95px; font-family: monospace; font-size: 11.5px; resize: vertical; }
 
     .avatar-preview-stage {
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
       background: linear-gradient(135deg, #fff1f2 0%, #f5f3ff 100%);
-      border: 1.5px solid #fecdd3; border-radius: 16px; padding: 12px; margin-bottom: 14px;
+      border: 1.5px solid #fecdd3; border-radius: 16px; padding: 14px; margin-bottom: 14px;
     }
     .avatar-preview-circle {
-      width: 98px; height: 98px; border-radius: 50%; background: #fff;
-      border: 3px solid #e11d48; box-shadow: 0 8px 18px rgba(225, 29, 72, 0.16);
+      width: 106px; height: 106px; border-radius: 50%; background: #fff;
+      border: 3px solid #ffffff; box-shadow: 0 0 0 3px #e11d48, 0 8px 18px rgba(225, 29, 72, 0.2);
       display: flex; align-items: center; justify-content: center; overflow: hidden;
     }
+    .avatar-preview-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .btn-random-av {
+      border: 1px solid #cbd5e1; background: #fff; color: var(--text-main);
+      padding: 6px 13px; border-radius: 999px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .btn-random-av:hover { background: var(--bg-subtle); }
+
     .opt-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
     .opt-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .opt-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .choice-btn {
       border: 1.5px solid var(--border); border-radius: 10px; padding: 8px 5px;
       text-align: center; cursor: pointer; background: #fff; font-size: 12px; font-weight: 800;
@@ -479,26 +494,23 @@
 
     .color-row-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
     .color-row-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; }
-    .color-row-7 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
     .color-swatch {
-      height: 30px; border-radius: 9px; border: 2.5px solid rgba(15,23,42,0.12); cursor: pointer;
+      height: 30px; border-radius: 9px; border: 2.5px solid rgba(15,23,42,0.14); cursor: pointer;
       display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12px; font-weight: 900;
       text-shadow: 0 1px 2px rgba(0,0,0,0.45);
     }
     .color-swatch.active { border-color: #0f172a; transform: scale(1.07); }
 
-    .danger-zone {
-      margin-top: 16px; padding-top: 14px; border-top: 1px dashed #fecaca;
-    }
+    .danger-zone { margin-top: 16px; padding-top: 14px; border-top: 1px dashed #fecaca; }
     .btn-danger-full {
       width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #fecaca;
       background: #fff5f5; color: var(--danger); font-size: 12.5px; font-weight: 800; cursor: pointer;
     }
     .btn-danger-full:hover { background: #fee2e2; }
 
-    /* 도착 축하 & 근처 다음 목적지 추천 팝업 ([수정 4]) */
+    /* 도착 축하 & 근처 다음 현장 추천 팝업 */
     .celebrate-box { text-align: center; }
-    .celebrate-emoji { font-size: 46px; margin-bottom: 6px; }
+    .celebrate-emoji { font-size: 44px; margin-bottom: 5px; }
     .celebrate-badge {
       display: inline-block; padding: 5px 12px; border-radius: 999px;
       font-size: 12.5px; font-weight: 900; margin-bottom: 8px;
@@ -507,18 +519,12 @@
     .celebrate-badge.normal { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
     .celebrate-desc {
       text-align: left; background: var(--bg-page); border: 1px solid var(--border);
-      border-radius: 12px; padding: 11px 12px; font-size: 12.5px; color: #334155;
-      line-height: 1.5; margin: 10px 0 14px; max-height: 92px; overflow-y: auto;
+      border-radius: 12px; padding: 10px 12px; font-size: 12.5px; color: #334155;
+      line-height: 1.5; margin: 10px 0 12px; max-height: 85px; overflow-y: auto;
     }
-    .next-rec-section {
-      text-align: left; border-top: 1px solid var(--border); padding-top: 14px; margin-top: 4px;
-    }
-    .next-rec-title {
-      font-size: 14.5px; font-weight: 900; color: var(--text-main); margin-bottom: 8px;
-    }
-    .next-rec-list {
-      display: flex; flex-direction: column; gap: 7px; margin-bottom: 10px; max-height: 210px; overflow-y: auto;
-    }
+    .next-rec-section { text-align: left; border-top: 1px solid var(--border); padding-top: 12px; margin-top: 4px; }
+    .next-rec-title { font-size: 14.5px; font-weight: 900; color: var(--text-main); margin-bottom: 8px; }
+    .next-rec-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 8px; max-height: 210px; overflow-y: auto; }
     .next-rec-item {
       border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 12px;
       background: #fff; cursor: pointer; display: flex; justify-content: space-between;
@@ -577,6 +583,14 @@
     <div class="panel-body">
       <!-- 1. 챌린지 진행 & 운동 입력 탭 -->
       <div id="questView" class="tab-view" style="display:flex; flex-direction:column; gap:12px;">
+        <!-- [수정 1] 이월 대기 거리 배지 (대기 거리가 있을 때만 표시) -->
+        <div class="carry-banner" id="panelCarryBanner" style="display:none;">
+          <div class="carry-banner-text">
+            ✨ 남은 발걸음이 대기 중입니다!<br/>다음 목적지를 고르면 바로 이어집니다.
+          </div>
+          <span class="carry-pill" id="panelCarryBadge">이월 대기: 0.0km</span>
+        </div>
+
         <!-- 패널 맨 위: 내 출발 기준점 설정 -->
         <div class="origin-card">
           <div class="card-title-row" style="margin-bottom:7px;">
@@ -672,7 +686,7 @@
             <div class="daily-avg-box" id="dailyAvgPreview">
               목적지를 선택하면 하루 평균 목표 거리와 걸음 수를 계산해 드립니다.
             </div>
-            <button class="btn-accent-full" id="startLegBtn">이 목적지·기간으로 변경하기</button>
+            <button class="btn-accent-full" id="startLegBtn">이 목적지·기간으로 시작하기</button>
           </div>
         </div>
       </div>
@@ -738,7 +752,7 @@
     </div>
   </div>
 
-  <!-- 프로필 & SVG 아바타 꾸미기 모달 ([수정 1]) -->
+  <!-- [수정 2] 프로필 & DiceBear 일러스트 아바타 꾸미기 모달 -->
   <div class="modal-bg" id="profileModal">
     <div class="modal-card">
       <div class="modal-head">
@@ -748,7 +762,7 @@
 
       <div class="avatar-preview-stage">
         <div class="avatar-preview-circle" id="avatarPreviewBox"></div>
-        <div style="font-size:12px; color:#be123c; font-weight:800; margin-top:6px;">지도 위에서 길을 따라 걷는 내 아바타</div>
+        <button type="button" class="btn-random-av" id="randomAvatarBtn">🎲 랜덤 꾸미기</button>
       </div>
 
       <div class="form-group">
@@ -766,75 +780,87 @@
       </div>
 
       <div class="form-group">
-        <label class="form-label">성별 스타일</label>
-        <div class="opt-grid-2" id="genderOptions">
-          <div class="choice-btn" data-gender="male">남성</div>
-          <div class="choice-btn" data-gender="female">여성</div>
+        <label class="form-label">1) 아바타 화풍 선택</label>
+        <div class="opt-grid-2" id="avStyleOptions">
+          <div class="choice-btn" data-avstyle="avataaars">캐릭터형 (세부 꾸미기)</div>
+          <div class="choice-btn" data-avstyle="adventurer">일러스트형 (감성)</div>
         </div>
       </div>
 
       <div class="form-group">
-        <label class="form-label">1) 머리 모양 (6종)</label>
-        <div class="opt-grid-3" id="hairOptions">
-          <div class="choice-btn" data-hair="short">짧은 머리</div>
-          <div class="choice-btn" data-hair="parted">가르마 머리</div>
+        <label class="form-label">2) 성별 / 분위기 프리셋</label>
+        <div class="opt-grid-2" id="presetOptions">
+          <div class="choice-btn" data-preset="male">👨 남성 스타일 프리셋</div>
+          <div class="choice-btn" data-preset="female">👩 여성 스타일 프리셋</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">3) 머리 모양 (남녀 8종)</label>
+        <div class="opt-grid-4" id="hairOptions">
+          <div class="choice-btn" data-hair="shortFlat">짧은 머리</div>
+          <div class="choice-btn" data-hair="shortWaved">가르마</div>
+          <div class="choice-btn" data-hair="theCaesar">댄디컷</div>
+          <div class="choice-btn" data-hair="winterHat02">비니 모자</div>
           <div class="choice-btn" data-hair="bob">단발</div>
-          <div class="choice-btn" data-hair="long">긴 생머리</div>
-          <div class="choice-btn" data-hair="ponytail">묶은 머리</div>
-          <div class="choice-btn" data-hair="cap">모자(볼캡)</div>
+          <div class="choice-btn" data-hair="straight01">긴 생머리</div>
+          <div class="choice-btn" data-hair="curly">웨이브</div>
+          <div class="choice-btn" data-hair="bun">묶은 머리</div>
         </div>
       </div>
 
       <div class="form-group">
-        <label class="form-label">2) 머리 색깔 (5종)</label>
-        <div class="color-row-5" id="hairColorOptions">
-          <div class="color-swatch" data-haircolor="#1f2937" style="background:#1f2937;" title="검정"></div>
-          <div class="color-swatch" data-haircolor="#4a2c1d" style="background:#4a2c1d;" title="진갈색"></div>
-          <div class="color-swatch" data-haircolor="#925c36" style="background:#925c36;" title="밝은 갈색"></div>
-          <div class="color-swatch" data-haircolor="#e5b84b" style="background:#e5b84b;" title="금발"></div>
-          <div class="color-swatch" data-haircolor="#cbd5e1" style="background:#cbd5e1;" title="은발"></div>
+        <label class="form-label">4) 머리 색깔 (6종)</label>
+        <div class="color-row-6" id="hairColorOptions">
+          <div class="color-swatch" data-haircolor="2c1b18" style="background:#2c1b18;" title="검정"></div>
+          <div class="color-swatch" data-haircolor="4a312c" style="background:#4a312c;" title="진갈색"></div>
+          <div class="color-swatch" data-haircolor="724133" style="background:#724133;" title="갈색"></div>
+          <div class="color-swatch" data-haircolor="b58143" style="background:#b58143;" title="밝은 갈색"></div>
+          <div class="color-swatch" data-haircolor="d6b370" style="background:#d6b370;" title="금발"></div>
+          <div class="color-swatch" data-haircolor="c9c9c9" style="background:#c9c9c9;" title="은발"></div>
         </div>
       </div>
 
       <div class="form-group">
-        <label class="form-label">3) 상의 색깔 (7종)</label>
-        <div class="color-row-7" id="shirtColorOptions">
-          <div class="color-swatch" data-color="#10b981" style="background:#10b981;" title="초록"></div>
-          <div class="color-swatch" data-color="#2563eb" style="background:#2563eb;" title="파랑"></div>
-          <div class="color-swatch" data-color="#ef4444" style="background:#ef4444;" title="빨강"></div>
-          <div class="color-swatch" data-color="#eab308" style="background:#eab308;" title="노랑"></div>
-          <div class="color-swatch" data-color="#f97316" style="background:#f97316;" title="주황"></div>
-          <div class="color-swatch" data-color="#8b5cf6" style="background:#8b5cf6;" title="보라"></div>
-          <div class="color-swatch" data-color="#1e293b" style="background:#1e293b;" title="검정"></div>
+        <label class="form-label">5) 피부 톤 (5종)</label>
+        <div class="color-row-5" id="skinColorOptions">
+          <div class="color-swatch" data-skin="ffdbb4" style="background:#ffdbb4;" title="밝은 톤"></div>
+          <div class="color-swatch" data-skin="edb98a" style="background:#edb98a;" title="자연 톤"></div>
+          <div class="color-swatch" data-skin="f8d25c" style="background:#f8d25c;" title="따뜻한 톤"></div>
+          <div class="color-swatch" data-skin="d08b5b" style="background:#d08b5b;" title="건강한 톤"></div>
+          <div class="color-swatch" data-skin="ae5d29" style="background:#ae5d29;" title="구릿빛"></div>
+        </div>
+      </div>
+
+      <div class="form-group" id="clothesGroup">
+        <label class="form-label">6) 옷 스타일 &amp; 색상</label>
+        <div class="opt-grid-4" id="clothesOptions" style="margin-bottom:7px;">
+          <div class="choice-btn" data-clothes="hoodie">후드티</div>
+          <div class="choice-btn" data-clothes="collarAndSweater">니트</div>
+          <div class="choice-btn" data-clothes="shirtCrewNeck">티셔츠</div>
+          <div class="choice-btn" data-clothes="blazerAndShirt">자켓</div>
+        </div>
+        <div class="color-row-6" id="clothesColorOptions">
+          <div class="color-swatch" data-ccolor="10b981" style="background:#10b981;" title="초록"></div>
+          <div class="color-swatch" data-ccolor="2563eb" style="background:#2563eb;" title="파랑"></div>
+          <div class="color-swatch" data-ccolor="e11d48" style="background:#e11d48;" title="진홍"></div>
+          <div class="color-swatch" data-ccolor="f59e0b" style="background:#f59e0b;" title="노랑"></div>
+          <div class="color-swatch" data-ccolor="7c3aed" style="background:#7c3aed;" title="보라"></div>
+          <div class="color-swatch" data-ccolor="262e33" style="background:#262e33;" title="검정"></div>
         </div>
       </div>
 
       <div class="form-group">
-        <label class="form-label">4) 하의 스타일 (2종)</label>
-        <div class="opt-grid-2" id="bottomOptions">
-          <div class="choice-btn" data-bottom="pants">바지</div>
-          <div class="choice-btn" data-bottom="skirt">치마</div>
+        <label class="form-label">7) 악세사리 &amp; 표정</label>
+        <div class="opt-grid-3" id="accOptions" style="margin-bottom:7px;">
+          <div class="choice-btn" data-acc="none">악세사리 없음</div>
+          <div class="choice-btn" data-acc="round">👓 둥근 안경</div>
+          <div class="choice-btn" data-acc="sunglasses">🕶️ 선글라스</div>
         </div>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">5) 하의 색깔 (6종)</label>
-        <div class="color-row-6" id="bottomColorOptions">
-          <div class="color-swatch" data-bcolor="#1e3a5f" style="background:#1e3a5f;" title="네이비(청바지)"></div>
-          <div class="color-swatch" data-bcolor="#18181b" style="background:#18181b;" title="검정"></div>
-          <div class="color-swatch" data-bcolor="#d6c0a1" style="background:#d6c0a1;" title="베이지"></div>
-          <div class="color-swatch" data-bcolor="#64748b" style="background:#64748b;" title="회색"></div>
-          <div class="color-swatch" data-bcolor="#4d5d3b" style="background:#4d5d3b;" title="카키"></div>
-          <div class="color-swatch" data-bcolor="#7f1d1d" style="background:#7f1d1d;" title="버건디"></div>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">6) 악세사리 (3종)</label>
-        <div class="opt-grid-3" id="accOptions">
-          <div class="choice-btn" data-acc="none">없음</div>
-          <div class="choice-btn" data-acc="glasses">👓 안경</div>
-          <div class="choice-btn" data-acc="backpack">🎒 배낭</div>
+        <div class="opt-grid-3" id="mouthOptions">
+          <div class="choice-btn" data-mouth="smile">😊 미소</div>
+          <div class="choice-btn" data-mouth="twinkle">😄 활짝</div>
+          <div class="choice-btn" data-mouth="default">🙂 담백</div>
         </div>
       </div>
 
@@ -868,7 +894,7 @@
     </div>
   </div>
 
-  <!-- [수정 4] 목적지 달성 축하 & 근처 다음 현장 추천 팝업 -->
+  <!-- 목적지 달성 축하 & 근처 다음 현장 추천 + 이월 거리 안내 팝업 -->
   <div class="modal-bg" id="celebrateModal">
     <div class="modal-card">
       <div class="modal-head">
@@ -876,6 +902,11 @@
         <button class="modal-close" id="closeCelebrateBtn">✕</button>
       </div>
       <div class="celebrate-box">
+        <!-- [수정 1] 초과 이동 거리 자동 이월 안내 -->
+        <div class="carry-banner" id="celCarryBanner" style="display:none; margin-bottom:12px; text-align:left;">
+          <div class="carry-banner-text" id="celCarryText"></div>
+        </div>
+
         <div class="celebrate-emoji" id="celEmoji">🏆</div>
         <div class="celebrate-badge gold" id="celBadge">🏆 챌린지 성공 (금색 특별 도장)</div>
         <h3 style="font-size:17.5px; font-weight:900;" id="celTitle">도착지 명칭</h3>
@@ -904,7 +935,7 @@
       DEFAULT_SHEET_URL: 'https://docs.google.com/spreadsheets/d/1RjhEit0ozq7z2hUIghxle9KH3aEB6ByUbQgTlR2A478/export?format=csv',
       RANKING_API_URL: '',
       STEP_KM: 0.0007,
-      STORAGE_KEY: 'yeogiro_peace_walk_v3'
+      STORAGE_KEY: 'yeogiro_peace_walk_v4'
     };
 
     const DMZ_WAYPOINTS = [
@@ -959,20 +990,97 @@
     const routeCache = {};
     const cutoutCache = {};
 
+    // =========================================================
+    // 2. [수정 2] DiceBear 9.x 일러스트 아바타 URL 빌더
+    // =========================================================
     function defaultAvatar() {
       return {
-        gender: 'male',
-        hair: 'short',         // short | parted | bob | long | ponytail | cap
-        hairColor: '#1f2937',  // 5 colors
-        shirt: '#10b981',      // 7 colors
-        bottom: 'pants',       // pants | skirt
-        bottomColor: '#1e3a5f',// 6 colors
-        acc: 'none'            // none | glasses | backpack
+        avStyle: 'avataaars',  // avataaars | adventurer
+        preset: 'male',        // male | female
+        hair: 'shortFlat',     // shortFlat | shortWaved | theCaesar | winterHat02 | bob | straight01 | curly | bun
+        hairColor: '2c1b18',
+        skinColor: 'ffdbb4',
+        clothes: 'hoodie',     // hoodie | collarAndSweater | shirtCrewNeck | blazerAndShirt
+        clothesColor: '10b981',
+        acc: 'none',           // none | round | sunglasses
+        mouth: 'smile'         // smile | twinkle | default
       };
     }
 
+    const ADVENTURER_HAIR_MAP = {
+      shortFlat: 'short04',
+      shortWaved: 'short08',
+      theCaesar: 'short12',
+      winterHat02: 'short15',
+      bob: 'long04',
+      straight01: 'long10',
+      curly: 'long14',
+      bun: 'long19'
+    };
+
+    const ADVENTURER_MOUTH_MAP = {
+      smile: 'variant01',
+      twinkle: 'variant06',
+      default: 'variant02'
+    };
+
+    function getDiceBearUrl(av) {
+      const a = { ...defaultAvatar(), ...(av || {}) };
+      const params = new URLSearchParams();
+      params.set('backgroundColor', 'f8fafc');
+      params.set('hairColor', a.hairColor);
+      params.set('skinColor', a.skinColor);
+
+      if (a.avStyle === 'adventurer') {
+        params.set('seed', a.preset === 'female' ? 'peace-female' : 'peace-male');
+        params.set('hair', ADVENTURER_HAIR_MAP[a.hair] || 'short04');
+        params.set('mouth', ADVENTURER_MOUTH_MAP[a.mouth] || 'variant01');
+        if (a.acc === 'none') {
+          params.set('glassesProbability', '0');
+        } else {
+          params.set('glassesProbability', '100');
+          params.set('glasses', a.acc === 'sunglasses' ? 'variant05' : 'variant02');
+        }
+        return `https://api.dicebear.com/9.x/adventurer/svg?${params.toString()}`;
+      }
+
+      // 기본: avataaars (남녀/헤어/옷/색상/악세사리/표정 100% 반영)
+      params.set('seed', a.preset === 'female' ? 'yeogiro-f' : 'yeogiro-m');
+      params.set('top', a.hair);
+      params.set('topProbability', '100');
+      params.set('clothing', a.clothes);
+      params.set('clothesColor', a.clothesColor);
+      params.set('mouth', a.mouth);
+      params.set('eyes', a.mouth === 'twinkle' ? 'happy' : 'default');
+      params.set('eyebrows', 'defaultNatural');
+      params.set('facialHairProbability', '0');
+
+      if (a.acc === 'none') {
+        params.set('accessoriesProbability', '0');
+      } else {
+        params.set('accessoriesProbability', '100');
+        params.set('accessories', a.acc === 'sunglasses' ? 'sunglasses' : 'round');
+      }
+      return `https://api.dicebear.com/9.x/avataaars/svg?${params.toString()}`;
+    }
+
+    function buildAvatarImgHtml(av, fallbackEmoji = '🚶') {
+      const url = getDiceBearUrl(av);
+      return `<img src="${url}" alt="내 아바타" onerror="this.outerHTML='<span style=&quot;font-size:20px;&quot;>${fallbackEmoji}</span>'" />`;
+    }
+
+    // =========================================================
+    // 3. 상태 저장/복원 (pendingCarryKm 포함)
+    // =========================================================
     function defaultCourseState(visitedInit = []) {
-      return { currentPos: null, visitedIds: visitedInit, completedRoutes: [], activeLeg: null, totalKm: 0 };
+      return {
+        currentPos: null,
+        visitedIds: visitedInit,
+        completedRoutes: [],
+        activeLeg: null,
+        pendingCarryKm: 0,
+        totalKm: 0
+      };
     }
 
     function defaultState() {
@@ -1002,12 +1110,12 @@
         const base = defaultState();
         const mergedCourses = { ...base.courses };
         Object.keys(base.courses).forEach(cid => {
+          const pc = (parsed.courses && parsed.courses[cid]) || {};
           mergedCourses[cid] = {
             ...base.courses[cid],
-            ...((parsed.courses && parsed.courses[cid]) || {}),
-            completedRoutes: Array.isArray(parsed.courses && parsed.courses[cid] && parsed.courses[cid].completedRoutes)
-              ? parsed.courses[cid].completedRoutes
-              : []
+            ...pc,
+            completedRoutes: Array.isArray(pc.completedRoutes) ? pc.completedRoutes : [],
+            pendingCarryKm: Number(pc.pendingCarryKm || 0)
           };
         });
         return {
@@ -1029,185 +1137,54 @@
     }
 
     function saveState() {
-      try {
-        localStorage.setItem(APP_CONFIG.STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {}
+      try { localStorage.setItem(APP_CONFIG.STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
       syncRankingIfConfigured();
     }
 
     // =========================================================
-    // 2. [수정 1] 풍성하고 귀여운 순수 SVG 전신 아바타
-    // =========================================================
-    function buildAvatarSvg(av, size = 42) {
-      const a = { ...defaultAvatar(), ...(av || {}) };
-      const hc = a.hairColor || '#1f2937';
-      const skin = '#fde6cd';
-      const blush = a.gender === 'female'
-        ? '<circle cx="24" cy="25.5" r="2.1" fill="#fca5a5" opacity="0.7"/><circle cx="40" cy="25.5" r="2.1" fill="#fca5a5" opacity="0.7"/>'
-        : '';
-      const lash = a.gender === 'female'
-        ? '<path d="M25.2 21.8 L23.8 20.8 M38.8 21.8 L40.2 20.8" stroke="#1e293b" stroke-width="1" stroke-linecap="round"/>'
-        : '';
-
-      // 배낭 (몸 뒤쪽 레이어)
-      const backpackBack = a.acc === 'backpack'
-        ? `<rect x="19" y="34" width="26" height="15" rx="5" fill="#92400e" stroke="#78350f" stroke-width="1.2"/>`
-        : '';
-      const backpackStraps = a.acc === 'backpack'
-        ? `<path d="M26 34.5 L26 46 M38 34.5 L38 46" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>`
-        : '';
-
-      // 머리 뒤쪽 레이어 (정수리부터 풍성하게)
-      let backHair = '';
-      if (a.hair === 'bob') {
-        backHair = `<path d="M17 22 C17 9, 47 9, 47 22 L48 33 C48 36, 44 37, 41 35 L23 35 C20 37, 16 36, 16 33 Z" fill="${hc}"/>`;
-      } else if (a.hair === 'long') {
-        backHair = `<path d="M16 22 C16 8, 48 8, 48 22 L50 46 C50 49, 44 50, 41 47 L23 47 C20 50, 14 49, 14 46 Z" fill="${hc}"/>`;
-      } else if (a.hair === 'ponytail') {
-        backHair = `
-          <circle cx="46.5" cy="18" r="6" fill="${hc}"/>
-          <path d="M48 18 C54 22, 54 32, 48.5 36 C45.5 33, 45 27, 45 22 Z" fill="${hc}"/>
-          <circle cx="43.5" cy="18" r="2.2" fill="${a.shirt}"/>
-        `;
-      }
-
-      // 앞머리 & 정수리 풍성 커버 레이어 (대머리 완전 방지)
-      let frontHair = '';
-      if (a.hair === 'short') {
-        frontHair = `
-          <path d="M19 23 C18 11, 25 8, 32 8 C39 8, 46 11, 45 23 C43 18, 40 16, 36 16.5 C34 15, 30 15, 28 16.5 C24 16, 21 18, 19 23 Z" fill="${hc}"/>
-          <path d="M23 15 L25 18.5 M31 13.5 L32 17.5 M39 15 L37.5 18.5" stroke="${hc}" stroke-width="2" stroke-linecap="round"/>
-        `;
-      } else if (a.hair === 'parted') {
-        frontHair = `
-          <path d="M19 23 C18 10, 26 8, 32 8 C38 8, 46 10, 45 23 C43 17, 38 15, 34 17.5 L33 14 C30 18, 24 18, 19 23 Z" fill="${hc}"/>
-        `;
-      } else if (a.hair === 'cap') {
-        frontHair = `
-          <path d="M19.5 22 C19.5 12, 44.5 12, 44.5 22 C41 18, 23 18, 19.5 22 Z" fill="${hc}"/>
-          <path d="M19 19 C19 9.5, 45 9.5, 45 19 Z" fill="${a.shirt}"/>
-          <path d="M18 19 L49 19 C49 21.8, 44 22.2, 37 21.5 L18 20.5 Z" fill="${a.shirt}" opacity="0.88"/>
-          <circle cx="32" cy="10.2" r="1.8" fill="#ffffff"/>
-        `;
-      } else {
-        frontHair = `
-          <path d="M19 23 C18.5 10, 25 8, 32 8 C39 8, 45.5 10, 45 23 C42 17.5, 37 16.5, 32 16 C27 16.5, 22 17.5, 19 23 Z" fill="${hc}"/>
-        `;
-      }
-
-      // 안경 악세사리
-      const glassesSvg = a.acc === 'glasses'
-        ? `
-          <circle cx="27.5" cy="23" r="3.4" fill="rgba(255,255,255,0.28)" stroke="#0f172a" stroke-width="1.3"/>
-          <circle cx="36.5" cy="23" r="3.4" fill="rgba(255,255,255,0.28)" stroke="#0f172a" stroke-width="1.3"/>
-          <path d="M30.9 23 L33.1 23 M21.5 22.5 L24.1 23 M39.9 23 L42.5 22.5" stroke="#0f172a" stroke-width="1.2"/>
-        `
-        : '';
-
-      // 하의 (바지 / 치마 + 선택 색상)
-      const bc = a.bottomColor || '#1e3a5f';
-      let bottomSvg = '';
-      if (a.bottom === 'skirt') {
-        bottomSvg = `
-          <path d="M24.5 46 L39.5 46 L43.5 54.5 L20.5 54.5 Z" fill="${bc}"/>
-          <rect x="25.5" y="54.5" width="4.5" height="5.5" rx="2" fill="${skin}"/>
-          <rect x="34" y="54.5" width="4.5" height="5.5" rx="2" fill="${skin}"/>
-        `;
-      } else {
-        bottomSvg = `
-          <path d="M24.5 46 L39.5 46 L39.5 59.5 L33.5 59.5 L32 52 L30.5 59.5 L24.5 59.5 Z" fill="${bc}"/>
-        `;
-      }
-
-      return `
-        <svg width="${size}" height="${size}" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-          ${backpackBack}
-          ${backHair}
-          <rect x="29.5" y="30" width="5" height="5" fill="${skin}"/>
-          <circle cx="32" cy="22.5" r="11" fill="${skin}"/>
-          ${frontHair}
-          <circle cx="27.5" cy="23" r="1.5" fill="#0f172a"/>
-          <circle cx="36.5" cy="23" r="1.5" fill="#0f172a"/>
-          ${lash}
-          ${blush}
-          ${glassesSvg}
-          <path d="M29 27.2 Q32 29.6 35 27.2" fill="none" stroke="#9a3412" stroke-width="1.5" stroke-linecap="round"/>
-          <path d="M24 36 L19 45" stroke="${a.shirt}" stroke-width="4.5" stroke-linecap="round"/>
-          <path d="M40 36 L45 45" stroke="${a.shirt}" stroke-width="4.5" stroke-linecap="round"/>
-          <circle cx="18.5" cy="46" r="2.2" fill="${skin}"/>
-          <circle cx="45.5" cy="46" r="2.2" fill="${skin}"/>
-          <path d="M24 34 C24 33, 40 33, 40 34 L40 47 L24 47 Z" fill="${a.shirt}"/>
-          ${backpackStraps}
-          ${bottomSvg}
-          <ellipse cx="27.5" cy="60.5" rx="3.8" ry="2.2" fill="#0f172a"/>
-          <ellipse cx="36.5" cy="60.5" rx="3.8" ry="2.2" fill="#0f172a"/>
-        </svg>
-      `;
-    }
-
-    // =========================================================
-    // 3. 전용 이미지 마커 & 흰 배경 자동 누끼
+    // 4. 전용 이미지 마커 & 흰 배경 자동 누끼
     // =========================================================
     function getAssetCandidates(filename) {
-      return [
-        `코드/마커이미지/${filename}`,
-        `마커이미지/${filename}`,
-        filename
-      ];
+      return [`코드/마커이미지/${filename}`, `마커이미지/${filename}`, filename];
     }
 
     function removeWhiteBackground(imgEl, filename) {
       if (filename !== '한국전쟁.png') return;
       if (imgEl.dataset.cutoutDone === '1') return;
-
       if (cutoutCache[filename]) {
         imgEl.dataset.cutoutDone = '1';
         imgEl.src = cutoutCache[filename];
         return;
       }
-
       try {
-        const w = imgEl.naturalWidth;
-        const h = imgEl.naturalHeight;
+        const w = imgEl.naturalWidth, h = imgEl.naturalHeight;
         if (!w || !h) return;
-
         const canvas = document.createElement('canvas');
-        canvas.width = w;
-        canvas.height = h;
+        canvas.width = w; canvas.height = h;
         const ctx = canvas.getContext('2d');
         ctx.drawImage(imgEl, 0, 0);
-
         const imgData = ctx.getImageData(0, 0, w, h);
         const data = imgData.data;
         const visited = new Uint8Array(w * h);
         const queue = [];
-
-        const isNearWhite = (idx) => {
-          const r = data[idx], g = data[idx + 1], b = data[idx + 2], a = data[idx + 3];
-          return a > 0 && r > 232 && g > 232 && b > 232;
-        };
-
+        const isNearWhite = (idx) => data[idx + 3] > 0 && data[idx] > 232 && data[idx + 1] > 232 && data[idx + 2] > 232;
         const enqueue = (x, y) => {
           const p = y * w + x;
           if (visited[p]) return;
           if (isNearWhite(p * 4)) { visited[p] = 1; queue.push(p); }
         };
-
         for (let x = 0; x < w; x++) { enqueue(x, 0); enqueue(x, h - 1); }
         for (let y = 0; y < h; y++) { enqueue(0, y); enqueue(w - 1, y); }
-
         let head = 0;
         while (head < queue.length) {
           const p = queue[head++];
-          const px = p % w;
-          const py = (p - px) / w;
+          const px = p % w, py = (p - px) / w;
           data[p * 4 + 3] = 0;
           if (px > 0) enqueue(px - 1, py);
           if (px < w - 1) enqueue(px + 1, py);
           if (py > 0) enqueue(px, py - 1);
           if (py < h - 1) enqueue(px, py + 1);
         }
-
         ctx.putImageData(imgData, 0, 0);
         const dataUrl = canvas.toDataURL('image/png');
         cutoutCache[filename] = dataUrl;
@@ -1240,28 +1217,20 @@
         const doneAttr = cutoutCache[imgFile] ? 'data-cutout-done="1"' : '';
         const size = isTarget ? 42 : 34;
         const badgeHtml = isVisited
-          ? `<span class="marker-done-badge ${isGold ? 'gold' : ''}">${isGold ? '🏆' : '✅'}</span>`
-          : '';
+          ? `<span class="marker-done-badge ${isGold ? 'gold' : ''}">${isGold ? '🏆' : '✅'}</span>` : '';
         const ringHtml = isTarget ? '<span class="marker-target-ring"></span>' : '';
-
         return L.divIcon({
           className: '',
           html: `
             <div class="course-img-marker ${isTarget ? 'is-target' : ''}">
               ${ringHtml}
-              <img
-                src="${firstPath}"
-                alt="${escapeHtml(def.name)}"
-                data-fallback-idx="0"
-                ${doneAttr}
+              <img src="${firstPath}" alt="${escapeHtml(def.name)}" data-fallback-idx="0" ${doneAttr}
                 onload="handleCourseImgLoad(this, '${imgFile}')"
-                onerror="handleCourseImgFallback(this, '${imgFile}')"
-              />
+                onerror="handleCourseImgFallback(this, '${imgFile}')" />
               ${badgeHtml}
             </div>
           `,
-          iconSize: [size, size],
-          iconAnchor: [size / 2, size / 2]
+          iconSize: [size, size], iconAnchor: [size / 2, size / 2]
         });
       }
 
@@ -1279,7 +1248,7 @@
     }
 
     // =========================================================
-    // 4. 유틸리티 & 거리 계산
+    // 5. 유틸리티 & 구글 시트 로더
     // =========================================================
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -1290,9 +1259,7 @@
     }
 
     function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
     function openModal(id) { document.getElementById(id).classList.add('open'); }
@@ -1302,17 +1269,15 @@
       const R = 6371;
       const dLat = (lat2 - lat1) * Math.PI / 180;
       const dLng = (lng2 - lng1) * Math.PI / 180;
-      const a = Math.sin(dLat / 2) ** 2 +
-        Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLng / 2) ** 2;
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLng / 2) ** 2;
       return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
 
     function estimateRoadKm(lat1, lng1, lat2, lng2) {
-      const d = haversineKm(lat1, lng1, lat2, lng2);
-      return Math.max(0.3, Number((d * 1.28).toFixed(1)));
+      return Math.max(0.3, Number((haversineKm(lat1, lng1, lat2, lng2) * 1.28).toFixed(1)));
     }
 
-    function simplifyCoordsForStorage(coords, maxPoints = 140) {
+    function simplifyCoordsForStorage(coords, maxPoints = 150) {
       if (!Array.isArray(coords) || coords.length <= maxPoints) return coords || [];
       const step = (coords.length - 1) / (maxPoints - 1);
       const out = [];
@@ -1326,8 +1291,7 @@
     function getStartOfWeekMs() {
       const now = new Date();
       const day = now.getDay();
-      const diff = (day === 0 ? 6 : day - 1);
-      const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - diff);
+      const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (day === 0 ? 6 : day - 1));
       monday.setHours(0, 0, 0, 0);
       return monday.getTime();
     }
@@ -1337,9 +1301,6 @@
       return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    // =========================================================
-    // 5. 구글 시트 CSV 로더
-    // =========================================================
     function decodeFullPlusCode(raw) {
       if (!raw) return null;
       const match = raw.toUpperCase().match(/\b([23456789CFGHJMPQRVWX]{8}\+[23456789CFGHJMPQRVWX]{2,3})\b/);
@@ -1349,8 +1310,7 @@
       let lat = -90.0, lng = -180.0, latRes = 20.0, lngRes = 20.0;
       const pairLen = Math.min(clean.length, 10);
       for (let i = 0; i < pairLen; i += 2) {
-        const latVal = alphabet.indexOf(clean[i]);
-        const lngVal = alphabet.indexOf(clean[i + 1]);
+        const latVal = alphabet.indexOf(clean[i]), lngVal = alphabet.indexOf(clean[i + 1]);
         if (latVal < 0 || lngVal < 0) return null;
         lat += latVal * latRes; lng += lngVal * lngRes;
         if (i + 2 < pairLen) { latRes /= 20.0; lngRes /= 20.0; }
@@ -1365,8 +1325,7 @@
     }
 
     function extractCoordsFromRow(colD, colE) {
-      const rawD = (colD || '').trim();
-      const rawE = (colE || '').trim();
+      const rawD = (colD || '').trim(), rawE = (colE || '').trim();
       const combined = `${rawD} ${rawE}`.trim();
       const bangMatch = combined.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);
       if (bangMatch) return { lat: parseFloat(bangMatch[1]), lng: parseFloat(bangMatch[2]) };
@@ -1415,20 +1374,12 @@
         for (let i = 1; i < rows.length; i++) {
           const r = rows[i];
           if (!r || r.length < 4) continue;
-          const era = (r[0] || '').trim();
-          const name = (r[1] || '').trim();
-          const address = (r[2] || '').trim();
+          const era = (r[0] || '').trim(), name = (r[1] || '').trim(), address = (r[2] || '').trim();
           const coords = extractCoordsFromRow(r[3], r[4]);
           if (!name || !coords) continue;
           parsed.push({
-            id: `sheet_${i}`,
-            era: era || '한국전쟁',
-            name,
-            address,
-            lat: coords.lat,
-            lng: coords.lng,
-            description: (r[5] || '').trim(),
-            status: (r[6] || '').trim()
+            id: `sheet_${i}`, era: era || '한국전쟁', name, address,
+            lat: coords.lat, lng: coords.lng, description: (r[5] || '').trim(), status: (r[6] || '').trim()
           });
         }
         allPlaces = parsed.length > 0 ? parsed : [...FALLBACK_PLACES];
@@ -1438,7 +1389,7 @@
     }
 
     // =========================================================
-    // 6. [수정 2] 실제 도보(1순위) / 도로(2순위) 최단 경로 API
+    // 6. 도보(1순위)/도로(2순위) 경로 API & 자동 이월 로직
     // =========================================================
     async function fetchRoadRoute(from, to) {
       const lng1 = Number(from.lng), lat1 = Number(from.lat);
@@ -1461,23 +1412,16 @@
           const data = await res.json();
           if (data.routes && data.routes.length > 0 && data.routes[0].geometry && data.routes[0].geometry.coordinates.length >= 2) {
             const r = data.routes[0];
-            // GeoJSON은 [lng, lat] 순서이므로 Leaflet용 [lat, lng]로 변환
             const latLngs = r.geometry.coordinates.map(([lng, lat]) => [lat, lng]);
             const distKm = Math.max(0.2, Number((r.distance / 1000).toFixed(1)));
             const result = { coords: latLngs, distKm, isRoad: true };
             routeCache[key] = result;
             return result;
           }
-        } catch (e) {
-          // 1순위 실패 시 2순위로 자동 재시도
-        }
+        } catch (e) {}
       }
 
-      const fallback = {
-        coords: [[lat1, lng1], [lat2, lng2]],
-        distKm: estimateRoadKm(lat1, lng1, lat2, lng2),
-        isRoad: false
-      };
+      const fallback = { coords: [[lat1, lng1], [lat2, lng2]], distKm: estimateRoadKm(lat1, lng1, lat2, lng2), isRoad: false };
       routeCache[key] = fallback;
       return fallback;
     }
@@ -1492,21 +1436,17 @@
       let totalLen = 0;
       for (let i = 0; i < coords.length - 1; i++) {
         const len = haversineKm(coords[i][0], coords[i][1], coords[i + 1][0], coords[i + 1][1]);
-        segLens.push(len);
-        totalLen += len;
+        segLens.push(len); totalLen += len;
       }
       const targetLen = totalLen * r;
-      let acc = 0;
-      const done = [coords[0]];
-      let remain = [];
-      let tip = coords[0];
-
+      let acc = 0, done = [coords[0]], remain = [], tip = coords[0];
       for (let i = 0; i < segLens.length; i++) {
         if (acc + segLens[i] >= targetLen) {
           const segRatio = segLens[i] > 0 ? (targetLen - acc) / segLens[i] : 0;
-          const lat = coords[i][0] + (coords[i + 1][0] - coords[i][0]) * segRatio;
-          const lng = coords[i][1] + (coords[i + 1][1] - coords[i][1]) * segRatio;
-          tip = [lat, lng];
+          tip = [
+            coords[i][0] + (coords[i + 1][0] - coords[i][0]) * segRatio,
+            coords[i][1] + (coords[i + 1][1] - coords[i][1]) * segRatio
+          ];
           done.push(tip);
           remain = [tip, ...coords.slice(i + 1)];
           break;
@@ -1549,7 +1489,8 @@
 
     async function ensureActiveLeg(courseId) {
       const cState = state.courses[courseId];
-      if (cState.activeLeg) return;
+      // 이미 진행 중이거나, 이월 대기 중(사용자가 다음 목적지를 고를 차례)이면 자동 시작하지 않음
+      if (cState.activeLeg || (cState.pendingCarryKm > 0 && cState.visitedIds.length > 0)) return;
       const places = getPlacesForCourse(courseId);
       const origin = getCurrentOrigin(courseId);
 
@@ -1567,6 +1508,49 @@
       await startNewLeg(nearest, 7, true);
     }
 
+    // 도착 처리 공통 함수 (초과 거리 자동 이월 계산 포함)
+    async function completeActiveLegAndCarry(courseId, leg, excessKm) {
+      const cState = state.courses[courseId];
+      const now = Date.now();
+      const isOnTime = now <= leg.deadlineTs;
+      const stampType = isOnTime ? 'gold' : 'normal';
+      const courseDef = COURSE_DEFS.find(c => c.id === courseId);
+
+      if (Array.isArray(leg.routeCoords) && leg.routeCoords.length >= 2) {
+        cState.completedRoutes.push(leg.routeCoords);
+      } else {
+        const r = await fetchRoadRoute(leg.from, leg.to);
+        cState.completedRoutes.push(simplifyCoordsForStorage(r.coords, 140));
+      }
+
+      if (!cState.visitedIds.includes(leg.destId)) {
+        cState.visitedIds.push(leg.destId);
+      }
+      cState.currentPos = { name: leg.to.name, lat: leg.to.lat, lng: leg.to.lng };
+
+      state.stamps.unshift({
+        id: `st_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+        courseId,
+        courseName: courseDef ? courseDef.name : courseId,
+        placeId: leg.destId,
+        placeName: leg.to.name,
+        address: leg.to.address,
+        description: leg.to.description,
+        distKm: leg.targetKm,
+        targetDays: leg.targetDays,
+        type: stampType,
+        earnedAt: now
+      });
+
+      // [수정 1] 초과 거리 이월 대기 저장
+      cState.pendingCarryKm = Math.max(0, Number(excessKm.toFixed(2)));
+      cState.activeLeg = null;
+      selectedCandidateId = null;
+      saveState();
+      await renderAll();
+      openCelebrateWithNearbyRecommendations(leg, isOnTime, cState.pendingCarryKm);
+    }
+
     async function startNewLeg(destPlace, days, silent = false) {
       const courseId = state.activeCourseId;
       const cState = state.courses[courseId];
@@ -1581,7 +1565,11 @@
       const now = Date.now();
       const deadlineTs = now + days * 24 * 60 * 60 * 1000;
 
-      cState.activeLeg = {
+      // 대기 중이던 이월 거리 꺼내서 즉시 적용
+      const carryKm = Number(cState.pendingCarryKm || 0);
+      cState.pendingCarryKm = 0;
+
+      const newLeg = {
         destId: destPlace.id,
         from: origin,
         to: {
@@ -1594,17 +1582,31 @@
         },
         routeCoords: simplifyCoordsForStorage(route.coords, 160),
         targetKm,
-        progressKm: 0,
+        progressKm: carryKm,
         targetDays: days,
         startedAt: now,
         deadlineTs
       };
 
+      cState.activeLeg = newLeg;
+
+      // [수정 1-4] 이월된 거리가 새 목적지 거리보다도 크면 연속 도착 처리!
+      if (carryKm >= targetKm) {
+        const nextExcess = Number((carryKm - targetKm).toFixed(2));
+        await completeActiveLegAndCarry(courseId, newLeg, nextExcess);
+        fitCurrentRouteOnMap();
+        return;
+      }
+
       saveState();
       if (!silent) {
         await renderAll();
         fitCurrentRouteOnMap();
-        showToast(`'${destPlace.name}' 구간을 시작합니다! (${targetKm.toFixed(1)}km / ${days}일)`);
+        if (carryKm > 0) {
+          showToast(`이월된 ${carryKm.toFixed(1)}km가 즉시 반영되어 '${destPlace.name}'로 출발했습니다!`);
+        } else {
+          showToast(`'${destPlace.name}' 구간을 시작합니다! (${targetKm.toFixed(1)}km / ${days}일)`);
+        }
       }
     }
 
@@ -1623,25 +1625,14 @@
     }
 
     // =========================================================
-    // 7. 지도 초기화 & [수정 3] 보색 대비 이중선 렌더링
+    // 7. 지도 초기화 & 보색 대비 이중선 렌더링
     // =========================================================
     function initMap() {
-      map = L.map('map', {
-        center: [37.55, 126.98],
-        zoom: 12,
-        zoomControl: true
-      });
-
+      map = L.map('map', { center: [37.55, 126.98], zoom: 12, zoomControl: true });
       tileLayers = {
-        roadmap: L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}&hl=ko&gl=KR', {
-          maxZoom: 20, attribution: 'Map data © Google'
-        }),
-        satellite: L.tileLayer('https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}&hl=ko&gl=KR', {
-          maxZoom: 20, attribution: 'Imagery © Google'
-        }),
-        hybrid: L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}&hl=ko&gl=KR', {
-          maxZoom: 20, attribution: 'Map data © Google'
-        })
+        roadmap: L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}&hl=ko&gl=KR', { maxZoom: 20, attribution: 'Map data © Google' }),
+        satellite: L.tileLayer('https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}&hl=ko&gl=KR', { maxZoom: 20, attribution: 'Imagery © Google' }),
+        hybrid: L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}&hl=ko&gl=KR', { maxZoom: 20, attribution: 'Map data © Google' })
       };
       tileLayers.roadmap.addTo(map);
       mapLayerGroup = L.layerGroup().addTo(map);
@@ -1652,15 +1643,10 @@
         const btn = document.getElementById('pickMapStartBtn');
         btn.classList.remove('picking');
         btn.textContent = '🗺️ 지도 클릭 지정';
-        await applyNewStartPoint(
-          `지도 지정 (${e.latlng.lat.toFixed(3)}, ${e.latlng.lng.toFixed(3)})`,
-          e.latlng.lat,
-          e.latlng.lng
-        );
+        await applyNewStartPoint(`지도 지정 (${e.latlng.lat.toFixed(3)}, ${e.latlng.lng.toFixed(3)})`, e.latlng.lat, e.latlng.lng);
       });
     }
 
-    // 흰색 외곽선 + 진홍/마젠타(#e11d48) 이중선 그리기
     function drawCompletedDoubleLine(coords) {
       if (!coords || coords.length < 2) return;
       L.polyline(coords, { color: '#ffffff', weight: 10, opacity: 0.95, lineCap: 'round', lineJoin: 'round' }).addTo(mapLayerGroup);
@@ -1675,7 +1661,6 @@
       const origin = getCurrentOrigin(courseId);
       const boundsPts = [];
 
-      // 출발지 🏠 마커
       if (courseId !== 'dmz') {
         L.marker([state.startPoint.lat, state.startPoint.lng], {
           icon: L.divIcon({ className: '', html: '<div class="walk-home-pin">🏠</div>', iconSize: [32, 32], iconAnchor: [16, 16] })
@@ -1683,36 +1668,26 @@
         boundsPts.push([state.startPoint.lat, state.startPoint.lng]);
       }
 
-      // DMZ 코스 전체 가이드 점선
       if (courseId === 'dmz') {
         L.polyline(DMZ_WAYPOINTS.map(w => [w.lat, w.lng]), { color: '#cbd5e1', weight: 3, dashArray: '6, 8', opacity: 0.8 }).addTo(mapLayerGroup);
       }
 
-      // [수정 2 & 3] 과거 완주한 구간들의 실제 도로 경로를 마젠타 이중선으로 복원
-      if (Array.isArray(cState.completedRoutes) && cState.completedRoutes.length > 0) {
+      if (Array.isArray(cState.completedRoutes)) {
         cState.completedRoutes.forEach(coords => {
           drawCompletedDoubleLine(coords);
-          if (coords.length > 0) {
-            boundsPts.push(coords[0], coords[coords.length - 1]);
-          }
+          if (coords.length > 0) boundsPts.push(coords[0], coords[coords.length - 1]);
         });
       }
 
-      // 이미 방문한 장소들 마커
-      const visitedPlaces = cState.visitedIds
-        .map(id => places.find(p => p.id === id))
-        .filter(Boolean);
-
+      const visitedPlaces = cState.visitedIds.map(id => places.find(p => p.id === id)).filter(Boolean);
       visitedPlaces.forEach(p => {
         const stamp = state.stamps.find(s => s.courseId === courseId && s.placeId === p.id);
         const isGold = stamp && stamp.type === 'gold';
-        L.marker([p.lat, p.lng], {
-          icon: buildCourseMarkerIcon(courseId, { isVisited: true, isGold })
-        }).bindTooltip(`${isGold ? '🏆 ' : '✅ '}${escapeHtml(p.name)}`, { direction: 'top' }).addTo(mapLayerGroup);
+        L.marker([p.lat, p.lng], { icon: buildCourseMarkerIcon(courseId, { isVisited: true, isGold }) })
+          .bindTooltip(`${isGold ? '🏆 ' : '✅ '}${escapeHtml(p.name)}`, { direction: 'top' }).addTo(mapLayerGroup);
         boundsPts.push([p.lat, p.lng]);
       });
 
-      // 미방문 장소 전용 아이콘 마커 (가까운 80곳)
       const unvisited = places.filter(p => !cState.visitedIds.includes(p.id));
       const nearestUnvisited = [...unvisited]
         .sort((a, b) => haversineKm(origin.lat, origin.lng, a.lat, a.lng) - haversineKm(origin.lat, origin.lng, b.lat, b.lng))
@@ -1721,9 +1696,8 @@
       nearestUnvisited.forEach(p => {
         const isTarget = cState.activeLeg && cState.activeLeg.destId === p.id;
         if (isTarget) return;
-        const m = L.marker([p.lat, p.lng], {
-          icon: buildCourseMarkerIcon(courseId, { isVisited: false })
-        }).bindTooltip(escapeHtml(p.name), { direction: 'top' }).addTo(mapLayerGroup);
+        const m = L.marker([p.lat, p.lng], { icon: buildCourseMarkerIcon(courseId, { isVisited: false }) })
+          .bindTooltip(escapeHtml(p.name), { direction: 'top' }).addTo(mapLayerGroup);
         m.on('click', () => {
           selectedCandidateId = p.id;
           document.getElementById('nextDestCard').style.display = 'block';
@@ -1732,8 +1706,8 @@
         });
       });
 
-      // 현재 진행 중인 구간: 실제 도보/도로 경로
-      const avatarHtml = `<div class="walk-avatar-marker">${buildAvatarSvg(state.profile.avatar, 40)}</div>`;
+      const fallbackEmoji = state.profile.style === 'runner' ? '🏃' : '🚶';
+      const avatarHtml = `<div class="walk-avatar-marker">${buildAvatarImgHtml(state.profile.avatar, fallbackEmoji)}</div>`;
 
       if (cState.activeLeg) {
         const leg = cState.activeLeg;
@@ -1748,29 +1722,19 @@
         const ratio = leg.targetKm > 0 ? Math.min(1, leg.progressKm / leg.targetKm) : 0;
         const { done, remain, tip } = splitPolylineByRatio(coords, ratio);
 
-        // 남은 구간: 진한 보라색(#7c3aed) 점선
         if (remain.length >= 2) {
-          L.polyline(remain, {
-            color: '#7c3aed',
-            weight: 4.5,
-            dashArray: '8, 8',
-            opacity: 0.92
-          }).addTo(mapLayerGroup);
+          L.polyline(remain, { color: '#7c3aed', weight: 4.5, dashArray: '8, 8', opacity: 0.92 }).addTo(mapLayerGroup);
         }
-        // 걸은 구간: 흰색 외곽선 + 선명한 마젠타/진홍(#e11d48) 이중선
         if (done.length >= 2) {
           drawCompletedDoubleLine(done);
         }
 
-        // 현재 목표 목적지 마커
-        L.marker([leg.to.lat, leg.to.lng], {
-          icon: buildCourseMarkerIcon(courseId, { isTarget: true })
-        }).bindTooltip(`🚩 목표: ${escapeHtml(leg.to.name)}`, { direction: 'top' }).addTo(mapLayerGroup);
+        L.marker([leg.to.lat, leg.to.lng], { icon: buildCourseMarkerIcon(courseId, { isTarget: true }) })
+          .bindTooltip(`🚩 목표: ${escapeHtml(leg.to.name)}`, { direction: 'top' }).addTo(mapLayerGroup);
 
-        // 내 SVG 아바타 마커
         if (tip) {
           L.marker(tip, {
-            icon: L.divIcon({ className: '', html: avatarHtml, iconSize: [48, 48], iconAnchor: [24, 24] }),
+            icon: L.divIcon({ className: '', html: avatarHtml, iconSize: [50, 50], iconAnchor: [25, 25] }),
             zIndexOffset: 650
           }).bindTooltip(`${escapeHtml(state.profile.nickname)} (${leg.progressKm.toFixed(1)} / ${leg.targetKm.toFixed(1)}km)`, { direction: 'top' }).addTo(mapLayerGroup);
         }
@@ -1778,7 +1742,7 @@
         boundsPts.push([leg.from.lat, leg.from.lng], [leg.to.lat, leg.to.lng]);
       } else {
         L.marker([origin.lat, origin.lng], {
-          icon: L.divIcon({ className: '', html: avatarHtml, iconSize: [48, 48], iconAnchor: [24, 24] }),
+          icon: L.divIcon({ className: '', html: avatarHtml, iconSize: [50, 50], iconAnchor: [25, 25] }),
           zIndexOffset: 650
         }).bindTooltip(`현재 위치: ${escapeHtml(origin.name)}`, { direction: 'top' }).addTo(mapLayerGroup);
         boundsPts.push([origin.lat, origin.lng]);
@@ -1797,20 +1761,13 @@
     }
 
     // =========================================================
-    // 8. 운동 기록 입력 & [수정 4] 도착 시 근처 3~5곳 추천 팝업
+    // 8. 운동 기록 입력 & 자동 이월
     // =========================================================
     async function addWorkoutRecord(type, amount) {
       const courseId = state.activeCourseId;
-      await ensureActiveLeg(courseId);
       const cState = state.courses[courseId];
 
-      if (!cState.activeLeg) {
-        showToast('이 코스의 모든 현장을 완주하셨습니다! 다른 코스를 선택해 보세요.');
-        return;
-      }
-
-      let addedKm = 0;
-      let steps = 0;
+      let addedKm = 0, steps = 0;
       if (type === 'walk') {
         steps = Math.round(amount);
         addedKm = Number((steps * APP_CONFIG.STEP_KM).toFixed(2));
@@ -1821,58 +1778,30 @@
 
       if (addedKm <= 0) return showToast('올바른 수치를 입력해 주세요.');
 
+      // 현재 목적지가 없고 이월 대기 중이라면 이월 대기 거리에 누적
+      if (!cState.activeLeg) {
+        cState.pendingCarryKm = Number(((cState.pendingCarryKm || 0) + addedKm).toFixed(2));
+        cState.totalKm = Number((cState.totalKm + addedKm).toFixed(2));
+        state.logs.unshift({
+          id: `log_${Date.now()}`, courseId, destName: '이월 대기 누적', type, steps, km: addedKm, ts: Date.now()
+        });
+        saveState();
+        await renderAll();
+        showToast(`+${addedKm.toFixed(2)}km가 이월 대기 거리(${cState.pendingCarryKm.toFixed(1)}km)에 합산되었습니다!`);
+        return;
+      }
+
       const leg = cState.activeLeg;
       leg.progressKm = Number((leg.progressKm + addedKm).toFixed(2));
       cState.totalKm = Number((cState.totalKm + addedKm).toFixed(2));
 
       state.logs.unshift({
-        id: `log_${Date.now()}`,
-        courseId,
-        destName: leg.to.name,
-        type,
-        steps,
-        km: addedKm,
-        ts: Date.now()
+        id: `log_${Date.now()}`, courseId, destName: leg.to.name, type, steps, km: addedKm, ts: Date.now()
       });
 
       if (leg.progressKm >= leg.targetKm) {
-        const now = Date.now();
-        const isOnTime = now <= leg.deadlineTs;
-        const stampType = isOnTime ? 'gold' : 'normal';
-        const courseDef = COURSE_DEFS.find(c => c.id === courseId);
-
-        // 완주한 실제 도로 경로를 영구 저장
-        if (Array.isArray(leg.routeCoords) && leg.routeCoords.length >= 2) {
-          cState.completedRoutes.push(leg.routeCoords);
-        } else {
-          const r = await fetchRoadRoute(leg.from, leg.to);
-          cState.completedRoutes.push(simplifyCoordsForStorage(r.coords, 140));
-        }
-
-        if (!cState.visitedIds.includes(leg.destId)) {
-          cState.visitedIds.push(leg.destId);
-        }
-        cState.currentPos = { name: leg.to.name, lat: leg.to.lat, lng: leg.to.lng };
-
-        state.stamps.unshift({
-          id: `st_${Date.now()}`,
-          courseId,
-          courseName: courseDef ? courseDef.name : courseId,
-          placeId: leg.destId,
-          placeName: leg.to.name,
-          address: leg.to.address,
-          description: leg.to.description,
-          distKm: leg.targetKm,
-          targetDays: leg.targetDays,
-          type: stampType,
-          earnedAt: now
-        });
-
-        cState.activeLeg = null;
-        selectedCandidateId = null;
-        saveState();
-        await renderAll();
-        openCelebrateWithNearbyRecommendations(leg, isOnTime);
+        const excessKm = Number((leg.progressKm - leg.targetKm).toFixed(2));
+        await completeActiveLegAndCarry(courseId, leg, excessKm);
       } else {
         saveState();
         await renderAll();
@@ -1880,7 +1809,16 @@
       }
     }
 
-    function openCelebrateWithNearbyRecommendations(completedLeg, isOnTime) {
+    function openCelebrateWithNearbyRecommendations(completedLeg, isOnTime, carryKm) {
+      const carryBanner = document.getElementById('celCarryBanner');
+      if (carryKm > 0) {
+        carryBanner.style.display = 'flex';
+        document.getElementById('celCarryText').innerHTML =
+          `✨ 남은 발걸음 <strong>${carryKm.toFixed(1)}km</strong>가 대기 중입니다!<br/>다음 목적지를 고르면 바로 <strong>${carryKm.toFixed(1)}km</strong>만큼 출발합니다.`;
+      } else {
+        carryBanner.style.display = 'none';
+      }
+
       document.getElementById('celEmoji').textContent = isOnTime ? '🏆' : '📍';
       const badgeEl = document.getElementById('celBadge');
       badgeEl.className = `celebrate-badge ${isOnTime ? 'gold' : 'normal'}`;
@@ -1937,9 +1875,22 @@
     // 9. UI 렌더링
     // =========================================================
     function renderHeaderProfile() {
-      document.getElementById('headerAvatarMini').innerHTML = buildAvatarSvg(state.profile.avatar, 22);
+      const fallbackEmoji = state.profile.style === 'runner' ? '🏃' : '🚶';
+      document.getElementById('headerAvatarMini').innerHTML = buildAvatarImgHtml(state.profile.avatar, fallbackEmoji);
       document.getElementById('headerNickText').textContent = state.profile.nickname;
       document.getElementById('startPointLabel').textContent = state.startPoint.name;
+    }
+
+    function renderCarryBanner() {
+      const cState = state.courses[state.activeCourseId];
+      const carry = Number(cState.pendingCarryKm || 0);
+      const banner = document.getElementById('panelCarryBanner');
+      if (carry > 0) {
+        banner.style.display = 'flex';
+        document.getElementById('panelCarryBadge').textContent = `이월 대기: ${carry.toFixed(1)}km`;
+      } else {
+        banner.style.display = 'none';
+      }
     }
 
     function renderStats() {
@@ -1959,13 +1910,16 @@
 
       const area = document.getElementById('activeQuestArea');
       if (!cState.activeLeg) {
+        const carry = Number(cState.pendingCarryKm || 0);
         area.innerHTML = `
           <div class="card" style="background:#f0fdf9; border-color:#a7f3d0;">
             <div style="font-size:14.5px; font-weight:800; color:#0f766e; margin-bottom:5px;">
               ${courseDef.emoji} ${escapeHtml(courseDef.name)}
             </div>
             <p style="font-size:12.5px; color:#334155; line-height:1.5; margin-bottom:8px;">
-              다음 목적지를 선택하면 바로 도로 경로가 연결됩니다.
+              ${carry > 0
+                ? `대기 중인 <strong>${carry.toFixed(1)}km</strong>를 이어갈 다음 목적지를 선택해 주세요!`
+                : '다음 목적지를 선택하면 바로 실제 도로 경로가 연결됩니다.'}
             </p>
             <button class="btn-accent-full" id="pickNextNowBtn">🚩 다음 목적지 선택하기</button>
           </div>
@@ -2068,7 +2022,6 @@
       const courseId = state.activeCourseId;
       const listEl = document.getElementById('destCandidateList');
       const candidates = getCandidateListForCourse();
-
       document.getElementById('destSearchInput').style.display = (courseId === 'dmz') ? 'none' : 'block';
 
       if (candidates.length === 0) {
@@ -2076,7 +2029,6 @@
         updateDailyAvgPreview();
         return;
       }
-
       if (!selectedCandidateId || !candidates.some(c => c.id === selectedCandidateId)) {
         selectedCandidateId = candidates[0].id;
       }
@@ -2092,12 +2044,8 @@
       `).join('');
 
       listEl.querySelectorAll('.dest-item').forEach(el => {
-        el.onclick = () => {
-          selectedCandidateId = el.dataset.cid;
-          renderCandidates();
-        };
+        el.onclick = () => { selectedCandidateId = el.dataset.cid; renderCandidates(); };
       });
-
       updateDailyAvgPreview();
     }
 
@@ -2192,13 +2140,8 @@
       const weekKm = Number(state.logs.filter(l => l.ts >= weekStart).reduce((s, l) => s + (l.km || 0), 0).toFixed(1));
       const weekStamps = state.stamps.filter(s => s.earnedAt >= weekStart).length;
       return {
-        id: 'me',
-        nickname: state.profile.nickname,
-        style: state.profile.style,
-        weekKm,
-        weekStamps,
-        totalStamps: state.stamps.length,
-        isMe: true
+        id: 'me', nickname: state.profile.nickname, style: state.profile.style,
+        weekKm, weekStamps, totalStamps: state.stamps.length, isMe: true
       };
     }
 
@@ -2232,13 +2175,10 @@
       const combined = [...baseList, me];
       combined.sort((a, b) => (b[currentRankTab] || 0) - (a[currentRankTab] || 0));
 
-      const container = document.getElementById('rankingListContainer');
-      container.innerHTML = combined.map((r, idx) => {
+      document.getElementById('rankingListContainer').innerHTML = combined.map((r, idx) => {
         const rank = idx + 1;
         const numClass = rank === 1 ? 'top1' : (rank === 2 ? 'top2' : (rank === 3 ? 'top3' : ''));
-        const scoreText = currentRankTab === 'weekKm'
-          ? `${Number(r.weekKm || 0).toFixed(1)} km`
-          : `${r[currentRankTab] || 0} 개`;
+        const scoreText = currentRankTab === 'weekKm' ? `${Number(r.weekKm || 0).toFixed(1)} km` : `${r[currentRankTab] || 0} 개`;
         return `
           <div class="rank-row ${r.isMe ? 'me' : ''}">
             <div class="rank-left">
@@ -2262,6 +2202,7 @@
 
     async function renderAll() {
       renderHeaderProfile();
+      renderCarryBanner();
       renderStats();
       renderActiveQuest();
       renderCourses();
@@ -2274,7 +2215,6 @@
     // 11. 초기화 및 이벤트 연결
     // =========================================================
     document.addEventListener('DOMContentLoaded', async () => {
-      // 1~100일 드롭다운 옵션 생성 (패널용 + 축하 팝업용)
       const selectEl = document.getElementById('targetDaysSelect');
       const celSelectEl = document.getElementById('celTargetDaysSelect');
       for (let d = 1; d <= 100; d++) {
@@ -2313,12 +2253,10 @@
       });
 
       document.getElementById('stepsInput').oninput = (e) => {
-        const steps = Number(e.target.value || 0);
-        document.getElementById('stepsKmPreview').textContent = `${(steps * APP_CONFIG.STEP_KM).toFixed(2)} km`;
+        document.getElementById('stepsKmPreview').textContent = `${(Number(e.target.value || 0) * APP_CONFIG.STEP_KM).toFixed(2)} km`;
       };
       document.getElementById('runKmInput').oninput = (e) => {
-        const km = Number(e.target.value || 0);
-        document.getElementById('runStepsPreview').textContent = `약 ${Math.round(km / APP_CONFIG.STEP_KM).toLocaleString()}보 상당`;
+        document.getElementById('runStepsPreview').textContent = `약 ${Math.round(Number(e.target.value || 0) / APP_CONFIG.STEP_KM).toLocaleString()}보 상당`;
       };
 
       document.querySelectorAll('.q-chip').forEach(chip => {
@@ -2350,7 +2288,6 @@
         addWorkoutRecord('run', km);
       };
 
-      // 목적지 변경 카드
       document.getElementById('closeDestCardBtn').onclick = () => {
         document.getElementById('nextDestCard').style.display = 'none';
       };
@@ -2365,10 +2302,9 @@
         await startNewLeg(dest, days, false);
       };
 
-      // 축하 모달 닫기 (미선택 시 가장 가까운 곳 자동 연결)
+      // 축하 모달 닫기: 이월 대기 거리가 있으면 유지한 채 패널에 배지 표시
       document.getElementById('closeCelebrateBtn').onclick = async () => {
         closeModal('celebrateModal');
-        await ensureActiveLeg(state.activeCourseId);
         await renderAll();
         fitCurrentRouteOnMap();
       };
@@ -2437,30 +2373,36 @@
       });
       document.getElementById('fitRouteBtn').onclick = fitCurrentRouteOnMap;
 
-      // 프로필 & SVG 아바타 꾸미기 모달
+      // [수정 2] DiceBear 프로필 & 아바타 꾸미기 모달
       let draftStyle = state.profile.style;
       let draftAvatar = { ...state.profile.avatar };
 
       function refreshAvatarModalUI() {
-        document.getElementById('avatarPreviewBox').innerHTML = buildAvatarSvg(draftAvatar, 88);
+        const fallbackEmoji = draftStyle === 'runner' ? '🏃' : '🚶';
+        document.getElementById('avatarPreviewBox').innerHTML = buildAvatarImgHtml(draftAvatar, fallbackEmoji);
+
         document.querySelectorAll('#styleOptions .choice-btn').forEach(el => el.classList.toggle('active', el.dataset.style === draftStyle));
-        document.querySelectorAll('#genderOptions .choice-btn').forEach(el => el.classList.toggle('active', el.dataset.gender === draftAvatar.gender));
+        document.querySelectorAll('#avStyleOptions .choice-btn').forEach(el => el.classList.toggle('active', el.dataset.avstyle === draftAvatar.avStyle));
+        document.querySelectorAll('#presetOptions .choice-btn').forEach(el => el.classList.toggle('active', el.dataset.preset === draftAvatar.preset));
         document.querySelectorAll('#hairOptions .choice-btn').forEach(el => el.classList.toggle('active', el.dataset.hair === draftAvatar.hair));
-        document.querySelectorAll('#bottomOptions .choice-btn').forEach(el => el.classList.toggle('active', el.dataset.bottom === draftAvatar.bottom));
+        document.querySelectorAll('#clothesOptions .choice-btn').forEach(el => el.classList.toggle('active', el.dataset.clothes === draftAvatar.clothes));
         document.querySelectorAll('#accOptions .choice-btn').forEach(el => el.classList.toggle('active', el.dataset.acc === draftAvatar.acc));
+        document.querySelectorAll('#mouthOptions .choice-btn').forEach(el => el.classList.toggle('active', el.dataset.mouth === draftAvatar.mouth));
 
         document.querySelectorAll('#hairColorOptions .color-swatch').forEach(el => {
           const act = el.dataset.haircolor === draftAvatar.hairColor;
           el.classList.toggle('active', act); el.textContent = act ? '✓' : '';
         });
-        document.querySelectorAll('#shirtColorOptions .color-swatch').forEach(el => {
-          const act = el.dataset.color === draftAvatar.shirt;
+        document.querySelectorAll('#skinColorOptions .color-swatch').forEach(el => {
+          const act = el.dataset.skin === draftAvatar.skinColor;
           el.classList.toggle('active', act); el.textContent = act ? '✓' : '';
         });
-        document.querySelectorAll('#bottomColorOptions .color-swatch').forEach(el => {
-          const act = el.dataset.bcolor === draftAvatar.bottomColor;
+        document.querySelectorAll('#clothesColorOptions .color-swatch').forEach(el => {
+          const act = el.dataset.ccolor === draftAvatar.clothesColor;
           el.classList.toggle('active', act); el.textContent = act ? '✓' : '';
         });
+
+        document.getElementById('clothesGroup').style.display = draftAvatar.avStyle === 'avataaars' ? 'block' : 'none';
       }
 
       document.getElementById('openProfileBtn').onclick = () => {
@@ -2471,14 +2413,44 @@
         openModal('profileModal');
       };
 
+      document.getElementById('randomAvatarBtn').onclick = () => {
+        const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+        draftAvatar.avStyle = pick(['avataaars', 'adventurer']);
+        draftAvatar.preset = pick(['male', 'female']);
+        draftAvatar.hair = pick(['shortFlat', 'shortWaved', 'theCaesar', 'winterHat02', 'bob', 'straight01', 'curly', 'bun']);
+        draftAvatar.hairColor = pick(['2c1b18', '4a312c', '724133', 'b58143', 'd6b370', 'c9c9c9']);
+        draftAvatar.skinColor = pick(['ffdbb4', 'edb98a', 'f8d25c', 'd08b5b']);
+        draftAvatar.clothes = pick(['hoodie', 'collarAndSweater', 'shirtCrewNeck', 'blazerAndShirt']);
+        draftAvatar.clothesColor = pick(['10b981', '2563eb', 'e11d48', 'f59e0b', '7c3aed', '262e33']);
+        draftAvatar.acc = pick(['none', 'none', 'round', 'sunglasses']);
+        draftAvatar.mouth = pick(['smile', 'twinkle', 'default']);
+        refreshAvatarModalUI();
+      };
+
       document.querySelectorAll('#styleOptions .choice-btn').forEach(el => { el.onclick = () => { draftStyle = el.dataset.style; refreshAvatarModalUI(); }; });
-      document.querySelectorAll('#genderOptions .choice-btn').forEach(el => { el.onclick = () => { draftAvatar.gender = el.dataset.gender; refreshAvatarModalUI(); }; });
+      document.querySelectorAll('#avStyleOptions .choice-btn').forEach(el => { el.onclick = () => { draftAvatar.avStyle = el.dataset.avstyle; refreshAvatarModalUI(); }; });
+      document.querySelectorAll('#presetOptions .choice-btn').forEach(el => {
+        el.onclick = () => {
+          draftAvatar.preset = el.dataset.preset;
+          if (draftAvatar.preset === 'male') {
+            draftAvatar.hair = 'shortFlat';
+            draftAvatar.clothes = 'hoodie';
+            draftAvatar.clothesColor = '2563eb';
+          } else {
+            draftAvatar.hair = 'straight01';
+            draftAvatar.clothes = 'collarAndSweater';
+            draftAvatar.clothesColor = 'e11d48';
+          }
+          refreshAvatarModalUI();
+        };
+      });
       document.querySelectorAll('#hairOptions .choice-btn').forEach(el => { el.onclick = () => { draftAvatar.hair = el.dataset.hair; refreshAvatarModalUI(); }; });
       document.querySelectorAll('#hairColorOptions .color-swatch').forEach(el => { el.onclick = () => { draftAvatar.hairColor = el.dataset.haircolor; refreshAvatarModalUI(); }; });
-      document.querySelectorAll('#shirtColorOptions .color-swatch').forEach(el => { el.onclick = () => { draftAvatar.shirt = el.dataset.color; refreshAvatarModalUI(); }; });
-      document.querySelectorAll('#bottomOptions .choice-btn').forEach(el => { el.onclick = () => { draftAvatar.bottom = el.dataset.bottom; refreshAvatarModalUI(); }; });
-      document.querySelectorAll('#bottomColorOptions .color-swatch').forEach(el => { el.onclick = () => { draftAvatar.bottomColor = el.dataset.bcolor; refreshAvatarModalUI(); }; });
+      document.querySelectorAll('#skinColorOptions .color-swatch').forEach(el => { el.onclick = () => { draftAvatar.skinColor = el.dataset.skin; refreshAvatarModalUI(); }; });
+      document.querySelectorAll('#clothesOptions .choice-btn').forEach(el => { el.onclick = () => { draftAvatar.clothes = el.dataset.clothes; refreshAvatarModalUI(); }; });
+      document.querySelectorAll('#clothesColorOptions .color-swatch').forEach(el => { el.onclick = () => { draftAvatar.clothesColor = el.dataset.ccolor; refreshAvatarModalUI(); }; });
       document.querySelectorAll('#accOptions .choice-btn').forEach(el => { el.onclick = () => { draftAvatar.acc = el.dataset.acc; refreshAvatarModalUI(); }; });
+      document.querySelectorAll('#mouthOptions .choice-btn').forEach(el => { el.onclick = () => { draftAvatar.mouth = el.dataset.mouth; refreshAvatarModalUI(); }; });
 
       document.getElementById('saveProfileBtn').onclick = () => {
         const nick = document.getElementById('nickInput').value.trim() || '평화걷기꾼';

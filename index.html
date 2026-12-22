@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VZP209740F"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-VZP209740F');
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>여기로 | 한국현대사의 아픈 기억이 있는 길(路)</title>
@@ -82,7 +90,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
     }
     .nav-links a {
       text-decoration: none;
@@ -146,7 +154,13 @@
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 26px;
+      margin-bottom: 12px;
+    }
+    .hero-mode-hint {
+      font-size: 13.5px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 22px;
     }
     .btn-primary {
       display: inline-flex;
@@ -376,6 +390,93 @@
       color: var(--text-sub);
       line-height: 1.65;
     }
+
+    /* NEW! 평화 잇기 챌린지 안내 섹션 */
+    .challenge-guide-wrap {
+      background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 55%, #f0f9ff 100%);
+      border: 1px solid #b5e4d4;
+      border-radius: 28px;
+      padding: 40px 34px;
+      box-shadow: var(--shadow-sm);
+    }
+    .challenge-new-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      letter-spacing: 0.01em;
+    }
+    .challenge-step-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+      margin-bottom: 30px;
+    }
+    .challenge-step-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 20px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+    }
+    .step-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      align-self: flex-start;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      font-size: 12px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .challenge-step-card h3 {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 9px;
+      line-height: 1.35;
+      color: var(--text-main);
+    }
+    .challenge-step-card p {
+      font-size: 13.8px;
+      color: var(--text-sub);
+      line-height: 1.62;
+    }
+    .challenge-cta-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+    }
+    .btn-challenge-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 15px 30px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 800;
+      box-shadow: 0 10px 22px rgba(15, 118, 110, 0.24);
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    .btn-challenge-cta:hover { transform: translateY(-2px); opacity: 0.94; }
 
     /* 워너피스 스토리 배너 */
     .story-card {
@@ -729,6 +830,10 @@
     .guide-box strong { display: block; margin-bottom: 4px; color: var(--text-main); }
     .guide-box p { color: var(--text-sub); }
 
+    @media (max-width: 1024px) {
+      .challenge-step-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
     @media (max-width: 900px) {
       .hero {
         grid-template-columns: 1fr;
@@ -740,6 +845,8 @@
       .hero-actions, .hero-checks { justify-content: center; }
       .nav-links { display: none; }
       .feature-grid, .video-grid { grid-template-columns: 1fr; }
+      .challenge-guide-wrap { padding: 28px 20px; }
+      .challenge-step-grid { grid-template-columns: 1fr; }
       .story-card { grid-template-columns: 1fr; padding: 28px 22px; }
       .era-box { grid-template-columns: 1fr; padding: 24px; }
       .era-list { grid-template-columns: 1fr; }
@@ -763,6 +870,7 @@
       </a>
       <nav class="nav-links">
         <a href="#features">주요 기능</a>
+        <a href="#peace-challenge">평화 잇기 챌린지</a>
         <a href="#wannapeace">워너피스 활동</a>
         <a href="#videos">현장 영상</a>
         <a href="#eras">시대별 기록</a>
@@ -785,6 +893,9 @@
         <a class="btn-primary" href="map.html">🗺️ 지도 바로 열기</a>
         <button class="btn-secondary" onclick="openModal('installModal')">📱 스마트폰 앱처럼 설치</button>
       </div>
+      <p class="hero-mode-hint">
+        💡 지도 안에서 일반 지도 보기와 '평화 잇기 챌린지'를 자유롭게 선택할 수 있습니다.
+      </p>
       <div class="hero-checks">
         <span><i>✓</i> 완전 무료 이용</span>
         <span><i>✓</i> 회원가입 없이 바로 시작</span>
@@ -843,6 +954,47 @@
         <div class="feature-icon">🤝</div>
         <h3>시민이 함께 채워가는 지도</h3>
         <p>아직 기록되지 않은 지역의 아픈 기억이나 추모 현장을 알고 계신가요? 누구나 클릭 한 번으로 현장을 제보해 함께 만들 수 있어요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW! 평화 잇기 챌린지 안내 섹션 -->
+  <section class="section" id="peace-challenge" style="padding-top: 16px;">
+    <div class="challenge-guide-wrap">
+      <span class="challenge-new-badge">NEW! 평화 잇기 챌린지 안내</span>
+      <h2 class="section-title">매일의 발걸음으로 전국의 평화 현장을 하나로 이어보세요</h2>
+      <p class="section-sub" style="margin-bottom: 0;">
+        현장에 직접 가지 않아도 일상 속 걷기·러닝 기록만으로 전국 평화의 현장을 잇고, 가상 스탬프와 랭킹전에 도전할 수 있어요.
+      </p>
+
+      <div class="challenge-step-grid">
+        <div class="challenge-step-card">
+          <span class="step-chip">STEP 1</span>
+          <h3>지도에서 챌린지 켜기</h3>
+          <p><strong>[지도 바로 열기]</strong>로 들어간 뒤, 지도 상단의 <strong>[👣 평화 잇기 챌린지]</strong> 버튼을 눌러 시작하세요. (로그인·비밀번호 없이 누구나 무료)</p>
+        </div>
+
+        <div class="challenge-step-card">
+          <span class="step-chip">STEP 2</span>
+          <h3>코스 &amp; 목표 기간 정하기</h3>
+          <p>평화의 소녀상, 한국전쟁 추모지, DMZ 평화의 길 510km 중 원하는 코스를 고르고, 다음 목적지까지 완주할 기간(1일~100일)을 직접 설정하세요.</p>
+        </div>
+
+        <div class="challenge-step-card">
+          <span class="step-chip">STEP 3</span>
+          <h3>발걸음으로 현장 잇기</h3>
+          <p>오늘 걸은 걸음 수(🚶)나 뛴 거리(🏃 km)를 입력하면 실제 도로를 따라 내 발자국이 전국의 현장을 하나로 연결합니다.</p>
+        </div>
+
+        <div class="challenge-step-card">
+          <span class="step-chip">STEP 4</span>
+          <h3>가상 스탬프 &amp; 랭킹전</h3>
+          <p>목표 거리에 도달하면 현장에 가지 않아도 가상 스탬프 획득! 기간 내 완주 시 특별 금색 도장 지급 &amp; 이번 주 거리왕·도장왕·누적 도장왕 랭킹에 도전해 보세요.</p>
+        </div>
+      </div>
+
+      <div class="challenge-cta-row">
+        <a class="btn-challenge-cta" href="map.html">🗺️ 지도 열고 평화 잇기 시작하기</a>
       </div>
     </div>
   </section>

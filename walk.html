@@ -95,7 +95,7 @@
     .profile-pill:hover { filter: brightness(0.97); }
     .pill-avatar-mini {
       width: 26px; height: 26px; border-radius: 50%; background: #fff;
-      border: 1.5px solid var(--accent); display: flex; align-items: center; justify-content: center;
+      border: 2px solid var(--accent); display: flex; align-items: center; justify-content: center;
       overflow: hidden; flex-shrink: 0;
     }
     .pill-avatar-mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -157,7 +157,7 @@
     .mini-badge.gold { background: var(--gold-bg); color: #92400e; border-color: var(--gold-border); }
     .mini-badge.gray { background: #f1f5f9; color: #64748b; border-color: #e2e8f0; }
 
-    /* 이월 대기 거리 배너 (패널 & 팝업 공용) */
+    /* 이월 대기 거리 배너 */
     .carry-banner {
       background: linear-gradient(135deg, #fff1f2 0%, #fef3c7 100%);
       border: 1.5px solid #fb7185; border-radius: 14px; padding: 11px 13px;
@@ -376,11 +376,10 @@
     .rank-style { font-size: 11px; color: var(--text-sub); }
     .rank-score { font-size: 13.5px; font-weight: 900; color: var(--accent); white-space: nowrap; }
 
-    /* 지도 커스텀 마커 (DiceBear 아바타 & 전용 이미지 아이콘) */
+    /* 지도 커스텀 마커 (DiceBear 아바타 + 선택한 배경색 & 테두리 링) */
     .walk-avatar-marker {
-      width: 50px; height: 50px; border-radius: 50%; background: #ffffff;
+      width: 52px; height: 52px; border-radius: 50%; background: #ffffff;
       border: 3px solid #ffffff;
-      box-shadow: 0 0 0 3px #e11d48, 0 8px 18px rgba(15, 23, 42, 0.42);
       display: flex; align-items: center; justify-content: center; overflow: hidden;
     }
     .walk-avatar-marker img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -444,7 +443,7 @@
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12); cursor: pointer;
     }
 
-    /* 모달 & DiceBear 아바타 꾸미기 */
+    /* 모달 & 신규 3종 일러스트 아바타 꾸미기 */
     .modal-bg {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.56); z-index: 2500;
       display: none; align-items: center; justify-content: center; padding: 16px;
@@ -457,7 +456,7 @@
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .modal-title { font-size: 17px; font-weight: 900; }
     .modal-close { background: none; border: none; font-size: 20px; color: var(--text-muted); cursor: pointer; }
-    .form-group { margin-bottom: 12px; }
+    .form-group { margin-bottom: 13px; }
     .form-label { display: block; font-size: 12px; font-weight: 800; margin-bottom: 6px; color: var(--text-sub); }
     .form-input, .form-textarea {
       width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
@@ -466,39 +465,62 @@
     .form-textarea { min-height: 95px; font-family: monospace; font-size: 11.5px; resize: vertical; }
 
     .avatar-preview-stage {
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-      background: linear-gradient(135deg, #fff1f2 0%, #f5f3ff 100%);
-      border: 1.5px solid #fecdd3; border-radius: 16px; padding: 14px; margin-bottom: 14px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+      background: linear-gradient(135deg, #f8fafc 0%, #f0fdf4 100%);
+      border: 1.5px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 14px;
     }
     .avatar-preview-circle {
-      width: 106px; height: 106px; border-radius: 50%; background: #fff;
-      border: 3px solid #ffffff; box-shadow: 0 0 0 3px #e11d48, 0 8px 18px rgba(225, 29, 72, 0.2);
+      width: 104px; height: 104px; border-radius: 50%; background: #fff;
+      border: 3.5px solid #ffffff;
       display: flex; align-items: center; justify-content: center; overflow: hidden;
+      transition: box-shadow 0.15s ease, background 0.15s ease;
     }
     .avatar-preview-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .btn-random-av {
-      border: 1px solid #cbd5e1; background: #fff; color: var(--text-main);
-      padding: 6px 13px; border-radius: 999px; font-size: 12px; font-weight: 800; cursor: pointer;
-    }
-    .btn-random-av:hover { background: var(--bg-subtle); }
 
     .opt-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
     .opt-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .opt-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .choice-btn {
       border: 1.5px solid var(--border); border-radius: 10px; padding: 8px 5px;
       text-align: center; cursor: pointer; background: #fff; font-size: 12px; font-weight: 800;
-      color: var(--text-main);
+      color: var(--text-main); transition: all 0.15s;
     }
     .choice-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+    /* 8종 완성형 캐릭터 카드 그리드 */
+    .char-grid-head {
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px;
+    }
+    .btn-reroll {
+      border: 1px solid #cbd5e1; background: #fff; color: var(--text-main);
+      padding: 5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    }
+    .btn-reroll:hover { background: var(--bg-subtle); border-color: var(--accent); color: var(--accent); }
+
+    .char-card-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+    }
+    .char-card {
+      border: 2px solid var(--border); border-radius: 14px; padding: 6px;
+      background: #fff; cursor: pointer; display: flex; flex-direction: column;
+      align-items: center; gap: 4px; transition: all 0.15s;
+    }
+    .char-card:hover { border-color: #94a3b8; transform: translateY(-2px); }
+    .char-card.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 4px 10px rgba(15, 118, 110, 0.16); }
+    .char-card-thumb {
+      width: 64px; height: 64px; border-radius: 50%; overflow: hidden;
+      border: 2px solid #fff; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
+    }
+    .char-card-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .char-card-lbl { font-size: 11px; font-weight: 800; color: var(--text-sub); }
+    .char-card.active .char-card-lbl { color: var(--accent); }
 
     .color-row-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
     .color-row-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; }
     .color-swatch {
-      height: 30px; border-radius: 9px; border: 2.5px solid rgba(15,23,42,0.14); cursor: pointer;
-      display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12px; font-weight: 900;
-      text-shadow: 0 1px 2px rgba(0,0,0,0.45);
+      height: 32px; border-radius: 10px; border: 2.5px solid rgba(15,23,42,0.14); cursor: pointer;
+      display: flex; align-items: center; justify-content: center; color: #0f172a; font-size: 13px; font-weight: 900;
     }
+    .color-swatch.dark-sw { color: #ffffff; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
     .color-swatch.active { border-color: #0f172a; transform: scale(1.07); }
 
     .danger-zone { margin-top: 16px; padding-top: 14px; border-top: 1px dashed #fecaca; }
@@ -547,6 +569,7 @@
       .mode-tab { padding: 6px 8px; font-size: 11.5px; }
       .side-panel { width: 100%; max-width: 100vw; }
       .profile-pill { padding: 0 9px 0 5px; font-size: 11.5px; }
+      .char-card-thumb { width: 54px; height: 54px; }
     }
   </style>
 </head>
@@ -583,7 +606,7 @@
     <div class="panel-body">
       <!-- 1. 챌린지 진행 & 운동 입력 탭 -->
       <div id="questView" class="tab-view" style="display:flex; flex-direction:column; gap:12px;">
-        <!-- [수정 1] 이월 대기 거리 배지 (대기 거리가 있을 때만 표시) -->
+        <!-- 이월 대기 거리 배지 -->
         <div class="carry-banner" id="panelCarryBanner" style="display:none;">
           <div class="carry-banner-text">
             ✨ 남은 발걸음이 대기 중입니다!<br/>다음 목적지를 고르면 바로 이어집니다.
@@ -752,7 +775,7 @@
     </div>
   </div>
 
-  <!-- [수정 2] 프로필 & DiceBear 일러스트 아바타 꾸미기 모달 -->
+  <!-- 신규 3종 일러스트 아바타 꾸미기 모달 -->
   <div class="modal-bg" id="profileModal">
     <div class="modal-card">
       <div class="modal-head">
@@ -762,7 +785,7 @@
 
       <div class="avatar-preview-stage">
         <div class="avatar-preview-circle" id="avatarPreviewBox"></div>
-        <button type="button" class="btn-random-av" id="randomAvatarBtn">🎲 랜덤 꾸미기</button>
+        <div style="font-size:12px; color:var(--text-sub); font-weight:700;">지도 위에서 길을 따라 걷는 내 아바타 미리보기</div>
       </div>
 
       <div class="form-group">
@@ -780,87 +803,50 @@
       </div>
 
       <div class="form-group">
-        <label class="form-label">1) 아바타 화풍 선택</label>
-        <div class="opt-grid-2" id="avStyleOptions">
-          <div class="choice-btn" data-avstyle="avataaars">캐릭터형 (세부 꾸미기)</div>
-          <div class="choice-btn" data-avstyle="adventurer">일러스트형 (감성)</div>
+        <label class="form-label">1) 일러스트 화풍 (3종)</label>
+        <div class="opt-grid-3" id="avStyleOptions">
+          <div class="choice-btn" data-avstyle="lorelei">🎨 감성 일러스트</div>
+          <div class="choice-btn" data-avstyle="micah">✨ 모던 컬러</div>
+          <div class="choice-btn" data-avstyle="open-peeps">✏️ 손그림 스케치</div>
         </div>
       </div>
 
       <div class="form-group">
-        <label class="form-label">2) 성별 / 분위기 프리셋</label>
-        <div class="opt-grid-2" id="presetOptions">
-          <div class="choice-btn" data-preset="male">👨 남성 스타일 프리셋</div>
-          <div class="choice-btn" data-preset="female">👩 여성 스타일 프리셋</div>
+        <label class="form-label">2) 캐릭터 탭</label>
+        <div class="opt-grid-2" id="genderTabOptions">
+          <div class="choice-btn" data-gender="male">👨 남성 캐릭터</div>
+          <div class="choice-btn" data-gender="female">👩 여성 캐릭터</div>
         </div>
       </div>
 
       <div class="form-group">
-        <label class="form-label">3) 머리 모양 (남녀 8종)</label>
-        <div class="opt-grid-4" id="hairOptions">
-          <div class="choice-btn" data-hair="shortFlat">짧은 머리</div>
-          <div class="choice-btn" data-hair="shortWaved">가르마</div>
-          <div class="choice-btn" data-hair="theCaesar">댄디컷</div>
-          <div class="choice-btn" data-hair="winterHat02">비니 모자</div>
-          <div class="choice-btn" data-hair="bob">단발</div>
-          <div class="choice-btn" data-hair="straight01">긴 생머리</div>
-          <div class="choice-btn" data-hair="curly">웨이브</div>
-          <div class="choice-btn" data-hair="bun">묶은 머리</div>
+        <div class="char-grid-head">
+          <label class="form-label" style="margin-bottom:0;">3) 완성형 캐릭터 선택 (8종)</label>
+          <button type="button" class="btn-reroll" id="rerollCharsBtn">🎲 다른 캐릭터 더 보기</button>
+        </div>
+        <div class="char-card-grid" id="charCardGrid"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">4) 배경 원형 색깔 (6종)</label>
+        <div class="color-row-6" id="bgColorOptions">
+          <div class="color-swatch" data-bg="d1fae5" style="background:#d1fae5;" title="민트"></div>
+          <div class="color-swatch" data-bg="dbeafe" style="background:#dbeafe;" title="하늘"></div>
+          <div class="color-swatch" data-bg="ede9fe" style="background:#ede9fe;" title="연보라"></div>
+          <div class="color-swatch" data-bg="ffedd5" style="background:#ffedd5;" title="살구"></div>
+          <div class="color-swatch" data-bg="fef3c7" style="background:#fef3c7;" title="옐로우"></div>
+          <div class="color-swatch" data-bg="f8fafc" style="background:#f8fafc;" title="화이트"></div>
         </div>
       </div>
 
       <div class="form-group">
-        <label class="form-label">4) 머리 색깔 (6종)</label>
-        <div class="color-row-6" id="hairColorOptions">
-          <div class="color-swatch" data-haircolor="2c1b18" style="background:#2c1b18;" title="검정"></div>
-          <div class="color-swatch" data-haircolor="4a312c" style="background:#4a312c;" title="진갈색"></div>
-          <div class="color-swatch" data-haircolor="724133" style="background:#724133;" title="갈색"></div>
-          <div class="color-swatch" data-haircolor="b58143" style="background:#b58143;" title="밝은 갈색"></div>
-          <div class="color-swatch" data-haircolor="d6b370" style="background:#d6b370;" title="금발"></div>
-          <div class="color-swatch" data-haircolor="c9c9c9" style="background:#c9c9c9;" title="은발"></div>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">5) 피부 톤 (5종)</label>
-        <div class="color-row-5" id="skinColorOptions">
-          <div class="color-swatch" data-skin="ffdbb4" style="background:#ffdbb4;" title="밝은 톤"></div>
-          <div class="color-swatch" data-skin="edb98a" style="background:#edb98a;" title="자연 톤"></div>
-          <div class="color-swatch" data-skin="f8d25c" style="background:#f8d25c;" title="따뜻한 톤"></div>
-          <div class="color-swatch" data-skin="d08b5b" style="background:#d08b5b;" title="건강한 톤"></div>
-          <div class="color-swatch" data-skin="ae5d29" style="background:#ae5d29;" title="구릿빛"></div>
-        </div>
-      </div>
-
-      <div class="form-group" id="clothesGroup">
-        <label class="form-label">6) 옷 스타일 &amp; 색상</label>
-        <div class="opt-grid-4" id="clothesOptions" style="margin-bottom:7px;">
-          <div class="choice-btn" data-clothes="hoodie">후드티</div>
-          <div class="choice-btn" data-clothes="collarAndSweater">니트</div>
-          <div class="choice-btn" data-clothes="shirtCrewNeck">티셔츠</div>
-          <div class="choice-btn" data-clothes="blazerAndShirt">자켓</div>
-        </div>
-        <div class="color-row-6" id="clothesColorOptions">
-          <div class="color-swatch" data-ccolor="10b981" style="background:#10b981;" title="초록"></div>
-          <div class="color-swatch" data-ccolor="2563eb" style="background:#2563eb;" title="파랑"></div>
-          <div class="color-swatch" data-ccolor="e11d48" style="background:#e11d48;" title="진홍"></div>
-          <div class="color-swatch" data-ccolor="f59e0b" style="background:#f59e0b;" title="노랑"></div>
-          <div class="color-swatch" data-ccolor="7c3aed" style="background:#7c3aed;" title="보라"></div>
-          <div class="color-swatch" data-ccolor="262e33" style="background:#262e33;" title="검정"></div>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">7) 악세사리 &amp; 표정</label>
-        <div class="opt-grid-3" id="accOptions" style="margin-bottom:7px;">
-          <div class="choice-btn" data-acc="none">악세사리 없음</div>
-          <div class="choice-btn" data-acc="round">👓 둥근 안경</div>
-          <div class="choice-btn" data-acc="sunglasses">🕶️ 선글라스</div>
-        </div>
-        <div class="opt-grid-3" id="mouthOptions">
-          <div class="choice-btn" data-mouth="smile">😊 미소</div>
-          <div class="choice-btn" data-mouth="twinkle">😄 활짝</div>
-          <div class="choice-btn" data-mouth="default">🙂 담백</div>
+        <label class="form-label">5) 지도 마커 테두리 링 색깔 (5종)</label>
+        <div class="color-row-5" id="ringColorOptions">
+          <div class="color-swatch dark-sw" data-ring="#e11d48" style="background:#e11d48;" title="진홍"></div>
+          <div class="color-swatch dark-sw" data-ring="#0f766e" style="background:#0f766e;" title="청록"></div>
+          <div class="color-swatch dark-sw" data-ring="#7c3aed" style="background:#7c3aed;" title="보라"></div>
+          <div class="color-swatch dark-sw" data-ring="#2563eb" style="background:#2563eb;" title="블루"></div>
+          <div class="color-swatch dark-sw" data-ring="#f59e0b" style="background:#f59e0b;" title="골드"></div>
         </div>
       </div>
 
@@ -902,7 +888,6 @@
         <button class="modal-close" id="closeCelebrateBtn">✕</button>
       </div>
       <div class="celebrate-box">
-        <!-- [수정 1] 초과 이동 거리 자동 이월 안내 -->
         <div class="carry-banner" id="celCarryBanner" style="display:none; margin-bottom:12px; text-align:left;">
           <div class="carry-banner-text" id="celCarryText"></div>
         </div>
@@ -991,77 +976,62 @@
     const cutoutCache = {};
 
     // =========================================================
-    // 2. [수정 2] DiceBear 9.x 일러스트 아바타 URL 빌더
+    // 2. 신규 DiceBear v9 3종 일러스트 아바타 (lorelei / micah / open-peeps)
     // =========================================================
+    const VALID_AVATAR_STYLES = ['lorelei', 'micah', 'open-peeps'];
+
+    const CHARACTER_PRESETS = {
+      male: [
+        { seed: 'Minjun-Peace-01', flip: false, label: '캐릭터 1' },
+        { seed: 'Jihoon-Walk-02', flip: false, label: '캐릭터 2' },
+        { seed: 'Seojun-Run-03', flip: true,  label: '캐릭터 3' },
+        { seed: 'Doyun-Trail-04', flip: false, label: '캐릭터 4' },
+        { seed: 'Haru-North-05', flip: true,  label: '캐릭터 5' },
+        { seed: 'Taeyang-Road-06', flip: false, label: '캐릭터 6' },
+        { seed: 'Woojin-Step-07', flip: false, label: '캐릭터 7' },
+        { seed: 'Hyunwoo-Sky-08', flip: true,  label: '캐릭터 8' }
+      ],
+      female: [
+        { seed: 'Soyeon-Peace-01', flip: false, label: '캐릭터 1' },
+        { seed: 'Jiyeon-Walk-02', flip: true,  label: '캐릭터 2' },
+        { seed: 'Seoyeon-Run-03', flip: false, label: '캐릭터 3' },
+        { seed: 'Haeun-Trail-04', flip: false, label: '캐릭터 4' },
+        { seed: 'Yuna-Flower-05', flip: true,  label: '캐릭터 5' },
+        { seed: 'Bora-Road-06', flip: false, label: '캐릭터 6' },
+        { seed: 'Nari-Step-07', flip: true,  label: '캐릭터 7' },
+        { seed: 'Sumin-Sky-08', flip: false, label: '캐릭터 8' }
+      ]
+    };
+
     function defaultAvatar() {
       return {
-        avStyle: 'avataaars',  // avataaars | adventurer
-        preset: 'male',        // male | female
-        hair: 'shortFlat',     // shortFlat | shortWaved | theCaesar | winterHat02 | bob | straight01 | curly | bun
-        hairColor: '2c1b18',
-        skinColor: 'ffdbb4',
-        clothes: 'hoodie',     // hoodie | collarAndSweater | shirtCrewNeck | blazerAndShirt
-        clothesColor: '10b981',
-        acc: 'none',           // none | round | sunglasses
-        mouth: 'smile'         // smile | twinkle | default
+        avStyle: 'lorelei',      // lorelei | micah | open-peeps
+        gender: 'male',          // male | female
+        seed: 'Minjun-Peace-01',
+        flip: false,
+        bgColor: 'd1fae5',       // d1fae5 | dbeafe | ede9fe | ffedd5 | fef3c7 | f8fafc
+        ringColor: '#e11d48'     // #e11d48 | #0f766e | #7c3aed | #2563eb | #f59e0b
       };
     }
 
-    const ADVENTURER_HAIR_MAP = {
-      shortFlat: 'short04',
-      shortWaved: 'short08',
-      theCaesar: 'short12',
-      winterHat02: 'short15',
-      bob: 'long04',
-      straight01: 'long10',
-      curly: 'long14',
-      bun: 'long19'
-    };
-
-    const ADVENTURER_MOUTH_MAP = {
-      smile: 'variant01',
-      twinkle: 'variant06',
-      default: 'variant02'
-    };
+    function normalizeAvatar(raw) {
+      const base = defaultAvatar();
+      if (!raw || typeof raw !== 'object') return base;
+      const avStyle = VALID_AVATAR_STYLES.includes(raw.avStyle) ? raw.avStyle : base.avStyle;
+      const gender = raw.gender === 'female' ? 'female' : 'male';
+      const seed = (typeof raw.seed === 'string' && raw.seed.trim()) ? raw.seed.trim() : base.seed;
+      const bgColor = (typeof raw.bgColor === 'string' && /^[0-9a-fA-F]{6}$/.test(raw.bgColor)) ? raw.bgColor : base.bgColor;
+      const ringColor = (typeof raw.ringColor === 'string' && raw.ringColor.startsWith('#')) ? raw.ringColor : base.ringColor;
+      return { avStyle, gender, seed, flip: Boolean(raw.flip), bgColor, ringColor };
+    }
 
     function getDiceBearUrl(av) {
-      const a = { ...defaultAvatar(), ...(av || {}) };
+      const a = normalizeAvatar(av);
       const params = new URLSearchParams();
-      params.set('backgroundColor', 'f8fafc');
-      params.set('hairColor', a.hairColor);
-      params.set('skinColor', a.skinColor);
-
-      if (a.avStyle === 'adventurer') {
-        params.set('seed', a.preset === 'female' ? 'peace-female' : 'peace-male');
-        params.set('hair', ADVENTURER_HAIR_MAP[a.hair] || 'short04');
-        params.set('mouth', ADVENTURER_MOUTH_MAP[a.mouth] || 'variant01');
-        if (a.acc === 'none') {
-          params.set('glassesProbability', '0');
-        } else {
-          params.set('glassesProbability', '100');
-          params.set('glasses', a.acc === 'sunglasses' ? 'variant05' : 'variant02');
-        }
-        return `https://api.dicebear.com/9.x/adventurer/svg?${params.toString()}`;
-      }
-
-      // 기본: avataaars (남녀/헤어/옷/색상/악세사리/표정 100% 반영)
-      params.set('seed', a.preset === 'female' ? 'yeogiro-f' : 'yeogiro-m');
-      params.set('top', a.hair);
-      params.set('topProbability', '100');
-      params.set('clothing', a.clothes);
-      params.set('clothesColor', a.clothesColor);
-      params.set('mouth', a.mouth);
-      params.set('eyes', a.mouth === 'twinkle' ? 'happy' : 'default');
-      params.set('eyebrows', 'defaultNatural');
-      params.set('facialHairProbability', '0');
-
-      if (a.acc === 'none') {
-        params.set('accessoriesProbability', '0');
-      } else {
-        params.set('accessoriesProbability', '100');
-        params.set('accessories', a.acc === 'sunglasses' ? 'sunglasses' : 'round');
-      }
-      return `https://api.dicebear.com/9.x/avataaars/svg?${params.toString()}`;
+      params.set('seed', a.seed);
+      params.set('backgroundColor', a.bgColor);
+      if (a.flip) params.set('flip', 'true');
+      return `https://api.dicebear.com/9.x/${a.avStyle}/svg?${params.toString()}`;
     }
 
     function buildAvatarImgHtml(av, fallbackEmoji = '🚶') {
@@ -1124,7 +1094,7 @@
           profile: {
             ...base.profile,
             ...(parsed.profile || {}),
-            avatar: { ...defaultAvatar(), ...((parsed.profile && parsed.profile.avatar) || {}) }
+            avatar: normalizeAvatar(parsed.profile && parsed.profile.avatar)
           },
           startPoint: { ...base.startPoint, ...(parsed.startPoint || {}) },
           courses: mergedCourses,
@@ -1489,7 +1459,6 @@
 
     async function ensureActiveLeg(courseId) {
       const cState = state.courses[courseId];
-      // 이미 진행 중이거나, 이월 대기 중(사용자가 다음 목적지를 고를 차례)이면 자동 시작하지 않음
       if (cState.activeLeg || (cState.pendingCarryKm > 0 && cState.visitedIds.length > 0)) return;
       const places = getPlacesForCourse(courseId);
       const origin = getCurrentOrigin(courseId);
@@ -1508,7 +1477,6 @@
       await startNewLeg(nearest, 7, true);
     }
 
-    // 도착 처리 공통 함수 (초과 거리 자동 이월 계산 포함)
     async function completeActiveLegAndCarry(courseId, leg, excessKm) {
       const cState = state.courses[courseId];
       const now = Date.now();
@@ -1542,7 +1510,6 @@
         earnedAt: now
       });
 
-      // [수정 1] 초과 거리 이월 대기 저장
       cState.pendingCarryKm = Math.max(0, Number(excessKm.toFixed(2)));
       cState.activeLeg = null;
       selectedCandidateId = null;
@@ -1565,7 +1532,6 @@
       const now = Date.now();
       const deadlineTs = now + days * 24 * 60 * 60 * 1000;
 
-      // 대기 중이던 이월 거리 꺼내서 즉시 적용
       const carryKm = Number(cState.pendingCarryKm || 0);
       cState.pendingCarryKm = 0;
 
@@ -1590,7 +1556,6 @@
 
       cState.activeLeg = newLeg;
 
-      // [수정 1-4] 이월된 거리가 새 목적지 거리보다도 크면 연속 도착 처리!
       if (carryKm >= targetKm) {
         const nextExcess = Number((carryKm - targetKm).toFixed(2));
         await completeActiveLegAndCarry(courseId, newLeg, nextExcess);
@@ -1706,8 +1671,10 @@
         });
       });
 
+      const av = normalizeAvatar(state.profile.avatar);
       const fallbackEmoji = state.profile.style === 'runner' ? '🏃' : '🚶';
-      const avatarHtml = `<div class="walk-avatar-marker">${buildAvatarImgHtml(state.profile.avatar, fallbackEmoji)}</div>`;
+      const avatarStyleAttr = `background:#${av.bgColor}; box-shadow: 0 0 0 3.5px ${av.ringColor}, 0 8px 18px rgba(15, 23, 42, 0.42);`;
+      const avatarHtml = `<div class="walk-avatar-marker" style="${avatarStyleAttr}">${buildAvatarImgHtml(av, fallbackEmoji)}</div>`;
 
       if (cState.activeLeg) {
         const leg = cState.activeLeg;
@@ -1734,7 +1701,7 @@
 
         if (tip) {
           L.marker(tip, {
-            icon: L.divIcon({ className: '', html: avatarHtml, iconSize: [50, 50], iconAnchor: [25, 25] }),
+            icon: L.divIcon({ className: '', html: avatarHtml, iconSize: [52, 52], iconAnchor: [26, 26] }),
             zIndexOffset: 650
           }).bindTooltip(`${escapeHtml(state.profile.nickname)} (${leg.progressKm.toFixed(1)} / ${leg.targetKm.toFixed(1)}km)`, { direction: 'top' }).addTo(mapLayerGroup);
         }
@@ -1742,7 +1709,7 @@
         boundsPts.push([leg.from.lat, leg.from.lng], [leg.to.lat, leg.to.lng]);
       } else {
         L.marker([origin.lat, origin.lng], {
-          icon: L.divIcon({ className: '', html: avatarHtml, iconSize: [50, 50], iconAnchor: [25, 25] }),
+          icon: L.divIcon({ className: '', html: avatarHtml, iconSize: [52, 52], iconAnchor: [26, 26] }),
           zIndexOffset: 650
         }).bindTooltip(`현재 위치: ${escapeHtml(origin.name)}`, { direction: 'top' }).addTo(mapLayerGroup);
         boundsPts.push([origin.lat, origin.lng]);
@@ -1778,7 +1745,6 @@
 
       if (addedKm <= 0) return showToast('올바른 수치를 입력해 주세요.');
 
-      // 현재 목적지가 없고 이월 대기 중이라면 이월 대기 거리에 누적
       if (!cState.activeLeg) {
         cState.pendingCarryKm = Number(((cState.pendingCarryKm || 0) + addedKm).toFixed(2));
         cState.totalKm = Number((cState.totalKm + addedKm).toFixed(2));
@@ -1875,8 +1841,12 @@
     // 9. UI 렌더링
     // =========================================================
     function renderHeaderProfile() {
+      const av = normalizeAvatar(state.profile.avatar);
       const fallbackEmoji = state.profile.style === 'runner' ? '🏃' : '🚶';
-      document.getElementById('headerAvatarMini').innerHTML = buildAvatarImgHtml(state.profile.avatar, fallbackEmoji);
+      const miniEl = document.getElementById('headerAvatarMini');
+      miniEl.style.background = `#${av.bgColor}`;
+      miniEl.style.borderColor = av.ringColor;
+      miniEl.innerHTML = buildAvatarImgHtml(av, fallbackEmoji);
       document.getElementById('headerNickText').textContent = state.profile.nickname;
       document.getElementById('startPointLabel').textContent = state.startPoint.name;
     }
@@ -2302,7 +2272,6 @@
         await startNewLeg(dest, days, false);
       };
 
-      // 축하 모달 닫기: 이월 대기 거리가 있으면 유지한 채 패널에 배지 표시
       document.getElementById('closeCelebrateBtn').onclick = async () => {
         closeModal('celebrateModal');
         await renderAll();
@@ -2373,88 +2342,116 @@
       });
       document.getElementById('fitRouteBtn').onclick = fitCurrentRouteOnMap;
 
-      // [수정 2] DiceBear 프로필 & 아바타 꾸미기 모달
+      // =========================================================
+      // 신규 3종 일러스트 아바타 꾸미기 모달 로직
+      // =========================================================
       let draftStyle = state.profile.style;
-      let draftAvatar = { ...state.profile.avatar };
+      let draftAvatar = normalizeAvatar(state.profile.avatar);
+      let currentCharPool = [...CHARACTER_PRESETS[draftAvatar.gender]];
+
+      function renderCharCardGrid() {
+        const grid = document.getElementById('charCardGrid');
+        grid.innerHTML = currentCharPool.map((item, idx) => {
+          const isSelected = draftAvatar.seed === item.seed && Boolean(draftAvatar.flip) === Boolean(item.flip);
+          const cardAv = { ...draftAvatar, seed: item.seed, flip: item.flip };
+          return `
+            <div class="char-card ${isSelected ? 'active' : ''}" data-cidx="${idx}">
+              <div class="char-card-thumb" style="background:#${draftAvatar.bgColor};">
+                ${buildAvatarImgHtml(cardAv, '🙂')}
+              </div>
+              <span class="char-card-lbl">${item.label}</span>
+            </div>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.char-card').forEach(card => {
+          card.onclick = () => {
+            const item = currentCharPool[Number(card.dataset.cidx)];
+            if (!item) return;
+            draftAvatar.seed = item.seed;
+            draftAvatar.flip = item.flip;
+            refreshAvatarModalUI();
+          };
+        });
+      }
 
       function refreshAvatarModalUI() {
         const fallbackEmoji = draftStyle === 'runner' ? '🏃' : '🚶';
-        document.getElementById('avatarPreviewBox').innerHTML = buildAvatarImgHtml(draftAvatar, fallbackEmoji);
+        const previewBox = document.getElementById('avatarPreviewBox');
+        previewBox.style.background = `#${draftAvatar.bgColor}`;
+        previewBox.style.boxShadow = `0 0 0 3.5px ${draftAvatar.ringColor}, 0 8px 18px rgba(15, 23, 42, 0.2)`;
+        previewBox.innerHTML = buildAvatarImgHtml(draftAvatar, fallbackEmoji);
 
         document.querySelectorAll('#styleOptions .choice-btn').forEach(el => el.classList.toggle('active', el.dataset.style === draftStyle));
         document.querySelectorAll('#avStyleOptions .choice-btn').forEach(el => el.classList.toggle('active', el.dataset.avstyle === draftAvatar.avStyle));
-        document.querySelectorAll('#presetOptions .choice-btn').forEach(el => el.classList.toggle('active', el.dataset.preset === draftAvatar.preset));
-        document.querySelectorAll('#hairOptions .choice-btn').forEach(el => el.classList.toggle('active', el.dataset.hair === draftAvatar.hair));
-        document.querySelectorAll('#clothesOptions .choice-btn').forEach(el => el.classList.toggle('active', el.dataset.clothes === draftAvatar.clothes));
-        document.querySelectorAll('#accOptions .choice-btn').forEach(el => el.classList.toggle('active', el.dataset.acc === draftAvatar.acc));
-        document.querySelectorAll('#mouthOptions .choice-btn').forEach(el => el.classList.toggle('active', el.dataset.mouth === draftAvatar.mouth));
+        document.querySelectorAll('#genderTabOptions .choice-btn').forEach(el => el.classList.toggle('active', el.dataset.gender === draftAvatar.gender));
 
-        document.querySelectorAll('#hairColorOptions .color-swatch').forEach(el => {
-          const act = el.dataset.haircolor === draftAvatar.hairColor;
+        document.querySelectorAll('#bgColorOptions .color-swatch').forEach(el => {
+          const act = el.dataset.bg === draftAvatar.bgColor;
           el.classList.toggle('active', act); el.textContent = act ? '✓' : '';
         });
-        document.querySelectorAll('#skinColorOptions .color-swatch').forEach(el => {
-          const act = el.dataset.skin === draftAvatar.skinColor;
-          el.classList.toggle('active', act); el.textContent = act ? '✓' : '';
-        });
-        document.querySelectorAll('#clothesColorOptions .color-swatch').forEach(el => {
-          const act = el.dataset.ccolor === draftAvatar.clothesColor;
+        document.querySelectorAll('#ringColorOptions .color-swatch').forEach(el => {
+          const act = el.dataset.ring === draftAvatar.ringColor;
           el.classList.toggle('active', act); el.textContent = act ? '✓' : '';
         });
 
-        document.getElementById('clothesGroup').style.display = draftAvatar.avStyle === 'avataaars' ? 'block' : 'none';
+        renderCharCardGrid();
       }
 
       document.getElementById('openProfileBtn').onclick = () => {
         document.getElementById('nickInput').value = state.profile.nickname;
         draftStyle = state.profile.style;
-        draftAvatar = { ...state.profile.avatar };
+        draftAvatar = normalizeAvatar(state.profile.avatar);
+        currentCharPool = [...CHARACTER_PRESETS[draftAvatar.gender]];
+        if (!currentCharPool.some(c => c.seed === draftAvatar.seed)) {
+          currentCharPool[0] = { seed: draftAvatar.seed, flip: draftAvatar.flip, label: '현재 선택' };
+        }
         refreshAvatarModalUI();
         openModal('profileModal');
       };
 
-      document.getElementById('randomAvatarBtn').onclick = () => {
-        const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
-        draftAvatar.avStyle = pick(['avataaars', 'adventurer']);
-        draftAvatar.preset = pick(['male', 'female']);
-        draftAvatar.hair = pick(['shortFlat', 'shortWaved', 'theCaesar', 'winterHat02', 'bob', 'straight01', 'curly', 'bun']);
-        draftAvatar.hairColor = pick(['2c1b18', '4a312c', '724133', 'b58143', 'd6b370', 'c9c9c9']);
-        draftAvatar.skinColor = pick(['ffdbb4', 'edb98a', 'f8d25c', 'd08b5b']);
-        draftAvatar.clothes = pick(['hoodie', 'collarAndSweater', 'shirtCrewNeck', 'blazerAndShirt']);
-        draftAvatar.clothesColor = pick(['10b981', '2563eb', 'e11d48', 'f59e0b', '7c3aed', '262e33']);
-        draftAvatar.acc = pick(['none', 'none', 'round', 'sunglasses']);
-        draftAvatar.mouth = pick(['smile', 'twinkle', 'default']);
-        refreshAvatarModalUI();
-      };
+      document.querySelectorAll('#styleOptions .choice-btn').forEach(el => {
+        el.onclick = () => { draftStyle = el.dataset.style; refreshAvatarModalUI(); };
+      });
 
-      document.querySelectorAll('#styleOptions .choice-btn').forEach(el => { el.onclick = () => { draftStyle = el.dataset.style; refreshAvatarModalUI(); }; });
-      document.querySelectorAll('#avStyleOptions .choice-btn').forEach(el => { el.onclick = () => { draftAvatar.avStyle = el.dataset.avstyle; refreshAvatarModalUI(); }; });
-      document.querySelectorAll('#presetOptions .choice-btn').forEach(el => {
+      document.querySelectorAll('#avStyleOptions .choice-btn').forEach(el => {
+        el.onclick = () => { draftAvatar.avStyle = el.dataset.avstyle; refreshAvatarModalUI(); };
+      });
+
+      document.querySelectorAll('#genderTabOptions .choice-btn').forEach(el => {
         el.onclick = () => {
-          draftAvatar.preset = el.dataset.preset;
-          if (draftAvatar.preset === 'male') {
-            draftAvatar.hair = 'shortFlat';
-            draftAvatar.clothes = 'hoodie';
-            draftAvatar.clothesColor = '2563eb';
-          } else {
-            draftAvatar.hair = 'straight01';
-            draftAvatar.clothes = 'collarAndSweater';
-            draftAvatar.clothesColor = 'e11d48';
-          }
+          draftAvatar.gender = el.dataset.gender;
+          currentCharPool = [...CHARACTER_PRESETS[draftAvatar.gender]];
+          draftAvatar.seed = currentCharPool[0].seed;
+          draftAvatar.flip = currentCharPool[0].flip;
           refreshAvatarModalUI();
         };
       });
-      document.querySelectorAll('#hairOptions .choice-btn').forEach(el => { el.onclick = () => { draftAvatar.hair = el.dataset.hair; refreshAvatarModalUI(); }; });
-      document.querySelectorAll('#hairColorOptions .color-swatch').forEach(el => { el.onclick = () => { draftAvatar.hairColor = el.dataset.haircolor; refreshAvatarModalUI(); }; });
-      document.querySelectorAll('#skinColorOptions .color-swatch').forEach(el => { el.onclick = () => { draftAvatar.skinColor = el.dataset.skin; refreshAvatarModalUI(); }; });
-      document.querySelectorAll('#clothesOptions .choice-btn').forEach(el => { el.onclick = () => { draftAvatar.clothes = el.dataset.clothes; refreshAvatarModalUI(); }; });
-      document.querySelectorAll('#clothesColorOptions .color-swatch').forEach(el => { el.onclick = () => { draftAvatar.clothesColor = el.dataset.ccolor; refreshAvatarModalUI(); }; });
-      document.querySelectorAll('#accOptions .choice-btn').forEach(el => { el.onclick = () => { draftAvatar.acc = el.dataset.acc; refreshAvatarModalUI(); }; });
-      document.querySelectorAll('#mouthOptions .choice-btn').forEach(el => { el.onclick = () => { draftAvatar.mouth = el.dataset.mouth; refreshAvatarModalUI(); }; });
+
+      document.getElementById('rerollCharsBtn').onclick = () => {
+        const prefix = draftAvatar.gender === 'female' ? 'Woman' : 'Man';
+        const batch = Math.floor(Math.random() * 90000) + 10000;
+        currentCharPool = Array.from({ length: 8 }, (_, i) => ({
+          seed: `${prefix}-${draftAvatar.avStyle}-${batch}-${i + 1}`,
+          flip: i % 3 === 1,
+          label: `추천 ${i + 1}`
+        }));
+        draftAvatar.seed = currentCharPool[0].seed;
+        draftAvatar.flip = currentCharPool[0].flip;
+        refreshAvatarModalUI();
+      };
+
+      document.querySelectorAll('#bgColorOptions .color-swatch').forEach(el => {
+        el.onclick = () => { draftAvatar.bgColor = el.dataset.bg; refreshAvatarModalUI(); };
+      });
+
+      document.querySelectorAll('#ringColorOptions .color-swatch').forEach(el => {
+        el.onclick = () => { draftAvatar.ringColor = el.dataset.ring; refreshAvatarModalUI(); };
+      });
 
       document.getElementById('saveProfileBtn').onclick = () => {
         const nick = document.getElementById('nickInput').value.trim() || '평화걷기꾼';
-        state.profile = { nickname: nick, style: draftStyle, avatar: { ...draftAvatar } };
+        state.profile = { nickname: nick, style: draftStyle, avatar: normalizeAvatar(draftAvatar) };
         saveState();
         closeModal('profileModal');
         renderAll();
@@ -2500,7 +2497,7 @@
             profile: {
               ...defaultState().profile,
               ...(parsed.profile || {}),
-              avatar: { ...defaultAvatar(), ...((parsed.profile && parsed.profile.avatar) || {}) }
+              avatar: normalizeAvatar(parsed.profile && parsed.profile.avatar)
             }
           };
           await ensureActiveLeg(state.activeCourseId);

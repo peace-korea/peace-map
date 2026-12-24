@@ -1,0 +1,22 @@
+{
+  "name": "여기로 - 한국현대사의 아픈 기억이 있는 길(路)",
+  "short_name": "여기로",
+  "description": "평화의 소녀상 160곳, 한국전쟁 추모 현장 609곳, DMZ 평화의 길 34개 코스(약 493.7km) 평화 잇기 챌린지",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8faf9",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "마커이미지/여기로.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "마커이미지/여기로.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

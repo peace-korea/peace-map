@@ -12,7 +12,51 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>여기로 | 한국현대사의 아픈 기억이 있는 길(路)</title>
-  <meta name="description" content="일제강점기, 한국전쟁, 민주화운동, 평화의 소녀상까지. 청년 동아리 워너피스가 전국에 세운 안내 팻말과 한국현대사 기억의 현장을 한눈에 보고 함께 걷는 지도입니다." />
+  <meta name="description" content="평화의 소녀상 160곳, 한국전쟁 추모 현장 609곳, DMZ 평화의 길 34개 코스(약 493.7km). 회원가입 없이 무료로 걷기·러닝 기록을 쌓으며 전국 기억의 현장을 이어 걷는 평화 잇기 챌린지입니다." />
+
+  <!-- SEO & Canonical -->
+  <link rel="canonical" href="https://peace-korea.github.io/peace-map/" />
+
+  <!-- Open Graph / Twitter Card (추후 1200x630 전용 OG 이미지 제작 시 og:image 교체 권장) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://peace-korea.github.io/peace-map/" />
+  <meta property="og:title" content="여기로 | 한국현대사의 아픈 기억이 있는 길(路)" />
+  <meta property="og:description" content="소녀상 160곳 · 한국전쟁 추모 현장 609곳 · DMZ 34개 코스(약 493.7km). 로그인 없이 무료로 걸으며 전국 평화의 길을 이어보세요." />
+  <meta property="og:image" content="https://peace-korea.github.io/peace-map/마커이미지/여기로.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="여기로 | 한국현대사의 아픈 기억이 있는 길(路)" />
+  <meta name="twitter:description" content="소녀상 160곳 · 한국전쟁 추모 현장 609곳 · DMZ 34개 코스(약 493.7km) 평화 잇기 챌린지" />
+  <meta name="twitter:image" content="https://peace-korea.github.io/peace-map/마커이미지/여기로.png" />
+
+  <!-- Favicon & PWA -->
+  <link rel="icon" type="image/png" href="마커이미지/여기로.png" />
+  <link rel="apple-touch-icon" href="마커이미지/여기로.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0f766e" />
+
+  <!-- JSON-LD 구조화 데이터 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "여기로",
+        "url": "https://peace-korea.github.io/peace-map/",
+        "logo": "https://peace-korea.github.io/peace-map/마커이미지/여기로.png",
+        "sameAs": [
+          "https://www.youtube.com/@여기로평화지도"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "name": "여기로 - 한국현대사의 아픈 기억이 있는 길(路)",
+        "url": "https://peace-korea.github.io/peace-map/"
+      }
+    ]
+  }
+  </script>
+
   <style>
     :root {
       --bg-page: #f8faf9;
@@ -127,7 +171,6 @@
       gap: 8px;
       flex-shrink: 0;
     }
-    /* 모바일 전용 [👣 평화 잇기] 바로가기 버튼 (PC에서는 숨김) */
     .nav-challenge-mobile {
       display: none;
       align-items: center;
@@ -187,10 +230,10 @@
     .hero {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 64px 20px 80px;
+      padding: 56px 20px 76px;
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
-      gap: 48px;
+      gap: 44px;
       align-items: center;
     }
     .hero-badge {
@@ -204,24 +247,59 @@
       border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     .hero h1 {
-      font-size: 46px;
+      font-size: 44px;
       line-height: 1.22;
       font-weight: 900;
       letter-spacing: -0.03em;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
       color: var(--text-main);
     }
     .hero h1 span { color: var(--accent); }
     .hero-desc {
-      font-size: 17px;
+      font-size: 16.5px;
       color: var(--text-sub);
-      margin-bottom: 30px;
-      max-width: 520px;
+      margin-bottom: 22px;
+      max-width: 540px;
       font-weight: 600;
     }
+
+    /* 히어로 챌린지 핵심 숫자 카드 (3초 이해) */
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+      max-width: 540px;
+    }
+    .metric-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+      text-align: left;
+    }
+    .metric-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+    .metric-value {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+    }
+    .metric-value span {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
@@ -232,7 +310,7 @@
       font-size: 13.5px;
       color: var(--accent);
       font-weight: 700;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
     .btn-primary {
       display: inline-flex;
@@ -270,7 +348,7 @@
     .hero-checks {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 20px;
+      gap: 10px 18px;
       font-size: 13.5px;
       color: var(--text-muted);
       font-weight: 600;
@@ -312,7 +390,7 @@
     }
     .mock-title { font-size: 14px; font-weight: 800; }
     .mock-pill {
-      background: var(--primary);
+      background: var(--accent);
       color: #fff;
       font-size: 10.5px;
       font-weight: 700;
@@ -343,15 +421,14 @@
       justify-content: center;
       color: #fff;
       font-weight: 800;
-      font-size: 12px;
+      font-size: 11px;
       border-radius: 50%;
       border: 2.5px solid #fff;
       box-shadow: 0 4px 10px rgba(15, 23, 42, 0.25);
     }
-    .pin-1 { width: 38px; height: 38px; background: #991b1b; top: 24%; left: 32%; }
-    .pin-2 { width: 32px; height: 32px; background: #b45309; top: 44%; left: 60%; }
-    .pin-3 { width: 34px; height: 34px; background: #2563eb; top: 58%; left: 26%; }
-    .pin-4 { width: 30px; height: 30px; background: #7c3aed; top: 34%; left: 68%; }
+    .pin-1 { width: 40px; height: 40px; background: #991b1b; top: 24%; left: 30%; }
+    .pin-2 { width: 34px; height: 34px; background: #0f766e; top: 44%; left: 60%; }
+    .pin-3 { width: 36px; height: 36px; background: #7c3aed; top: 58%; left: 26%; }
 
     .mock-card {
       position: absolute;
@@ -793,6 +870,13 @@
       background: var(--bg-page);
       border: 1px solid var(--border);
     }
+    .era-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
     .era-dot {
       display: inline-block;
       width: 10px;
@@ -800,8 +884,26 @@
       border-radius: 50%;
       margin-right: 6px;
     }
-    .era-item strong { font-size: 15px; display: block; margin-bottom: 4px; }
-    .era-item span { font-size: 13px; color: var(--text-sub); }
+    .era-item strong { font-size: 15px; display: inline-flex; align-items: center; }
+    .era-item span { font-size: 13px; color: var(--text-sub); display: block; }
+    .status-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .status-pill.live {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+    .status-pill.soon {
+      background: #f3f4f6;
+      color: #6b7280;
+      border: 1px solid #d1d5db;
+    }
 
     /* FAQ 섹션 */
     .faq-list {
@@ -882,7 +984,7 @@
     .modal-card {
       background: #fff;
       width: 100%;
-      max-width: 440px;
+      max-width: 460px;
       border-radius: 22px;
       padding: 26px;
       box-shadow: var(--shadow-lg);
@@ -910,7 +1012,7 @@
       font-size: 13.5px;
     }
     .guide-box strong { display: block; margin-bottom: 4px; color: var(--text-main); }
-    .guide-box p { color: var(--text-sub); }
+    .guide-box p { color: var(--text-sub); line-height: 1.6; }
 
     @media (max-width: 1024px) {
       .challenge-step-grid { grid-template-columns: repeat(2, 1fr); }
@@ -927,11 +1029,12 @@
 
       .hero {
         grid-template-columns: 1fr;
-        padding-top: 40px;
+        padding-top: 36px;
         text-align: center;
       }
-      .hero h1 { font-size: 34px; }
-      .hero-desc { margin: 0 auto 26px; }
+      .hero h1 { font-size: 33px; }
+      .hero-desc { margin: 0 auto 22px; }
+      .hero-metrics { margin: 0 auto 22px; }
       .hero-actions, .hero-checks { justify-content: center; }
       .feature-grid, .video-grid { grid-template-columns: 1fr; }
 
@@ -967,6 +1070,9 @@
       .brand-name { font-size: 15px; }
       .nav-challenge-mobile { padding: 6px 8px; font-size: 12px; }
       .nav-cta { padding: 7px 10px; font-size: 12px; }
+      .hero-metrics { gap: 8px; }
+      .metric-card { padding: 10px 11px; }
+      .metric-value { font-size: 14px; }
     }
   </style>
 </head>
@@ -976,8 +1082,9 @@
   <header class="nav">
     <div class="nav-inner">
       <a class="brand" href="#">
+        <!-- 404 방지: 정상 경로 직접 연결 (6.4MB 원본 PNG는 추후 20~40KB WebP 변환 교체 권장) -->
         <img
-          src="코드/마커이미지/여기로.png"
+          src="마커이미지/여기로.png"
           alt="여기로 로고"
           data-idx="0"
           onerror="fallbackLogo(this)"
@@ -989,12 +1096,12 @@
         <a href="#peace-challenge">평화 잇기 챌린지</a>
         <a href="#wannapeace">워너피스 활동</a>
         <a href="#videos">현장 영상</a>
-        <a href="#eras">시대별 기록</a>
+        <a href="#eras">코스 현황</a>
         <a href="#faq">FAQ</a>
       </nav>
       <div class="nav-actions">
         <a class="nav-challenge-mobile" href="#peace-challenge">👣 평화 잇기</a>
-        <a class="nav-cta" href="map.html">지도 바로 열기</a>
+        <a class="nav-cta" href="map.html">챌린지 시작하기</a>
       </div>
     </div>
     <!-- 읽기 진행 막대 (PC · 모바일 공통) -->
@@ -1006,77 +1113,97 @@
   <!-- 히어로 섹션 -->
   <section class="hero">
     <div>
-      <div class="hero-badge">한국현대사 평화·역사 현장 지도</div>
+      <div class="hero-badge">한국현대사 평화 잇기 챌린지</div>
       <h1>잊지 말아야 할 기억,<br />발걸음이 닿는 <span>여기로</span>.</h1>
       <p class="hero-desc scroll-fill-text">
         &lt;여&gt;기 한국현대사의 아픈 &lt;기&gt;억이 있는 길(路).<br />
-        전국 곳곳에 남아있는 역사의 현장과 평화의 기록을 지도에서 한눈에 보고, 영상과 길찾기로 직접 걸어보세요.
+        일상 속 걷기와 러닝 기록을 쌓아 전국의 평화·역사 현장을 실제 도로 경로로 이어 걷고 가상 도장을 모아보세요.
       </p>
+
+      <!-- 3초 이해 핵심 숫자 카드 -->
+      <div class="hero-metrics">
+        <div class="metric-card">
+          <div class="metric-label">평화의 소녀상 코스</div>
+          <div class="metric-value">160곳 <span>· 약 4,366km</span></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">한국전쟁 추모 현장</div>
+          <div class="metric-value">609곳 <span>· 전국 연결</span></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">DMZ 평화의 길</div>
+          <div class="metric-value">34개 코스 <span>· 약 493.7km</span></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">이용 조건</div>
+          <div class="metric-value">완전 무료 <span>· 로그인 없음</span></div>
+        </div>
+      </div>
+
       <div class="hero-actions">
-        <a class="btn-primary" href="map.html">🗺️ 지도 바로 열기</a>
+        <a class="btn-primary" href="map.html">👣 평화 잇기 챌린지 시작하기</a>
         <button class="btn-secondary" onclick="openModal('installModal')">📱 스마트폰 앱처럼 설치</button>
       </div>
       <p class="hero-mode-hint">
-        💡 지도 안에서 일반 지도 보기와 '평화 잇기 챌린지'를 자유롭게 선택할 수 있습니다.
+        💡 별도 가입 없이 출발 기준점만 정하면 바로 실제 도로 경로로 걷기를 시작할 수 있습니다.
       </p>
       <div class="hero-checks">
         <span><i>✓</i> 완전 무료 이용</span>
-        <span><i>✓</i> 회원가입 없이 바로 시작</span>
+        <span><i>✓</i> 로그인 없이 바로 시작</span>
         <span><i>✓</i> PC · 스마트폰 모두 지원</span>
-        <span><i>✓</i> 시민 현장 제보 참여</span>
+        <span><i>✓</i> JSON 기록 백업·복원</span>
       </div>
     </div>
 
     <!-- 스마트폰 미리보기 -->
     <div class="phone-stage">
-      <div class="float-tag tag-top">📍 전국 평화·역사 현장 수록</div>
+      <div class="float-tag tag-top">📍 소녀상 160 · 한국전쟁 609 · DMZ 34코스</div>
       <div class="phone-frame">
         <div class="phone-screen">
           <div class="mock-header">
-            <span class="mock-title">여기로 지도</span>
-            <span class="mock-pill">+ 현장 제보하기</span>
+            <span class="mock-title">여기로 평화 잇기</span>
+            <span class="mock-pill">👣 챌린지</span>
           </div>
           <div class="mock-map">
             <div class="mock-grid"></div>
-            <div class="mock-pin pin-1">42</div>
-            <div class="mock-pin pin-2">15</div>
-            <div class="mock-pin pin-3">28</div>
-            <div class="mock-pin pin-4">19</div>
+            <div class="mock-pin pin-1">609</div>
+            <div class="mock-pin pin-2">34</div>
+            <div class="mock-pin pin-3">160</div>
             <div class="mock-card">
-              <span class="mock-card-badge">한국전쟁</span>
-              <div class="mock-card-title">강화지역 민간인 희생자 추모비</div>
-              <div class="mock-card-sub">현장 설명 · 유튜브 기록 · 카카오/네이버 길찾기</div>
-              <a class="mock-card-btn" href="map.html">실제 지도에서 보기 →</a>
+              <span class="mock-card-badge">실제 도로 경로</span>
+              <div class="mock-card-title">평화 잇기 챌린지</div>
+              <div class="mock-card-sub">출발 기준점 · 걸음/러닝 기록 · 도장첩 · 이월 거리</div>
+              <a class="mock-card-btn" href="map.html">지금 바로 걷기 시작 →</a>
             </div>
           </div>
         </div>
       </div>
-      <div class="float-tag tag-bottom">🎬 현장 사진·유튜브 영상 연결</div>
+      <div class="float-tag tag-bottom">🏅 목표 기간 완주 시 가상 도장 획득</div>
     </div>
   </section>
 
   <!-- 주요 기능 섹션 -->
   <section class="section" id="features">
     <div class="section-label">이런 점이 달라요</div>
-    <h2 class="section-title">역사의 현장을 가장 쉽고 정확하게</h2>
+    <h2 class="section-title">일상의 발걸음으로 역사의 현장을 잇는 방법</h2>
     <p class="section-sub">
-      청년 동아리 <strong>&lt;워너피스&gt;</strong>가 전국 민간인 학살 희생지에 직접 세운 안내 팻말 위치까지 한눈에 확인할 수 있어요.
+      청년 동아리 <strong>&lt;워너피스&gt;</strong>가 정리한 전국의 평화·역사 현장을 내 출발 기준점에서 실제 도로를 따라 이어 걸을 수 있어요.
     </p>
     <div class="feature-grid">
       <div class="feature-card">
         <div class="feature-icon">🧭</div>
-        <h3>시대별·팻말별 맞춤 탐색</h3>
-        <p>일제강점기, 한국전쟁, 민주화운동, 평화의 소녀상과 워너피스가 직접 팻말을 세운 현장까지 원하는 조건만 골라 찾아볼 수 있어요.</p>
+        <h3>출발 기준점 &amp; 실제 도로 경로</h3>
+        <p>현재 GPS, 주소 검색, 지도 클릭으로 내 출발 기준점을 정하면 평화의 소녀상 160곳, 한국전쟁 추모 현장 609곳, DMZ 평화의 길 34개 코스(약 493.7km)가 실제 도로 경로로 연결됩니다.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">🎬</div>
-        <h3>현장 영상·사진과 원클릭 길찾기</h3>
-        <p>각 장소의 사건 개요와 현장 사진, 유튜브 기록 영상을 바로 확인하고 카카오맵·네이버지도·구글지도로 곧장 길찾기를 시작하세요.</p>
+        <div class="feature-icon">👣</div>
+        <h3>걸음·러닝 기록 &amp; 이월 거리</h3>
+        <p>오늘 걸은 걸음 수(보폭 70cm 자동 환산)나 뛴 거리(km)를 입력하면 내 아바타가 도로 위를 이동합니다. 목표 거리를 넘겨도 초과 거리는 다음 구간으로 자동 이월됩니다.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">🤝</div>
-        <h3>시민이 함께 채워가는 지도</h3>
-        <p>아직 기록되지 않은 지역의 아픈 기억이나 추모 현장을 알고 계신가요? 누구나 클릭 한 번으로 현장을 제보해 함께 만들 수 있어요.</p>
+        <div class="feature-icon">🏅</div>
+        <h3>도장첩 &amp; JSON 기록 백업</h3>
+        <p>목적지 도착 시 가상 도장과 현장 해설이 도장첩에 쌓입니다. 로그인 없이도 JSON 백업·불러오기로 내 기록을 안전하게 보관할 수 있습니다. (현장 제보·길찾기 연동은 추후 업데이트 예정)</p>
       </div>
     </div>
   </section>
@@ -1084,40 +1211,40 @@
   <!-- NEW! 평화 잇기 챌린지 안내 섹션 -->
   <section class="section" id="peace-challenge" style="padding-top: 16px;">
     <div class="challenge-guide-wrap">
-      <span class="challenge-new-badge">NEW! 평화 잇기 챌린지 안내</span>
+      <span class="challenge-new-badge">평화 잇기 챌린지 이용 안내</span>
       <h2 class="section-title">매일의 발걸음으로 전국의 평화 현장을 하나로 이어보세요</h2>
       <p class="section-sub" style="margin-bottom: 0;">
-        현장에 직접 가지 않아도 일상 속 걷기·러닝 기록만으로 전국 평화의 현장을 잇고, 가상 스탬프와 랭킹전에 도전할 수 있어요.
+        현장에 직접 가지 않아도 일상 속 걷기·러닝 기록만으로 전국 평화의 현장을 잇고 가상 도장을 모을 수 있어요.
       </p>
 
       <div class="challenge-step-grid">
         <div class="challenge-step-card">
           <span class="step-chip">STEP 1</span>
-          <h3>지도에서 챌린지 켜기</h3>
-          <p><strong>[지도 바로 열기]</strong>로 들어간 뒤, 지도 상단의 <strong>[👣 평화 잇기 챌린지]</strong> 버튼을 눌러 시작하세요. (로그인·비밀번호 없이 누구나 무료)</p>
+          <h3>출발 기준점 정하기</h3>
+          <p><strong>[챌린지 시작하기]</strong>로 들어간 뒤, 현재 GPS·주소 검색·지도 클릭으로 내 출발 기준점을 설정하세요. (로그인·비밀번호 없이 누구나 무료)</p>
         </div>
 
         <div class="challenge-step-card">
           <span class="step-chip">STEP 2</span>
           <h3>코스 &amp; 목표 기간 정하기</h3>
-          <p>평화의 소녀상, 한국전쟁 추모지, DMZ 평화의 길 510km 중 원하는 코스를 고르고, 다음 목적지까지 완주할 기간(1일~100일)을 직접 설정하세요.</p>
+          <p>평화의 소녀상(160곳), 한국전쟁 추모 현장(609곳), DMZ 평화의 길 <strong>약 493.7km (34개 코스)</strong> 중 코스를 고르고 목표 기간(1일~100일)을 설정하세요.</p>
         </div>
 
         <div class="challenge-step-card">
           <span class="step-chip">STEP 3</span>
           <h3>발걸음으로 현장 잇기</h3>
-          <p>오늘 걸은 걸음 수(🚶)나 뛴 거리(🏃 km)를 입력하면 실제 도로를 따라 내 발자국이 전국의 현장을 하나로 연결합니다.</p>
+          <p>오늘 걸은 걸음 수(🚶)나 뛴 거리(🏃 km)를 입력하면 실제 도로를 따라 내 발자국이 이어지며, 남은 거리는 다음 목적지로 자동 이월됩니다.</p>
         </div>
 
         <div class="challenge-step-card">
           <span class="step-chip">STEP 4</span>
-          <h3>가상 스탬프 &amp; 랭킹전</h3>
-          <p>목표 거리에 도달하면 현장에 가지 않아도 가상 스탬프 획득! 기간 내 완주 시 특별 금색 도장 지급 &amp; 이번 주 거리왕·도장왕·누적 도장왕 랭킹에 도전해 보세요.</p>
+          <h3>가상 도장첩 &amp; 기록 백업</h3>
+          <p>목표 거리에 도달하면 가상 도장(기간 내 완주 시 금색 특별 도장)을 획득합니다. <strong>랭킹 준비 중(시범 운영·데모) — 지금은 내 기록과 경쟁</strong>하며 JSON 백업으로 기록을 보관하세요.</p>
         </div>
       </div>
 
       <div class="challenge-cta-row">
-        <a class="btn-challenge-cta" href="map.html">🗺️ 지도 열고 평화 잇기 시작하기</a>
+        <a class="btn-challenge-cta" href="map.html">👣 평화 잇기 챌린지 시작하기</a>
       </div>
     </div>
   </section>
@@ -1132,7 +1259,7 @@
           청년 동아리 <strong>&lt;워너피스&gt;</strong>는 한국전쟁 중 민간인 학살 희생지와 추모비가 사람들의 기억에서 잊히지 않도록 강화도, 용인, 여주 등 현장을 직접 찾아다니며 안내 팻말을 세우고 있습니다.
         </p>
         <p class="scroll-fill-text">
-          직접 세운 팻말과 추모비를 많은 분께 알리고자 기존 지도 앱에 등록을 요청했지만 받아들여지지 않아, 아픈 역사의 현장을 누구나 찾을 수 있도록 직접 <strong>&lt;여기로&gt;</strong> 지도를 만들게 되었습니다.
+          직접 세운 팻말과 추모비를 많은 분께 알리고자 기존 지도 앱에 등록을 요청했지만 받아들여지지 않아, 아픈 역사의 현장을 누구나 찾을 수 있도록 직접 <strong>&lt;여기로&gt;</strong>를 만들게 되었습니다.
         </p>
         <p class="scroll-fill-text" style="margin-bottom: 0;">
           앞으로도 &lt;워너피스&gt;는 <strong>매년 전국 곳곳을 찾아다니며 안내 팻말을 계속 세우고 기록해 나가겠습니다.</strong>
@@ -1145,7 +1272,7 @@
         </div>
       </div>
 
-      <!-- 구글 시트 연동 동그란 활동 사진 + 응원 준비중 버튼 -->
+      <!-- 구글 시트 연동 동그란 활동 사진 + 운영비 응원하기(준비중) 버튼 -->
       <div class="story-visual">
         <div class="photo-circles" id="activityPhotosContainer">
           <div class="photo-placeholder">
@@ -1154,7 +1281,7 @@
           </div>
         </div>
         <button class="support-btn" onclick="openModal('supportModal')">
-          ❤️ 팻말 설치 활동 응원·후원 (준비중)
+          ☕ 운영비 응원하기 (준비중)
         </button>
       </div>
     </div>
@@ -1170,32 +1297,44 @@
     <div class="video-grid" id="videoGrid"></div>
   </section>
 
-  <!-- 시대별 기록 안내 -->
+  <!-- 코스 현황 안내 -->
   <section class="section" id="eras">
     <div class="era-box">
       <div>
-        <div class="section-label">기록의 범위</div>
-        <h2 class="section-title" style="margin-bottom: 14px;">우리가 기억해야 할<br />네 갈래의 길</h2>
+        <div class="section-label">코스 현황</div>
+        <h2 class="section-title" style="margin-bottom: 14px;">우리가 이어 걷는<br />평화·역사의 길</h2>
         <p style="color: var(--text-sub); font-size: 15px;">
-          지역마다 흩어져 잊혀 가던 기억의 장소들을 하나의 지도 위에 차곡차곡 모으고 있습니다.
+          현재 3개 코스가 개통되어 있으며, <strong>일제강점기·민주화운동: 준비중</strong>으로 현장 자료를 모아 순차 개통할 예정입니다.
         </p>
       </div>
       <div class="era-list">
         <div class="era-item">
-          <strong><i class="era-dot" style="background:#b45309;"></i>일제강점기</strong>
-          <span>독립운동 사적지 및 강제동원·수난의 현장</span>
+          <div class="era-item-head">
+            <strong><i class="era-dot" style="background:#7c3aed;"></i>평화의 소녀상</strong>
+            <span class="status-pill live">160곳 운영 중</span>
+          </div>
+          <span>전국 곳곳에 세워진 평화와 인권의 상징 (약 4,366km)</span>
         </div>
         <div class="era-item">
-          <strong><i class="era-dot" style="background:#dc2626;"></i>한국전쟁</strong>
+          <div class="era-item-head">
+            <strong><i class="era-dot" style="background:#dc2626;"></i>한국전쟁</strong>
+            <span class="status-pill live">609곳 운영 중</span>
+          </div>
           <span>민간인 희생지, 위령비, 팻말 설치 추모 현장</span>
         </div>
         <div class="era-item">
-          <strong><i class="era-dot" style="background:#2563eb;"></i>민주화운동</strong>
-          <span>민주주의를 지켜낸 항쟁과 기억의 공간</span>
+          <div class="era-item-head">
+            <strong><i class="era-dot" style="background:#0f766e;"></i>DMZ 평화의 길</strong>
+            <span class="status-pill live">34개 코스 운영 중</span>
+          </div>
+          <span>서쪽(강화) · 동쪽(고성) 출발 선택 가능 · 약 493.7km</span>
         </div>
         <div class="era-item">
-          <strong><i class="era-dot" style="background:#7c3aed;"></i>평화의 소녀상</strong>
-          <span>전국 곳곳에 세워진 평화와 인권의 상징</span>
+          <div class="era-item-head">
+            <strong><i class="era-dot" style="background:#b45309;"></i>일제강점기 · 민주화운동</strong>
+            <span class="status-pill soon">준비중</span>
+          </div>
+          <span>일제강점기·민주화운동: 준비중 (현장 추가 시 자동 개통 예정)</span>
         </div>
       </div>
     </div>
@@ -1207,16 +1346,16 @@
     <h2 class="section-title">자주 묻는 질문</h2>
     <div class="faq-list">
       <div class="faq-item">
-        <div class="faq-q">Q. 앱을 따로 설치하지 않아도 쓸 수 있나요?</div>
-        <div class="faq-a">네, 회원가입이나 별도 설치 없이 [지도 바로 열기] 버튼만 누르면 PC와 스마트폰 어디서나 바로 이용하실 수 있습니다.</div>
+        <div class="faq-q">Q. 앱을 따로 설치하거나 회원가입을 해야 하나요?</div>
+        <div class="faq-a">아니요. 회원가입이나 별도 설치 없이 [평화 잇기 챌린지 시작하기] 버튼만 누르면 PC와 스마트폰 어디서나 무료로 바로 시작할 수 있습니다. 기록은 브라우저에 자동 저장되며, JSON 백업/불러오기로 다른 기기에도 옮길 수 있습니다.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-q">Q. 워너피스가 세운 안내 팻말 위치만 따로 볼 수 있나요?</div>
-        <div class="faq-a">네, 지도에 들어가신 뒤 목록 필터에서 ‘팻말 설치 완료’ 항목을 확인하시면 강화·용인·여주를 비롯해 워너피스가 직접 팻말을 세운 현장을 쉽게 찾아보실 수 있습니다.</div>
+        <div class="faq-q">Q. 랭킹전은 다른 사람들과 실시간으로 경쟁하는 건가요?</div>
+        <div class="faq-a">현재는 <strong>랭킹 준비 중(시범 운영·데모) — 지금은 내 기록과 경쟁</strong>하는 방식으로 운영되고 있습니다. 추후 정식 랭킹 서버 연동이 업데이트될 예정입니다.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-q">Q. 알고 있는 역사 현장을 제보하고 싶어요.</div>
-        <div class="faq-a">지도 화면 오른쪽 위 [+ 현장 제보하기] 버튼을 눌러 장소명과 위치, 간단한 설명을 남겨주시면 검토 후 지도에 반영됩니다.</div>
+        <div class="faq-q">Q. 일반 지도 탐색이나 현장 제보, 길찾기 기능은 어디에 있나요?</div>
+        <div class="faq-a">현재 배포 버전은 ‘평화 잇기 챌린지’ 기능에 집중되어 있으며, 일반 지도 탐색·팻말 필터·현장 제보·외부 지도 길찾기 연동은 <strong>추후 업데이트 예정</strong>입니다.</div>
       </div>
     </div>
   </section>
@@ -1224,15 +1363,15 @@
   <!-- 하단 배너 -->
   <section class="section" style="padding-top: 10px;">
     <div class="bottom-cta">
-      <h2>지금 바로 기억의 길을 열어보세요</h2>
-      <p>가까운 우리 동네의 역사 현장부터 워너피스가 세운 팻말까지 한눈에 볼 수 있습니다.</p>
-      <a class="btn-white" href="map.html">🗺️ 여기로 지도 시작하기</a>
+      <h2>지금 바로 기억의 길을 이어 걸어보세요</h2>
+      <p>평화의 소녀상 160곳, 한국전쟁 추모 현장 609곳, DMZ 평화의 길 약 493.7km (34개 코스)가 기다리고 있습니다.</p>
+      <a class="btn-white" href="map.html">👣 평화 잇기 챌린지 시작하기</a>
     </div>
   </section>
 
   <footer>
     <strong>여기로</strong> · &lt;여&gt;기 한국현대사의 아픈 &lt;기&gt;억이 있는 길(路)<br />
-    <span style="font-size: 12.5px;">청년 동아리 &lt;워너피스&gt; 평화·역사 현장 기록 프로젝트</span>
+    <span style="font-size: 12.5px;">청년 동아리 &lt;워너피스&gt; 평화·역사 현장 기록 프로젝트 · 운영비 응원하기(준비중)</span>
   </footer>
 
   <!-- 스마트폰 앱처럼 설치 안내 모달 -->
@@ -1244,26 +1383,26 @@
       </div>
       <div class="guide-box">
         <strong>안드로이드 (갤럭시 · 크롬/삼성인터넷)</strong>
-        <p>1. 먼저 [지도 바로 열기]로 지도에 들어갑니다.<br />2. 화면 오른쪽 위 <strong>점 3개(⋮)</strong> 또는 <strong>메뉴(≡)</strong>를 누릅니다.<br />3. <strong>[홈 화면에 추가]</strong>를 선택하면 바탕화면에 앱 아이콘이 생깁니다.</p>
+        <p>1. 먼저 [평화 잇기 챌린지 시작하기]로 화면에 들어갑니다.<br />2. 화면 오른쪽 위 <strong>점 3개(⋮)</strong> 또는 <strong>메뉴(≡)</strong>를 누릅니다.<br />3. <strong>[홈 화면에 추가]</strong>를 선택하면 바탕화면에 앱 아이콘이 생깁니다.</p>
       </div>
       <div class="guide-box">
         <strong>아이폰 (Safari 브라우저)</strong>
-        <p>1. Safari에서 [지도 바로 열기]로 지도에 들어갑니다.<br />2. 화면 맨 아래 가운데 <strong>공유 버튼(□↑)</strong>을 누릅니다.<br />3. 아래로 내려 <strong>[홈 화면에 추가]</strong>를 누르면 앱처럼 바로 열 수 있습니다.</p>
+        <p>1. Safari에서 [평화 잇기 챌린지 시작하기]로 화면에 들어갑니다.<br />2. 화면 맨 아래 가운데 <strong>공유 버튼(□↑)</strong>을 누릅니다.<br />3. 아래로 내려 <strong>[홈 화면에 추가]</strong>를 누르면 앱처럼 바로 열 수 있습니다.</p>
       </div>
-      <a class="btn-primary" href="map.html" style="width:100%; padding:13px;">지도 열어서 바로 추가하기</a>
+      <a class="btn-primary" href="map.html" style="width:100%; padding:13px;">챌린지 열어서 바로 추가하기</a>
     </div>
   </div>
 
-  <!-- 응원·후원 준비중 안내 모달 -->
+  <!-- 운영비 응원하기 준비중 안내 모달 -->
   <div class="modal-bg" id="supportModal" onclick="if(event.target===this) closeModal('supportModal')">
     <div class="modal-card">
       <div class="modal-top">
-        <h3>❤️ 팻말 설치 활동 응원·후원 안내</h3>
+        <h3>☕ 운영비 응원하기 (준비중)</h3>
         <button class="modal-close" onclick="closeModal('supportModal')">✕</button>
       </div>
       <div class="guide-box" style="margin-bottom: 16px;">
-        <strong>함께해 주실 준비를 하고 있습니다</strong>
-        <p>청년 동아리 &lt;워너피스&gt;는 매년 전국의 한국전쟁 민간인 희생지와 역사의 현장에 안내 팻말을 세우는 활동을 이어갈 예정입니다. 응원 및 후원 기능은 곧 오픈할 예정이니 많은 관심 부탁드립니다.</p>
+        <strong>여기로 운영비 응원 안내</strong>
+        <p>여기로는 무료예요. 운영비 응원하기(커피 한 잔: 1,000·2,000·5,000원)는 준비 중이며 순수 선택 사항입니다. 세액공제 등 세제 혜택이 없고 디지털 특전이나 보상도 없습니다. 앱 출시 시 Google Play 인앱결제, 웹은 사업용 계좌 안내(예금주: 평화교육연구소 윤슬)로 운영됩니다.</p>
       </div>
       <button class="btn-primary" style="width:100%; padding:13px; border:none; cursor:pointer;" onclick="closeModal('supportModal')">확인</button>
     </div>
@@ -1293,7 +1432,7 @@
       }
     ];
 
-    const LOGO_PATHS = ['코드/마커이미지/여기로.png', '마커이미지/여기로.png', '여기로.png'];
+    const LOGO_PATHS = ['마커이미지/여기로.png', '여기로.png'];
     function fallbackLogo(img) {
       const next = Number(img.dataset.idx || 0) + 1;
       if (next < LOGO_PATHS.length) {
@@ -1453,9 +1592,7 @@
       }
     }
 
-    // =========================================================
     // 가벼운 스크롤 효과 (읽기 진행 막대 + 글자 채우기)
-    // =========================================================
     (function initScrollEffects() {
       const progressBar = document.getElementById('readProgressBar');
       const fillEls = Array.from(document.querySelectorAll('.scroll-fill-text'));
@@ -1476,7 +1613,6 @@
 
         fillEls.forEach(el => {
           const rect = el.getBoundingClientRect();
-          // 요소 상단이 화면 하단(90%)에서 중앙(42%)으로 올라오는 동안 0% -> 100% 채우기
           const raw = (startLine - rect.top) / (startLine - endLine);
           const clamped = Math.min(1, Math.max(0, raw));
           el.style.setProperty('--fill-pct', `${(clamped * 100).toFixed(1)}%`);

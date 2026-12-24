@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://peace-korea.github.io/peace-map/sitemap.xml

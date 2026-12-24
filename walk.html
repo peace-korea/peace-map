@@ -28,8 +28,6 @@
       --accent-hover: #115e59;
       --accent-soft: #ecfdf5;
       --accent-border: #a7f3d0;
-      --trail-done: #e11d48;
-      --trail-remain: #7c3aed;
       --gold: #d97706;
       --gold-bg: #fef3c7;
       --gold-border: #fde68a;
@@ -42,8 +40,7 @@
     html, body {
       height: 100%; width: 100%; overflow: hidden;
       font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", sans-serif;
-      color: var(--text-main); background: #eef2f6;
-      word-break: keep-all;
+      color: var(--text-main); background: #eef2f6; word-break: keep-all;
     }
 
     /* 상단 헤더 & 모드 전환 탭 */
@@ -69,14 +66,10 @@
     .mode-tab {
       text-decoration: none; font-size: 12.5px; font-weight: 800;
       padding: 6px 11px; border-radius: 8px; color: var(--text-sub);
-      display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
-      transition: all 0.15s;
+      display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; transition: all 0.15s;
     }
     .mode-tab:hover { color: var(--text-main); }
-    .mode-tab.active {
-      background: var(--accent); color: #fff;
-      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.25);
-    }
+    .mode-tab.active { background: var(--accent); color: #fff; box-shadow: 0 2px 6px rgba(15, 118, 110, 0.25); }
     .home-link {
       text-decoration: none; height: 34px; padding: 0 10px; border-radius: 9px;
       border: 1px solid var(--border); background: #fff; color: var(--text-sub);
@@ -108,9 +101,7 @@
     .icon-btn:hover { background: var(--bg-subtle); }
 
     /* 지도 */
-    #map {
-      position: fixed; top: 58px; left: 0; right: 0; bottom: 0; z-index: 1;
-    }
+    #map { position: fixed; top: 58px; left: 0; right: 0; bottom: 0; z-index: 1; }
 
     /* 좌측 챌린지 사이드 패널 */
     .side-panel {
@@ -122,7 +113,6 @@
     }
     .side-panel.closed { transform: translateX(-103%); }
 
-    /* 패널 내부 4개 탭 */
     .panel-tabs {
       display: grid; grid-template-columns: repeat(4, 1fr);
       border-bottom: 1px solid var(--border); background: #fff; padding: 6px 8px 0; gap: 4px;
@@ -130,8 +120,7 @@
     .p-tab {
       border: none; background: transparent; padding: 10px 4px 11px;
       font-size: 12.5px; font-weight: 800; color: var(--text-sub);
-      cursor: pointer; border-bottom: 2.5px solid transparent; transition: all 0.15s;
-      white-space: nowrap;
+      cursor: pointer; border-bottom: 2.5px solid transparent; transition: all 0.15s; white-space: nowrap;
     }
     .p-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
 
@@ -145,9 +134,7 @@
       background: #fff; border: 1px solid var(--border); border-radius: 16px;
       padding: 14px; box-shadow: var(--shadow-sm);
     }
-    .card-title-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px;
-    }
+    .card-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
     .card-title { font-size: 14px; font-weight: 800; color: var(--text-main); }
     .mini-badge {
       font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
@@ -170,7 +157,7 @@
       padding: 4px 10px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
     }
 
-    /* 최상단 출발 기준점 설정 카드 */
+    /* 출발 기준점 설정 카드 */
     .origin-card {
       background: #fff; border: 1.5px solid var(--accent-border); border-radius: 16px;
       padding: 13px 14px; box-shadow: var(--shadow-sm);
@@ -193,6 +180,24 @@
     .btn-outline-sm:hover { background: var(--bg-subtle); }
     .btn-outline-sm.picking { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
 
+    /* 전국 완주 총 거리 계산 카드 / DMZ 방향 토글 카드 */
+    .course-summary-card {
+      background: linear-gradient(135deg, #f0f9ff 0%, #ecfdf5 100%);
+      border: 1px solid #bae6fd; border-radius: 14px; padding: 12px 13px; box-shadow: var(--shadow-sm);
+    }
+    .course-summary-main { font-size: 13px; font-weight: 900; color: #0c4a6e; line-height: 1.45; margin-bottom: 4px; }
+    .course-summary-sub { font-size: 11.8px; font-weight: 700; color: #0f766e; line-height: 1.45; }
+    .dmz-dir-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 9px; }
+    .dmz-dir-btn {
+      border: 1.5px solid #cbd5e1; background: #fff; color: var(--text-sub);
+      border-radius: 10px; padding: 8px 6px; font-size: 11.5px; font-weight: 800;
+      cursor: pointer; transition: all 0.15s; text-align: center;
+    }
+    .dmz-dir-btn.active {
+      border-color: var(--accent); background: var(--accent); color: #fff;
+      box-shadow: 0 3px 8px rgba(15, 118, 110, 0.22);
+    }
+
     /* 요약 통계 3칸 */
     .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .stat-box {
@@ -210,27 +215,15 @@
       color: #fff; border-radius: 18px; padding: 15px; box-shadow: 0 10px 22px rgba(15, 118, 110, 0.22);
     }
     .quest-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 8px; }
-    .quest-course-pill {
-      font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.18); color: #fff;
-    }
-    .quest-dday {
-      font-size: 11.5px; font-weight: 900; padding: 3px 9px; border-radius: 999px;
-      background: #fef08a; color: #0f172a;
-    }
+    .quest-course-pill { font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,0.18); color: #fff; }
+    .quest-dday { font-size: 11.5px; font-weight: 900; padding: 3px 9px; border-radius: 999px; background: #fef08a; color: #0f172a; }
     .quest-dday.overdue { background: #fecaca; color: #991b1b; }
     .quest-route { font-size: 11.5px; opacity: 0.9; margin-bottom: 3px; }
     .quest-dest { font-size: 16.5px; font-weight: 900; line-height: 1.3; margin-bottom: 10px; }
-    .progress-track {
-      width: 100%; height: 10px; background: rgba(255, 255, 255, 0.24);
-      border-radius: 999px; overflow: hidden; margin-bottom: 7px;
-    }
+    .progress-track { width: 100%; height: 10px; background: rgba(255,255,255,0.24); border-radius: 999px; overflow: hidden; margin-bottom: 7px; }
     .progress-fill { height: 100%; background: #fef08a; border-radius: 999px; transition: width 0.35s ease; }
     .progress-meta { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; opacity: 0.95; }
-    .quest-daily-tip {
-      margin-top: 9px; padding: 8px 10px; border-radius: 10px;
-      background: rgba(255, 255, 255, 0.14); font-size: 12px; line-height: 1.45;
-    }
+    .quest-daily-tip { margin-top: 9px; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,0.14); font-size: 12px; line-height: 1.45; }
     .quest-change-btn {
       margin-top: 9px; width: 100%; padding: 8px; border-radius: 10px;
       border: 1px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.12);
@@ -239,81 +232,40 @@
     .quest-change-btn:hover { background: rgba(255,255,255,0.22); }
 
     /* 운동 입력 폼 */
-    .input-mode-tabs {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px;
-      background: #f1f5f9; padding: 4px; border-radius: 11px;
-    }
-    .im-tab {
-      border: none; background: transparent; padding: 8px; border-radius: 8px;
-      font-size: 13px; font-weight: 800; color: var(--text-sub); cursor: pointer;
-    }
+    .input-mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; background: #f1f5f9; padding: 4px; border-radius: 11px; }
+    .im-tab { border: none; background: transparent; padding: 8px; border-radius: 8px; font-size: 13px; font-weight: 800; color: var(--text-sub); cursor: pointer; }
     .im-tab.active { background: #fff; color: var(--text-main); box-shadow: 0 2px 6px rgba(15,23,42,0.08); }
-
     .input-row { display: flex; gap: 8px; align-items: stretch; }
-    .num-input {
-      flex: 1; padding: 11px 12px; border-radius: 11px; border: 1.5px solid var(--border);
-      font-size: 15px; font-weight: 800; outline: none; min-width: 0;
-    }
+    .num-input { flex: 1; padding: 11px 12px; border-radius: 11px; border: 1.5px solid var(--border); font-size: 15px; font-weight: 800; outline: none; min-width: 0; }
     .num-input:focus { border-color: var(--accent); }
-    .btn-submit {
-      padding: 0 18px; border-radius: 11px; border: none; background: var(--primary);
-      color: #fff; font-size: 13.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
-    }
+    .btn-submit { padding: 0 18px; border-radius: 11px; border: none; background: var(--primary); color: #fff; font-size: 13.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
     .btn-submit:hover { opacity: 0.92; }
-    .calc-preview {
-      margin-top: 8px; font-size: 12.5px; color: var(--accent); font-weight: 700;
-      display: flex; justify-content: space-between; align-items: center;
-    }
+    .calc-preview { margin-top: 8px; font-size: 12.5px; color: var(--accent); font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
     .quick-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
-    .q-chip {
-      border: 1px solid var(--border); background: #fff; border-radius: 999px;
-      padding: 4px 10px; font-size: 11.5px; font-weight: 700; color: var(--text-sub); cursor: pointer;
-    }
+    .q-chip { border: 1px solid var(--border); background: #fff; border-radius: 999px; padding: 4px 10px; font-size: 11.5px; font-weight: 700; color: var(--text-sub); cursor: pointer; }
     .q-chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 
-    /* 다음 목적지 & 기간 드롭다운 선택 */
-    .dest-search {
-      width: 100%; padding: 8px 11px; border-radius: 9px; border: 1px solid var(--border);
-      background: var(--bg-page); font-size: 12.5px; margin-bottom: 8px; outline: none;
-    }
+    /* 다음 목적지 & 기간 선택 */
+    .dest-search { width: 100%; padding: 8px 11px; border-radius: 9px; border: 1px solid var(--border); background: var(--bg-page); font-size: 12.5px; margin-bottom: 8px; outline: none; }
     .dest-list { display: flex; flex-direction: column; gap: 7px; max-height: 200px; overflow-y: auto; margin-bottom: 10px; }
     .dest-item {
-      border: 1.5px solid var(--border); border-radius: 12px; padding: 9px 11px;
-      cursor: pointer; background: #fff; transition: all 0.15s;
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      border: 1.5px solid var(--border); border-radius: 12px; padding: 9px 11px; cursor: pointer; background: #fff;
+      transition: all 0.15s; display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
     .dest-item:hover { border-color: #94a3b8; }
     .dest-item.selected { border-color: var(--accent); background: var(--accent-soft); }
     .dest-name { font-size: 13px; font-weight: 800; color: var(--text-main); line-height: 1.3; }
     .dest-addr { font-size: 11px; color: var(--text-sub); margin-top: 2px; }
-    .dest-dist {
-      font-size: 12px; font-weight: 900; color: var(--accent);
-      background: #fff; border: 1px solid var(--accent-border);
-      padding: 4px 8px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
-    }
-
+    .dest-dist { font-size: 12px; font-weight: 900; color: var(--accent); background: #fff; border: 1px solid var(--accent-border); padding: 4px 8px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; }
     .period-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
     .period-label { font-size: 12px; font-weight: 800; color: var(--text-main); margin-bottom: 6px; display: block; }
-    .period-select {
-      width: 100%; padding: 9px 11px; border-radius: 9px; border: 1px solid #cbd5e1;
-      font-size: 13.5px; font-weight: 700; background: #fff; margin-bottom: 8px;
-    }
-    .daily-avg-box {
-      background: var(--gold-bg); border: 1px solid var(--gold-border);
-      color: #92400e; border-radius: 9px; padding: 8px 10px;
-      font-size: 12.5px; font-weight: 800; margin-bottom: 10px; line-height: 1.45;
-    }
-    .btn-accent-full {
-      width: 100%; padding: 11px; border-radius: 11px; border: none;
-      background: var(--accent); color: #fff; font-size: 13.5px; font-weight: 800; cursor: pointer;
-    }
+    .period-select { width: 100%; padding: 9px 11px; border-radius: 9px; border: 1px solid #cbd5e1; font-size: 13.5px; font-weight: 700; background: #fff; margin-bottom: 8px; }
+    .daily-avg-box { background: var(--gold-bg); border: 1px solid var(--gold-border); color: #92400e; border-radius: 9px; padding: 8px 10px; font-size: 12.5px; font-weight: 800; margin-bottom: 10px; line-height: 1.45; }
+    .btn-accent-full { width: 100%; padding: 11px; border-radius: 11px; border: none; background: var(--accent); color: #fff; font-size: 13.5px; font-weight: 800; cursor: pointer; }
     .btn-accent-full:hover { background: var(--accent-hover); }
 
     /* 코스 카드 5종 */
-    .course-card {
-      background: #fff; border: 1.5px solid var(--border); border-radius: 15px;
-      padding: 13px 14px; cursor: pointer; transition: all 0.15s;
-    }
+    .course-card { background: #fff; border: 1.5px solid var(--border); border-radius: 15px; padding: 13px 14px; cursor: pointer; transition: all 0.15s; }
     .course-card:hover:not(.locked) { border-color: var(--accent); }
     .course-card.active { border-color: var(--accent); background: var(--accent-soft); }
     .course-card.locked { opacity: 0.68; cursor: not-allowed; background: #f8fafc; }
@@ -323,52 +275,28 @@
 
     /* 도장첩 & 활동 기록 */
     .stamp-grid { display: flex; flex-direction: column; gap: 8px; }
-    .stamp-card {
-      border: 1px solid var(--border); border-radius: 13px; padding: 12px;
-      background: #fff; display: flex; gap: 10px; align-items: flex-start;
-    }
+    .stamp-card { border: 1px solid var(--border); border-radius: 13px; padding: 12px; background: #fff; display: flex; gap: 10px; align-items: flex-start; }
     .stamp-card.gold { border-color: var(--gold-border); background: #fffbeb; }
-    .stamp-icon {
-      width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center; font-size: 19px;
-      background: var(--accent-soft); border: 2px solid var(--accent-border);
-    }
+    .stamp-icon { width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 19px; background: var(--accent-soft); border: 2px solid var(--accent-border); }
     .stamp-card.gold .stamp-icon { background: var(--gold-bg); border-color: #f59e0b; }
     .stamp-info { min-width: 0; flex: 1; }
     .stamp-title { font-size: 13.5px; font-weight: 800; line-height: 1.3; }
     .stamp-meta { font-size: 11.5px; color: var(--text-sub); margin-top: 2px; }
     .stamp-note { font-size: 12px; color: #334155; margin-top: 5px; line-height: 1.45; }
-
     .log-list { display: flex; flex-direction: column; gap: 6px; }
-    .log-row {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 8px 10px; border-radius: 10px; background: var(--bg-page); border: 1px solid var(--border);
-      font-size: 12px;
-    }
+    .log-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; border-radius: 10px; background: var(--bg-page); border: 1px solid var(--border); font-size: 12px; }
     .log-left { display: flex; align-items: center; gap: 7px; font-weight: 700; }
     .log-right { color: var(--text-sub); font-size: 11.5px; text-align: right; }
 
     /* 랭킹 탭 */
-    .rank-subtabs {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
-      background: #f1f5f9; padding: 4px; border-radius: 11px; margin-bottom: 10px;
-    }
-    .r-tab {
-      border: none; background: transparent; padding: 7px 4px; border-radius: 8px;
-      font-size: 11.5px; font-weight: 800; color: var(--text-sub); cursor: pointer;
-    }
+    .rank-subtabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; background: #f1f5f9; padding: 4px; border-radius: 11px; margin-bottom: 10px; }
+    .r-tab { border: none; background: transparent; padding: 7px 4px; border-radius: 8px; font-size: 11.5px; font-weight: 800; color: var(--text-sub); cursor: pointer; }
     .r-tab.active { background: #fff; color: var(--text-main); box-shadow: 0 2px 5px rgba(15,23,42,0.08); }
     .rank-list { display: flex; flex-direction: column; gap: 7px; }
-    .rank-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: #fff;
-    }
+    .rank-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: #fff; }
     .rank-row.me { border: 2px solid var(--accent); background: var(--accent-soft); }
     .rank-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
-    .rank-num {
-      width: 26px; height: 26px; border-radius: 50%; background: #f1f5f9;
-      font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
+    .rank-num { width: 26px; height: 26px; border-radius: 50%; background: #f1f5f9; font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .rank-num.top1 { background: #fef08a; color: #854d0e; }
     .rank-num.top2 { background: #e2e8f0; color: #334155; }
     .rank-num.top3 { background: #fed7aa; color: #9a3412; }
@@ -376,92 +304,38 @@
     .rank-style { font-size: 11px; color: var(--text-sub); }
     .rank-score { font-size: 13.5px; font-weight: 900; color: var(--accent); white-space: nowrap; }
 
-    /* 지도 커스텀 마커 (DiceBear 아바타 + 선택한 배경색 & 테두리 링) */
-    .walk-avatar-marker {
-      width: 52px; height: 52px; border-radius: 50%; background: #ffffff;
-      border: 3px solid #ffffff;
-      display: flex; align-items: center; justify-content: center; overflow: hidden;
-    }
+    /* 지도 커스텀 마커 */
+    .walk-avatar-marker { width: 52px; height: 52px; border-radius: 50%; background: #ffffff; border: 3px solid #ffffff; display: flex; align-items: center; justify-content: center; overflow: hidden; }
     .walk-avatar-marker img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .walk-home-pin {
-      width: 32px; height: 32px; border-radius: 50%; background: #1e293b; color: #fff;
-      border: 2.5px solid #fff; box-shadow: 0 3px 9px rgba(0,0,0,0.32);
-      display: flex; align-items: center; justify-content: center; font-size: 15px;
-    }
-    .course-img-marker {
-      position: relative; width: 34px; height: 34px;
-      display: flex; align-items: center; justify-content: center;
-      transition: transform 0.16s ease;
-    }
+    .walk-home-pin { width: 32px; height: 32px; border-radius: 50%; background: #1e293b; color: #fff; border: 2.5px solid #fff; box-shadow: 0 3px 9px rgba(0,0,0,0.32); display: flex; align-items: center; justify-content: center; font-size: 15px; }
+    .course-img-marker { position: relative; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; transition: transform 0.16s ease; }
     .course-img-marker:hover { transform: scale(1.2); z-index: 900 !important; }
     .course-img-marker.is-target { width: 42px; height: 42px; }
-    .course-img-marker img {
-      width: 100%; height: 100%; object-fit: contain;
-      filter: drop-shadow(0 0 1.6px #ffffff) drop-shadow(0 2px 4px rgba(15, 23, 42, 0.38));
-      pointer-events: none;
-    }
+    .course-img-marker img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 1.6px #ffffff) drop-shadow(0 2px 4px rgba(15, 23, 42, 0.38)); pointer-events: none; }
     .course-img-marker img.bg-multiply-fallback { mix-blend-mode: multiply; }
-    .marker-done-badge {
-      position: absolute; top: -5px; right: -5px;
-      width: 19px; height: 19px; border-radius: 50%;
-      background: #ffffff; border: 1.5px solid #0f766e;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 11px; box-shadow: 0 2px 5px rgba(0,0,0,0.28);
-    }
+    .marker-done-badge { position: absolute; top: -5px; right: -5px; width: 19px; height: 19px; border-radius: 50%; background: #ffffff; border: 1.5px solid #0f766e; display: flex; align-items: center; justify-content: center; font-size: 11px; box-shadow: 0 2px 5px rgba(0,0,0,0.28); }
     .marker-done-badge.gold { border-color: #f59e0b; background: #fef3c7; }
-    .marker-target-ring {
-      position: absolute; inset: -4px; border-radius: 50%;
-      border: 2.5px dashed #7c3aed; pointer-events: none;
-    }
-    .walk-node-pin {
-      width: 16px; height: 16px; border-radius: 50%; background: #fff;
-      border: 3px solid #7c3aed; box-shadow: 0 2px 5px rgba(0,0,0,0.25);
-    }
-    .walk-flag-pin {
-      width: 32px; height: 32px; border-radius: 50%; background: #7c3aed; color: #fff;
-      border: 2.5px solid #fff; box-shadow: 0 4px 10px rgba(124, 58, 237, 0.38);
-      display: flex; align-items: center; justify-content: center; font-size: 15px;
-    }
+    .marker-target-ring { position: absolute; inset: -4px; border-radius: 50%; border: 2.5px dashed #7c3aed; pointer-events: none; }
+    .walk-node-pin { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 3px solid #7c3aed; box-shadow: 0 2px 5px rgba(0,0,0,0.25); }
+    .walk-flag-pin { width: 32px; height: 32px; border-radius: 50%; background: #7c3aed; color: #fff; border: 2.5px solid #fff; box-shadow: 0 4px 10px rgba(124, 58, 237, 0.38); display: flex; align-items: center; justify-content: center; font-size: 15px; }
 
     /* 지도 우측 하단 레이어 & 현재 위치 버튼 */
-    .map-controls-br {
-      position: fixed; right: 14px; bottom: 20px; z-index: 850;
-      display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
-    }
-    .layer-switcher {
-      background: #fff; padding: 4px; border-radius: 11px; border: 1px solid var(--border);
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12); display: flex; gap: 3px;
-    }
-    .layer-btn {
-      border: none; background: transparent; padding: 6px 10px; border-radius: 8px;
-      font-size: 11.5px; font-weight: 700; color: var(--text-sub); cursor: pointer;
-    }
+    .map-controls-br { position: fixed; right: 14px; bottom: 20px; z-index: 850; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+    .layer-switcher { background: #fff; padding: 4px; border-radius: 11px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12); display: flex; gap: 3px; }
+    .layer-btn { border: none; background: transparent; padding: 6px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 700; color: var(--text-sub); cursor: pointer; }
     .layer-btn.active { background: var(--primary); color: #fff; }
-    .btn-fit-route {
-      background: #fff; border: 1px solid var(--border); border-radius: 10px;
-      padding: 8px 12px; font-size: 12px; font-weight: 800; color: var(--text-main);
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12); cursor: pointer;
-    }
+    .btn-fit-route { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; font-size: 12px; font-weight: 800; color: var(--text-main); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12); cursor: pointer; }
 
-    /* 모달 & 신규 3종 일러스트 아바타 꾸미기 */
-    .modal-bg {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.56); z-index: 2500;
-      display: none; align-items: center; justify-content: center; padding: 16px;
-    }
+    /* 모달 & DiceBear micah 정밀 아바타 꾸미기 */
+    .modal-bg { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.56); z-index: 2500; display: none; align-items: center; justify-content: center; padding: 16px; }
     .modal-bg.open { display: flex; }
-    .modal-card {
-      background: #fff; width: 100%; max-width: 500px; border-radius: 20px;
-      padding: 22px; box-shadow: var(--shadow-lg); max-height: 92vh; overflow-y: auto;
-    }
+    .modal-card { background: #fff; width: 100%; max-width: 510px; border-radius: 20px; padding: 22px; box-shadow: var(--shadow-lg); max-height: 92vh; overflow-y: auto; }
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .modal-title { font-size: 17px; font-weight: 900; }
     .modal-close { background: none; border: none; font-size: 20px; color: var(--text-muted); cursor: pointer; }
-    .form-group { margin-bottom: 13px; }
+    .form-group { margin-bottom: 12px; }
     .form-label { display: block; font-size: 12px; font-weight: 800; margin-bottom: 6px; color: var(--text-sub); }
-    .form-input, .form-textarea {
-      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
-      font-size: 13.5px; font-family: inherit;
-    }
+    .form-input, .form-textarea { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); font-size: 13.5px; font-family: inherit; }
     .form-textarea { min-height: 95px; font-family: monospace; font-size: 11.5px; resize: vertical; }
 
     .avatar-preview-stage {
@@ -470,88 +344,48 @@
       border: 1.5px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 14px;
     }
     .avatar-preview-circle {
-      width: 104px; height: 104px; border-radius: 50%; background: #fff;
-      border: 3.5px solid #ffffff;
-      display: flex; align-items: center; justify-content: center; overflow: hidden;
+      width: 112px; height: 112px; border-radius: 50%; background: #fff;
+      border: 3.5px solid #ffffff; display: flex; align-items: center; justify-content: center; overflow: hidden;
       transition: box-shadow 0.15s ease, background 0.15s ease;
     }
     .avatar-preview-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .preset-quick-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; }
+    .btn-preset-chip { border: 1px solid #cbd5e1; background: #fff; color: var(--text-main); padding: 7px 6px; border-radius: 999px; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+    .btn-preset-chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 
-    .opt-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
     .opt-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .opt-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .choice-btn {
-      border: 1.5px solid var(--border); border-radius: 10px; padding: 8px 5px;
-      text-align: center; cursor: pointer; background: #fff; font-size: 12px; font-weight: 800;
-      color: var(--text-main); transition: all 0.15s;
+      border: 1.5px solid var(--border); border-radius: 10px; padding: 8px 4px; text-align: center;
+      cursor: pointer; background: #fff; font-size: 11.8px; font-weight: 800; color: var(--text-main); transition: all 0.15s;
     }
     .choice-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
 
-    /* 8종 완성형 캐릭터 카드 그리드 */
-    .char-grid-head {
-      display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px;
-    }
-    .btn-reroll {
-      border: 1px solid #cbd5e1; background: #fff; color: var(--text-main);
-      padding: 5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 800; cursor: pointer;
-    }
-    .btn-reroll:hover { background: var(--bg-subtle); border-color: var(--accent); color: var(--accent); }
-
-    .char-card-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
-    }
-    .char-card {
-      border: 2px solid var(--border); border-radius: 14px; padding: 6px;
-      background: #fff; cursor: pointer; display: flex; flex-direction: column;
-      align-items: center; gap: 4px; transition: all 0.15s;
-    }
-    .char-card:hover { border-color: #94a3b8; transform: translateY(-2px); }
-    .char-card.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 4px 10px rgba(15, 118, 110, 0.16); }
-    .char-card-thumb {
-      width: 64px; height: 64px; border-radius: 50%; overflow: hidden;
-      border: 2px solid #fff; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
-    }
-    .char-card-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .char-card-lbl { font-size: 11px; font-weight: 800; color: var(--text-sub); }
-    .char-card.active .char-card-lbl { color: var(--accent); }
-
+    .color-row-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
     .color-row-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
     .color-row-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; }
     .color-swatch {
-      height: 32px; border-radius: 10px; border: 2.5px solid rgba(15,23,42,0.14); cursor: pointer;
-      display: flex; align-items: center; justify-content: center; color: #0f172a; font-size: 13px; font-weight: 900;
+      height: 30px; border-radius: 9px; border: 2.5px solid rgba(15,23,42,0.14); cursor: pointer;
+      display: flex; align-items: center; justify-content: center; color: #0f172a; font-size: 12px; font-weight: 900;
     }
-    .color-swatch.dark-sw { color: #ffffff; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+    .color-swatch.dark-sw { color: #ffffff; text-shadow: 0 1px 2px rgba(0,0,0,0.45); }
     .color-swatch.active { border-color: #0f172a; transform: scale(1.07); }
 
     .danger-zone { margin-top: 16px; padding-top: 14px; border-top: 1px dashed #fecaca; }
-    .btn-danger-full {
-      width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #fecaca;
-      background: #fff5f5; color: var(--danger); font-size: 12.5px; font-weight: 800; cursor: pointer;
-    }
+    .btn-danger-full { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #fecaca; background: #fff5f5; color: var(--danger); font-size: 12.5px; font-weight: 800; cursor: pointer; }
     .btn-danger-full:hover { background: #fee2e2; }
 
-    /* 도착 축하 & 근처 다음 현장 추천 팝업 */
+    /* 도착 축하 & 추천 팝업 */
     .celebrate-box { text-align: center; }
     .celebrate-emoji { font-size: 44px; margin-bottom: 5px; }
-    .celebrate-badge {
-      display: inline-block; padding: 5px 12px; border-radius: 999px;
-      font-size: 12.5px; font-weight: 900; margin-bottom: 8px;
-    }
+    .celebrate-badge { display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 900; margin-bottom: 8px; }
     .celebrate-badge.gold { background: var(--gold-bg); color: #92400e; border: 1px solid #f59e0b; }
     .celebrate-badge.normal { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
-    .celebrate-desc {
-      text-align: left; background: var(--bg-page); border: 1px solid var(--border);
-      border-radius: 12px; padding: 10px 12px; font-size: 12.5px; color: #334155;
-      line-height: 1.5; margin: 10px 0 12px; max-height: 85px; overflow-y: auto;
-    }
+    .celebrate-desc { text-align: left; background: var(--bg-page); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 12.5px; color: #334155; line-height: 1.5; margin: 10px 0 12px; max-height: 95px; overflow-y: auto; }
     .next-rec-section { text-align: left; border-top: 1px solid var(--border); padding-top: 12px; margin-top: 4px; }
     .next-rec-title { font-size: 14.5px; font-weight: 900; color: var(--text-main); margin-bottom: 8px; }
     .next-rec-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 8px; max-height: 210px; overflow-y: auto; }
-    .next-rec-item {
-      border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 12px;
-      background: #fff; cursor: pointer; display: flex; justify-content: space-between;
-      align-items: center; gap: 8px; transition: all 0.15s;
-    }
+    .next-rec-item { border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 12px; background: #fff; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px; transition: all 0.15s; }
     .next-rec-item:hover { border-color: var(--accent); background: var(--accent-soft); }
 
     /* 토스트 */
@@ -569,7 +403,6 @@
       .mode-tab { padding: 6px 8px; font-size: 11.5px; }
       .side-panel { width: 100%; max-width: 100vw; }
       .profile-pill { padding: 0 9px 0 5px; font-size: 11.5px; }
-      .char-card-thumb { width: 54px; height: 54px; }
     }
   </style>
 </head>
@@ -614,8 +447,8 @@
           <span class="carry-pill" id="panelCarryBadge">이월 대기: 0.0km</span>
         </div>
 
-        <!-- 패널 맨 위: 내 출발 기준점 설정 -->
-        <div class="origin-card">
+        <!-- 내 출발 기준점 설정 -->
+        <div class="origin-card" id="originCard">
           <div class="card-title-row" style="margin-bottom:7px;">
             <span class="card-title">📍 내 출발 기준점</span>
             <span class="mini-badge" id="startPointLabel">서울 광화문 광장</span>
@@ -629,6 +462,9 @@
             <button class="btn-origin-search" id="originSearchBtn">검색</button>
           </div>
         </div>
+
+        <!-- 전국 완주 총 거리 계산 카드 / DMZ 서쪽·동쪽 방향 토글 -->
+        <div class="course-summary-card" id="courseSummaryCard" style="display:none;"></div>
 
         <!-- 요약 통계 -->
         <div class="stats-grid">
@@ -775,7 +611,7 @@
     </div>
   </div>
 
-  <!-- 신규 3종 일러스트 아바타 꾸미기 모달 -->
+  <!-- DiceBear micah 공식 파츠 정밀 아바타 꾸미기 모달 -->
   <div class="modal-bg" id="profileModal">
     <div class="modal-card">
       <div class="modal-head">
@@ -785,7 +621,11 @@
 
       <div class="avatar-preview-stage">
         <div class="avatar-preview-circle" id="avatarPreviewBox"></div>
-        <div style="font-size:12px; color:var(--text-sub); font-weight:700;">지도 위에서 길을 따라 걷는 내 아바타 미리보기</div>
+        <div class="preset-quick-row">
+          <button type="button" class="btn-preset-chip" id="presetMaleBtn">👨 남성 추천</button>
+          <button type="button" class="btn-preset-chip" id="presetFemaleBtn">👩 여성 추천</button>
+          <button type="button" class="btn-preset-chip" id="presetRandomBtn">🎲 랜덤 꾸미기</button>
+        </div>
       </div>
 
       <div class="form-group">
@@ -803,33 +643,75 @@
       </div>
 
       <div class="form-group">
-        <label class="form-label">1) 일러스트 화풍 (3종)</label>
-        <div class="opt-grid-3" id="avStyleOptions">
-          <div class="choice-btn" data-avstyle="lorelei">🎨 감성 일러스트</div>
-          <div class="choice-btn" data-avstyle="micah">✨ 모던 컬러</div>
-          <div class="choice-btn" data-avstyle="open-peeps">✏️ 손그림 스케치</div>
+        <label class="form-label">1) 머리 모양 (7종)</label>
+        <div class="opt-grid-4" id="hairOptions">
+          <div class="choice-btn" data-hair="fonze">짧은 펌</div>
+          <div class="choice-btn" data-hair="dannyPhantom">세련된 짧은머리</div>
+          <div class="choice-btn" data-hair="dougFunny">가르마 머리</div>
+          <div class="choice-btn" data-hair="full">풍성한 긴머리</div>
+          <div class="choice-btn" data-hair="pixie">단발</div>
+          <div class="choice-btn" data-hair="turban">모자/터번</div>
+          <div class="choice-btn" data-hair="mrClean">민머리</div>
         </div>
       </div>
 
       <div class="form-group">
-        <label class="form-label">2) 캐릭터 탭</label>
-        <div class="opt-grid-2" id="genderTabOptions">
-          <div class="choice-btn" data-gender="male">👨 남성 캐릭터</div>
-          <div class="choice-btn" data-gender="female">👩 여성 캐릭터</div>
+        <label class="form-label">2) 머리 색깔 (6종)</label>
+        <div class="color-row-6" id="hairColorOptions">
+          <div class="color-swatch dark-sw" data-hc="1f2937" style="background:#1f2937;" title="검정"></div>
+          <div class="color-swatch dark-sw" data-hc="4a312c" style="background:#4a312c;" title="진갈색"></div>
+          <div class="color-swatch dark-sw" data-hc="a55728" style="background:#a55728;" title="밝은 갈색"></div>
+          <div class="color-swatch" data-hc="e8c39e" style="background:#e8c39e;" title="금발"></div>
+          <div class="color-swatch" data-hc="cbd5e1" style="background:#cbd5e1;" title="은발"></div>
+          <div class="color-swatch dark-sw" data-hc="9f1239" style="background:#9f1239;" title="와인"></div>
         </div>
       </div>
 
       <div class="form-group">
-        <div class="char-grid-head">
-          <label class="form-label" style="margin-bottom:0;">3) 완성형 캐릭터 선택 (8종)</label>
-          <button type="button" class="btn-reroll" id="rerollCharsBtn">🎲 다른 캐릭터 더 보기</button>
+        <label class="form-label">3) 옷 디자인 (3종) &amp; 색깔 (6종)</label>
+        <div class="opt-grid-3" id="shirtOptions" style="margin-bottom:7px;">
+          <div class="choice-btn" data-shirt="crew">라운드</div>
+          <div class="choice-btn" data-shirt="collared">카라 셔츠</div>
+          <div class="choice-btn" data-shirt="open">오픈 자켓</div>
         </div>
-        <div class="char-card-grid" id="charCardGrid"></div>
+        <div class="color-row-6" id="shirtColorOptions">
+          <div class="color-swatch dark-sw" data-sc="10b981" style="background:#10b981;" title="민트"></div>
+          <div class="color-swatch dark-sw" data-sc="3b82f6" style="background:#3b82f6;" title="블루"></div>
+          <div class="color-swatch dark-sw" data-sc="e11d48" style="background:#e11d48;" title="진홍"></div>
+          <div class="color-swatch dark-sw" data-sc="f59e0b" style="background:#f59e0b;" title="옐로우"></div>
+          <div class="color-swatch dark-sw" data-sc="8b5cf6" style="background:#8b5cf6;" title="퍼플"></div>
+          <div class="color-swatch dark-sw" data-sc="334155" style="background:#334155;" title="차콜"></div>
+        </div>
       </div>
 
       <div class="form-group">
-        <label class="form-label">4) 배경 원형 색깔 (6종)</label>
-        <div class="color-row-6" id="bgColorOptions">
+        <label class="form-label">4) 안경 (3종) &amp; 표정 (4종)</label>
+        <div class="opt-grid-3" id="glassesOptions" style="margin-bottom:7px;">
+          <div class="choice-btn" data-glasses="none">안경 없음</div>
+          <div class="choice-btn" data-glasses="round">👓 둥근 안경</div>
+          <div class="choice-btn" data-glasses="square">🕶️ 네모 안경</div>
+        </div>
+        <div class="opt-grid-4" id="mouthOptions">
+          <div class="choice-btn" data-mouth="laughing">😄 활짝 웃음</div>
+          <div class="choice-btn" data-mouth="smile">😊 미소</div>
+          <div class="choice-btn" data-mouth="smirk">😏 시크함</div>
+          <div class="choice-btn" data-mouth="surprised">😮 놀람</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">5) 피부 톤 (4종)</label>
+        <div class="color-row-4" id="baseColorOptions">
+          <div class="color-swatch" data-bc="f9c9b6" style="background:#f9c9b6;" title="밝은 톤"></div>
+          <div class="color-swatch" data-bc="f3b7a0" style="background:#f3b7a0;" title="자연 톤"></div>
+          <div class="color-swatch dark-sw" data-bc="d2996c" style="background:#d2996c;" title="건강한 톤"></div>
+          <div class="color-swatch dark-sw" data-bc="ac6651" style="background:#ac6651;" title="구릿빛"></div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">6) 배경 원형 색깔 (6종) &amp; 지도 마커 테두리 링 (5종)</label>
+        <div class="color-row-6" id="bgColorOptions" style="margin-bottom:7px;">
           <div class="color-swatch" data-bg="d1fae5" style="background:#d1fae5;" title="민트"></div>
           <div class="color-swatch" data-bg="dbeafe" style="background:#dbeafe;" title="하늘"></div>
           <div class="color-swatch" data-bg="ede9fe" style="background:#ede9fe;" title="연보라"></div>
@@ -837,10 +719,6 @@
           <div class="color-swatch" data-bg="fef3c7" style="background:#fef3c7;" title="옐로우"></div>
           <div class="color-swatch" data-bg="f8fafc" style="background:#f8fafc;" title="화이트"></div>
         </div>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">5) 지도 마커 테두리 링 색깔 (5종)</label>
         <div class="color-row-5" id="ringColorOptions">
           <div class="color-swatch dark-sw" data-ring="#e11d48" style="background:#e11d48;" title="진홍"></div>
           <div class="color-swatch dark-sw" data-ring="#0f766e" style="background:#0f766e;" title="청록"></div>
@@ -899,7 +777,7 @@
         <div class="celebrate-desc" id="celDesc"></div>
 
         <div class="next-rec-section" id="nextRecSection">
-          <div class="next-rec-title">다음으로 어디까지 이어갈까요? (방금 도착한 곳 근처)</div>
+          <div class="next-rec-title">다음으로 어디까지 이어갈까요?</div>
           <div class="form-group" style="margin-bottom:9px;">
             <label class="period-label" for="celTargetDaysSelect">다음 구간 목표 기간 (1일 ~ 100일)</label>
             <select class="period-select" id="celTargetDaysSelect" style="margin-bottom:0;"></select>
@@ -914,24 +792,27 @@
 
   <script>
     // =========================================================
-    // 1. 기본 설정
+    // 1. 기본 설정 (메인 시트 + DMZ평화의길 탭 CSV URL)
     // =========================================================
     const APP_CONFIG = {
       DEFAULT_SHEET_URL: 'https://docs.google.com/spreadsheets/d/1RjhEit0ozq7z2hUIghxle9KH3aEB6ByUbQgTlR2A478/export?format=csv',
+      DMZ_SHEET_URL: 'https://docs.google.com/spreadsheets/d/1RjhEit0ozq7z2hUIghxle9KH3aEB6ByUbQgTlR2A478/gviz/tq?tqx=out:csv&sheet=DMZ%ED%8F%89%ED%99%94%EC%9D%98%EA%B8%B8',
       RANKING_API_URL: '',
       STEP_KM: 0.0007,
-      STORAGE_KEY: 'yeogiro_peace_walk_v4'
+      STORAGE_KEY: 'yeogiro_peace_walk_v5'
     };
 
-    const DMZ_WAYPOINTS = [
-      { id: 'dmz_1', era: 'DMZ 평화의 길', name: '인천 강화 평화전망대 (출발)', address: '인천광역시 강화군 양사면 전망대로 797', lat: 37.826100, lng: 126.433700, legKmFromPrev: 0, description: '한강 하구 너머 북녘 땅이 손에 잡힐 듯 바라보이는 DMZ 평화의 길 서쪽 시작점입니다.' },
-      { id: 'dmz_2', era: 'DMZ 평화의 길', name: '파주 임진각 평화누리', address: '경기도 파주시 문산읍 임진각로 148-53', lat: 37.889500, lng: 126.740100, legKmFromPrev: 65, description: '분단의 상징인 자유의 다리와 독개다리, 평화누리 공원이 어우러진 곳입니다.' },
-      { id: 'dmz_3', era: 'DMZ 평화의 길', name: '연천 태풍전망대·평화의 길', address: '경기도 연천군 중면 횡산리', lat: 38.122500, lng: 126.968600, legKmFromPrev: 62, description: '맑은 임진강 물줄기와 비무장지대의 생생한 생태를 마주하는 구간입니다.' },
-      { id: 'dmz_4', era: 'DMZ 평화의 길', name: '철원 백마고지·평화전망대', address: '강원특별자치도 철원군 동송읍', lat: 38.282000, lng: 127.235800, legKmFromPrev: 68, description: '전쟁의 비극을 넘어 평화의 들판으로 거듭난 역사를 되새기는 구간입니다.' },
-      { id: 'dmz_5', era: 'DMZ 평화의 길', name: '화천 평화의 댐', address: '강원특별자치도 화천군 화천읍 평화로 3481', lat: 38.211600, lng: 127.847300, legKmFromPrev: 78, description: '세계 평화의 종 공원이 조성되어 평화와 화해의 메시지를 전하는 거점입니다.' },
-      { id: 'dmz_6', era: 'DMZ 평화의 길', name: '양구 두타연 평화의 길', address: '강원특별자치도 양구군 방산면 건솔리', lat: 38.225300, lng: 128.027900, legKmFromPrev: 55, description: '반세기 넘게 원시 자연이 보존된 생태 평화의 보고입니다.' },
-      { id: 'dmz_7', era: 'DMZ 평화의 길', name: '인제 서화 평화의 길', address: '강원특별자치도 인제군 서화면 천도리', lat: 38.229200, lng: 128.203600, legKmFromPrev: 62, description: '설악산과 금강산으로 이어지는 백두대간 북단 길목입니다.' },
-      { id: 'dmz_8', era: 'DMZ 평화의 길', name: '강원 고성 통일전망대 (510km 완주)', address: '강원특별자치도 고성군 현내면 금강산로 481', lat: 38.513400, lng: 128.419300, legKmFromPrev: 120, description: '동해의 푸른 바다 너머 금강산이 펼쳐지는 DMZ 평화의 길 510km 최종 완주 지점입니다!' }
+    const FALLBACK_DMZ_COURSES = [
+      { id: 'dmz_c1', courseNo: '1', name: '강화 평화전망대 ~ 김포 애기봉', region: '인천 강화 · 경기 김포', distKm: 48, startLat: 37.8261, startLng: 126.4337, endLat: 37.7519, endLng: 126.6012, description: '한강 하구와 조강 너머 북녘 땅을 마주하며 DMZ 평화의 길 서쪽 첫 구간을 걷습니다.', media: '', gpxCoords: null },
+      { id: 'dmz_c2', courseNo: '2', name: '김포 애기봉 ~ 고양 행주산성', region: '경기 김포 · 고양', distKm: 42, startLat: 37.7519, startLng: 126.6012, endLat: 37.5982, endLng: 126.8256, description: '한강 하구 철책선과 장항습지를 따라 평화의 물길을 잇는 구간입니다.', media: '', gpxCoords: null },
+      { id: 'dmz_c3', courseNo: '3', name: '고양 행주산성 ~ 파주 임진각', region: '경기 고양 · 파주', distKm: 46, startLat: 37.5982, startLng: 126.8256, endLat: 37.8895, endLng: 126.7401, description: '자유로와 임진강을 따라 분단의 상징인 파주 임진각 평화누리로 향합니다.', media: '', gpxCoords: null },
+      { id: 'dmz_c4', courseNo: '4', name: '파주 임진각 ~ 연천 태풍전망대', region: '경기 파주 · 연천', distKm: 52, startLat: 37.8895, startLng: 126.7401, endLat: 38.1225, endLng: 126.9686, description: '임진강 주상절리와 평화 습지를 지나 휴전선과 가장 가까운 연천으로 이어집니다.', media: '', gpxCoords: null },
+      { id: 'dmz_c5', courseNo: '5', name: '연천 태풍전망대 ~ 철원 백마고지', region: '경기 연천 · 강원 철원', distKm: 54, startLat: 38.1225, startLng: 126.9686, endLat: 38.2820, endLng: 127.2358, description: '한국전쟁 격전지였던 철원 평야와 노동당사, 백마고지 일대를 걸으며 역사를 기억합니다.', media: '', gpxCoords: null },
+      { id: 'dmz_c6', courseNo: '6', name: '철원 백마고지 ~ 철원 평화전망대', region: '강원 철원', distKm: 46, startLat: 38.2820, startLng: 127.2358, endLat: 38.2995, endLng: 127.4981, description: '두루미가 날아드는 철원 평야의 생태와 비무장지대의 고요함을 마주합니다.', media: '', gpxCoords: null },
+      { id: 'dmz_c7', courseNo: '7', name: '철원 평화전망대 ~ 화천 평화의 댐', region: '강원 철원 · 화천', distKm: 58, startLat: 38.2995, startLng: 127.4981, endLat: 38.2116, endLng: 127.8473, description: '북한강 상류 산악 도로를 넘어 세계 평화의 종이 울리는 화천 평화의 댐에 닿습니다.', media: '', gpxCoords: null },
+      { id: 'dmz_c8', courseNo: '8', name: '화천 평화의 댐 ~ 양구 두타연', region: '강원 화천 · 양구', distKm: 52, startLat: 38.2116, startLng: 127.8473, endLat: 38.2253, endLng: 128.0279, description: '반세기 넘게 원시 자연이 보존된 생태 평화의 보고, 양구 두타연 계곡을 지납니다.', media: '', gpxCoords: null },
+      { id: 'dmz_c9', courseNo: '9', name: '양구 두타연 ~ 인제 서화', region: '강원 양구 · 인제', distKm: 48, startLat: 38.2253, startLng: 128.0279, endLat: 38.2292, endLng: 128.2036, description: '백두대간 북단 산길을 따라 설악과 금강산의 길목인 인제 서화로 이어집니다.', media: '', gpxCoords: null },
+      { id: 'dmz_c10', courseNo: '10', name: '인제 서화 ~ 고성 통일전망대', region: '강원 인제 · 고성', distKm: 64, startLat: 38.2292, startLng: 128.2036, endLat: 38.5134, endLng: 128.4193, description: '동해의 푸른 바다 너머 금강산이 펼쳐지는 DMZ 평화의 길 대장정의 마침표입니다.', media: '', gpxCoords: null }
     ];
 
     const FALLBACK_PLACES = [
@@ -957,7 +838,7 @@
     const COURSE_DEFS = [
       { id: 'girl', name: '평화의 소녀상 잇기', emoji: '🦋', eraKey: '평화의 소녀상', imgFile: '평화나비.png', desc: '우리 집(출발지)에서 전국 평화의 소녀상 현장을 실제 도보/도로를 따라 이어 걷는 코스' },
       { id: 'war', name: '한국전쟁 추모 현장 잇기', emoji: '🪧', eraKey: '한국전쟁', imgFile: '한국전쟁.png', desc: '전국 한국전쟁 민간인 희생지와 추모비·팻말 현장을 이어 걷는 기억의 코스' },
-      { id: 'dmz', name: 'DMZ 평화의 길 510km 잇기', emoji: '🕊️', eraKey: 'DMZ', imgFile: null, desc: '강화 평화전망대부터 고성 통일전망대까지 510km를 8개 거점으로 횡단하는 대장정' },
+      { id: 'dmz', name: 'DMZ 평화의 길 잇기', emoji: '🕊️', eraKey: 'DMZ', imgFile: null, desc: '구글 시트 DMZ평화의길 탭 연동 · 서쪽(강화→고성) 또는 동쪽(고성→강화) 횡단 대장정' },
       { id: 'japanese', name: '일제강점기 역사 코스', emoji: '🕯️', eraKey: '일제강점기', imgFile: null, desc: '독립운동 사적지와 수난의 현장을 이어 걷는 코스 (시트 2곳 이상 등록 시 자동 개통)' },
       { id: 'democracy', name: '민주화운동 코스', emoji: '✊', eraKey: '민주화운동', imgFile: null, desc: '민주주의를 지켜낸 항쟁의 현장을 이어 걷는 코스 (시트 2곳 이상 등록 시 자동 개통)' }
     ];
@@ -965,6 +846,8 @@
     const STYLE_LABELS = { runner: '🏃 러너', walker: '🚶 뚜벅이 걷기', both: '👟 둘 다' };
 
     let allPlaces = [];
+    let dmzCourses = [...FALLBACK_DMZ_COURSES];
+    let dmzSheetLoaded = false;
     let map = null;
     let tileLayers = {};
     let mapLayerGroup = null;
@@ -976,76 +859,83 @@
     const cutoutCache = {};
 
     // =========================================================
-    // 2. 신규 DiceBear v9 3종 일러스트 아바타 (lorelei / micah / open-peeps)
+    // 2. DiceBear micah 공식 파츠 정밀 아바타 빌더
     // =========================================================
-    const VALID_AVATAR_STYLES = ['lorelei', 'micah', 'open-peeps'];
-
-    const CHARACTER_PRESETS = {
-      male: [
-        { seed: 'Minjun-Peace-01', flip: false, label: '캐릭터 1' },
-        { seed: 'Jihoon-Walk-02', flip: false, label: '캐릭터 2' },
-        { seed: 'Seojun-Run-03', flip: true,  label: '캐릭터 3' },
-        { seed: 'Doyun-Trail-04', flip: false, label: '캐릭터 4' },
-        { seed: 'Haru-North-05', flip: true,  label: '캐릭터 5' },
-        { seed: 'Taeyang-Road-06', flip: false, label: '캐릭터 6' },
-        { seed: 'Woojin-Step-07', flip: false, label: '캐릭터 7' },
-        { seed: 'Hyunwoo-Sky-08', flip: true,  label: '캐릭터 8' }
-      ],
-      female: [
-        { seed: 'Soyeon-Peace-01', flip: false, label: '캐릭터 1' },
-        { seed: 'Jiyeon-Walk-02', flip: true,  label: '캐릭터 2' },
-        { seed: 'Seoyeon-Run-03', flip: false, label: '캐릭터 3' },
-        { seed: 'Haeun-Trail-04', flip: false, label: '캐릭터 4' },
-        { seed: 'Yuna-Flower-05', flip: true,  label: '캐릭터 5' },
-        { seed: 'Bora-Road-06', flip: false, label: '캐릭터 6' },
-        { seed: 'Nari-Step-07', flip: true,  label: '캐릭터 7' },
-        { seed: 'Sumin-Sky-08', flip: false, label: '캐릭터 8' }
-      ]
-    };
+    const MICAH_HAIRS = ['fonze', 'dannyPhantom', 'dougFunny', 'full', 'pixie', 'turban', 'mrClean'];
+    const MICAH_HAIR_COLORS = ['1f2937', '4a312c', 'a55728', 'e8c39e', 'cbd5e1', '9f1239'];
+    const MICAH_SHIRTS = ['crew', 'collared', 'open'];
+    const MICAH_SHIRT_COLORS = ['10b981', '3b82f6', 'e11d48', 'f59e0b', '8b5cf6', '334155'];
+    const MICAH_GLASSES = ['none', 'round', 'square'];
+    const MICAH_MOUTHS = ['laughing', 'smile', 'smirk', 'surprised'];
+    const MICAH_BASE_COLORS = ['f9c9b6', 'f3b7a0', 'd2996c', 'ac6651'];
+    const MICAH_BG_COLORS = ['d1fae5', 'dbeafe', 'ede9fe', 'ffedd5', 'fef3c7', 'f8fafc'];
+    const MICAH_RINGS = ['#e11d48', '#0f766e', '#7c3aed', '#2563eb', '#f59e0b'];
 
     function defaultAvatar() {
       return {
-        avStyle: 'lorelei',      // lorelei | micah | open-peeps
-        gender: 'male',          // male | female
-        seed: 'Minjun-Peace-01',
-        flip: false,
-        bgColor: 'd1fae5',       // d1fae5 | dbeafe | ede9fe | ffedd5 | fef3c7 | f8fafc
-        ringColor: '#e11d48'     // #e11d48 | #0f766e | #7c3aed | #2563eb | #f59e0b
+        hair: 'dannyPhantom',
+        hairColor: '1f2937',
+        shirt: 'collared',
+        shirtColor: '10b981',
+        glasses: 'none',
+        mouth: 'smile',
+        baseColor: 'f9c9b6',
+        backgroundColor: 'd1fae5',
+        ringColor: '#e11d48'
       };
     }
 
     function normalizeAvatar(raw) {
-      const base = defaultAvatar();
-      if (!raw || typeof raw !== 'object') return base;
-      const avStyle = VALID_AVATAR_STYLES.includes(raw.avStyle) ? raw.avStyle : base.avStyle;
-      const gender = raw.gender === 'female' ? 'female' : 'male';
-      const seed = (typeof raw.seed === 'string' && raw.seed.trim()) ? raw.seed.trim() : base.seed;
-      const bgColor = (typeof raw.bgColor === 'string' && /^[0-9a-fA-F]{6}$/.test(raw.bgColor)) ? raw.bgColor : base.bgColor;
-      const ringColor = (typeof raw.ringColor === 'string' && raw.ringColor.startsWith('#')) ? raw.ringColor : base.ringColor;
-      return { avStyle, gender, seed, flip: Boolean(raw.flip), bgColor, ringColor };
+      const b = defaultAvatar();
+      if (!raw || typeof raw !== 'object') return b;
+      return {
+        hair: MICAH_HAIRS.includes(raw.hair) ? raw.hair : b.hair,
+        hairColor: MICAH_HAIR_COLORS.includes(raw.hairColor) ? raw.hairColor : b.hairColor,
+        shirt: MICAH_SHIRTS.includes(raw.shirt) ? raw.shirt : b.shirt,
+        shirtColor: MICAH_SHIRT_COLORS.includes(raw.shirtColor) ? raw.shirtColor : b.shirtColor,
+        glasses: MICAH_GLASSES.includes(raw.glasses) ? raw.glasses : b.glasses,
+        mouth: MICAH_MOUTHS.includes(raw.mouth) ? raw.mouth : b.mouth,
+        baseColor: MICAH_BASE_COLORS.includes(raw.baseColor) ? raw.baseColor : b.baseColor,
+        backgroundColor: MICAH_BG_COLORS.includes(raw.backgroundColor) ? raw.backgroundColor : b.backgroundColor,
+        ringColor: MICAH_RINGS.includes(raw.ringColor) ? raw.ringColor : b.ringColor
+      };
     }
 
-    function getDiceBearUrl(av) {
+    function getMicahAvatarUrl(av) {
       const a = normalizeAvatar(av);
       const params = new URLSearchParams();
-      params.set('seed', a.seed);
-      params.set('backgroundColor', a.bgColor);
-      if (a.flip) params.set('flip', 'true');
-      return `https://api.dicebear.com/9.x/${a.avStyle}/svg?${params.toString()}`;
+      params.set('seed', 'yeogiro-micah');
+      params.set('hair', a.hair);
+      params.set('hairColor', a.hairColor);
+      params.set('shirt', a.shirt);
+      params.set('shirtColor', a.shirtColor);
+      params.set('mouth', a.mouth);
+      params.set('baseColor', a.baseColor);
+      params.set('backgroundColor', a.backgroundColor);
+      params.set('facialHairProbability', '0');
+      params.set('earringsProbability', '0');
+
+      if (a.glasses === 'none') {
+        params.set('glassesProbability', '0');
+      } else {
+        params.set('glasses', a.glasses);
+        params.set('glassesProbability', '100');
+      }
+      return `https://api.dicebear.com/9.x/micah/svg?${params.toString()}`;
     }
 
     function buildAvatarImgHtml(av, fallbackEmoji = '🚶') {
-      const url = getDiceBearUrl(av);
+      const url = getMicahAvatarUrl(av);
       return `<img src="${url}" alt="내 아바타" onerror="this.outerHTML='<span style=&quot;font-size:20px;&quot;>${fallbackEmoji}</span>'" />`;
     }
 
     // =========================================================
-    // 3. 상태 저장/복원 (pendingCarryKm 포함)
+    // 3. 상태 저장/복원 (dmzDirection & pendingCarryKm 포함)
     // =========================================================
-    function defaultCourseState(visitedInit = []) {
+    function defaultCourseState() {
       return {
         currentPos: null,
-        visitedIds: visitedInit,
+        visitedIds: [],
         completedRoutes: [],
         activeLeg: null,
         pendingCarryKm: 0,
@@ -1058,12 +948,13 @@
         profile: { nickname: '평화걷기꾼', style: 'both', avatar: defaultAvatar() },
         startPoint: { name: '서울 광화문 광장', lat: 37.5720, lng: 126.9769 },
         activeCourseId: 'girl',
+        dmzDirection: 'west',
         courses: {
-          girl: defaultCourseState([]),
-          war: defaultCourseState([]),
-          dmz: defaultCourseState(['dmz_1']),
-          japanese: defaultCourseState([]),
-          democracy: defaultCourseState([])
+          girl: defaultCourseState(),
+          war: defaultCourseState(),
+          dmz: defaultCourseState(),
+          japanese: defaultCourseState(),
+          democracy: defaultCourseState()
         },
         stamps: [],
         logs: []
@@ -1091,6 +982,7 @@
         return {
           ...base,
           ...parsed,
+          dmzDirection: parsed.dmzDirection === 'east' ? 'east' : 'west',
           profile: {
             ...base.profile,
             ...(parsed.profile || {}),
@@ -1218,7 +1110,7 @@
     }
 
     // =========================================================
-    // 5. 유틸리티 & 구글 시트 로더
+    // 5. 유틸리티 & 구글 시트 로더 (메인 시트 + DMZ평화의길 탭)
     // =========================================================
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -1332,6 +1224,21 @@
       return rows;
     }
 
+    function parseGpxJsonCoords(raw) {
+      const txt = (raw || '').trim();
+      if (!txt || !txt.startsWith('[')) return null;
+      try {
+        const arr = JSON.parse(txt);
+        if (!Array.isArray(arr) || arr.length < 2) return null;
+        const valid = arr
+          .filter(p => Array.isArray(p) && p.length >= 2 && !isNaN(Number(p[0])) && !isNaN(Number(p[1])))
+          .map(p => [Number(p[0]), Number(p[1])]);
+        return valid.length >= 2 ? valid : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
     async function loadSheetPlaces() {
       try {
         const sep = APP_CONFIG.DEFAULT_SHEET_URL.includes('?') ? '&' : '?';
@@ -1356,6 +1263,108 @@
       } catch (e) {
         allPlaces = [...FALLBACK_PLACES];
       }
+    }
+
+    async function loadDmzSheetCourses() {
+      try {
+        const res = await fetch(`${APP_CONFIG.DMZ_SHEET_URL}&_t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error('dmz fetch failed');
+        const text = await res.text();
+        if (text.trim().startsWith('<')) throw new Error('html returned');
+        const rows = parseCSV(text);
+        const parsed = [];
+        for (let i = 1; i < rows.length; i++) {
+          const r = rows[i];
+          if (!r || r.length < 8) continue;
+          const courseNo = (r[0] || '').trim();
+          const name = (r[1] || '').trim();
+          const region = (r[2] || '').trim();
+          const distNum = parseFloat((r[3] || '').replace(/[^0-9.]/g, ''));
+          const startLat = parseFloat((r[4] || '').replace(/,/g, '').trim());
+          const startLng = parseFloat((r[5] || '').replace(/,/g, '').trim());
+          const endLat = parseFloat((r[6] || '').replace(/,/g, '').trim());
+          const endLng = parseFloat((r[7] || '').replace(/,/g, '').trim());
+          const description = (r[8] || '').trim();
+          const media = (r[9] || '').trim();
+          const gpxCoords = parseGpxJsonCoords(r[10]);
+
+          if (!name || isNaN(startLat) || isNaN(startLng) || isNaN(endLat) || isNaN(endLng)) continue;
+          const distKm = (!isNaN(distNum) && distNum > 0) ? Number(distNum.toFixed(1)) : estimateRoadKm(startLat, startLng, endLat, endLng);
+
+          parsed.push({
+            id: `dmz_sheet_${courseNo || i}`,
+            courseNo: courseNo || String(i),
+            name, region, distKm, startLat, startLng, endLat, endLng, description, media, gpxCoords
+          });
+        }
+        if (parsed.length > 0) {
+          dmzCourses = parsed;
+          dmzSheetLoaded = true;
+        } else {
+          dmzCourses = [...FALLBACK_DMZ_COURSES];
+          dmzSheetLoaded = false;
+        }
+      } catch (e) {
+        dmzCourses = [...FALLBACK_DMZ_COURSES];
+        dmzSheetLoaded = false;
+      }
+    }
+
+    function getOrderedDmzCourses() {
+      const isEast = state.dmzDirection === 'east';
+      const list = isEast ? [...dmzCourses].reverse() : [...dmzCourses];
+      return list.map(c => {
+        const sLat = isEast ? c.endLat : c.startLat;
+        const sLng = isEast ? c.endLng : c.startLng;
+        const eLat = isEast ? c.startLat : c.endLat;
+        const eLng = isEast ? c.startLng : c.endLng;
+        const gpx = Array.isArray(c.gpxCoords)
+          ? (isEast ? [...c.gpxCoords].reverse() : [...c.gpxCoords])
+          : null;
+        return {
+          id: c.id,
+          era: 'DMZ 평화의 길',
+          courseNo: c.courseNo,
+          name: c.courseNo ? `[${c.courseNo}코스] ${c.name}` : c.name,
+          address: c.region || 'DMZ 평화의 길',
+          lat: eLat,
+          lng: eLng,
+          startLat: sLat,
+          startLng: sLng,
+          distKm: c.distKm,
+          description: c.description,
+          media: c.media,
+          gpxCoords: gpx
+        };
+      });
+    }
+
+    function computeFullTourEstimate(courseId) {
+      const places = getPlacesForCourse(courseId);
+      if (places.length === 0) return { count: 0, totalKm: 0, walkDays: 0, runDays: 0 };
+
+      const remaining = [...places];
+      let curLat = state.startPoint.lat;
+      let curLng = state.startPoint.lng;
+      let straightSum = 0;
+
+      while (remaining.length > 0) {
+        let bestIdx = 0;
+        let bestDist = Infinity;
+        for (let i = 0; i < remaining.length; i++) {
+          const d = haversineKm(curLat, curLng, remaining[i].lat, remaining[i].lng);
+          if (d < bestDist) { bestDist = d; bestIdx = i; }
+        }
+        straightSum += bestDist;
+        curLat = remaining[bestIdx].lat;
+        curLng = remaining[bestIdx].lng;
+        remaining.splice(bestIdx, 1);
+      }
+
+      const totalKm = Number((straightSum * 1.25).toFixed(1));
+      const walkDays = Math.max(1, Math.ceil(totalKm / 3.5));
+      const runDays = Math.max(1, Math.ceil(totalKm / 10));
+      return { count: places.length, totalKm, walkDays, runDays };
     }
 
     // =========================================================
@@ -1429,7 +1438,7 @@
     }
 
     function getPlacesForCourse(courseId) {
-      if (courseId === 'dmz') return DMZ_WAYPOINTS;
+      if (courseId === 'dmz') return getOrderedDmzCourses();
       return allPlaces.filter(p => {
         if (courseId === 'girl') return p.era.includes('소녀상');
         if (courseId === 'war') return p.era.includes('한국전쟁');
@@ -1449,9 +1458,13 @@
     function getCurrentOrigin(courseId) {
       const cState = state.courses[courseId];
       if (courseId === 'dmz') {
-        const lastVisitedId = cState.visitedIds[cState.visitedIds.length - 1] || 'dmz_1';
-        const wp = DMZ_WAYPOINTS.find(w => w.id === lastVisitedId) || DMZ_WAYPOINTS[0];
-        return { name: wp.name, lat: wp.lat, lng: wp.lng };
+        const ordered = getOrderedDmzCourses();
+        const nextCourse = ordered.find(c => !cState.visitedIds.includes(c.id));
+        if (nextCourse) {
+          return { name: `${nextCourse.address} 출발`, lat: nextCourse.startLat, lng: nextCourse.startLng };
+        }
+        const last = ordered[ordered.length - 1];
+        return last ? { name: last.name, lat: last.lat, lng: last.lng } : { ...state.startPoint };
       }
       if (cState.currentPos) return cState.currentPos;
       return { ...state.startPoint };
@@ -1465,7 +1478,7 @@
 
       let nearest = null;
       if (courseId === 'dmz') {
-        nearest = DMZ_WAYPOINTS.find(w => !cState.visitedIds.includes(w.id)) || null;
+        nearest = places.find(c => !cState.visitedIds.includes(c.id)) || null;
       } else {
         const unvisited = places.filter(p => !cState.visitedIds.includes(p.id));
         if (unvisited.length > 0) {
@@ -1521,13 +1534,22 @@
     async function startNewLeg(destPlace, days, silent = false) {
       const courseId = state.activeCourseId;
       const cState = state.courses[courseId];
-      const origin = getCurrentOrigin(courseId);
+      const origin = (courseId === 'dmz' && typeof destPlace.startLat === 'number')
+        ? { name: `${destPlace.address} 출발`, lat: destPlace.startLat, lng: destPlace.startLng }
+        : getCurrentOrigin(courseId);
 
-      if (!silent) showToast('실제 도보/도로 경로를 계산하는 중...');
-      const route = await fetchRoadRoute(origin, destPlace);
-      const targetKm = (courseId === 'dmz' && destPlace.legKmFromPrev > 0)
-        ? destPlace.legKmFromPrev
-        : route.distKm;
+      let routeCoords = null;
+      let targetKm = 0;
+
+      if (courseId === 'dmz' && Array.isArray(destPlace.gpxCoords) && destPlace.gpxCoords.length >= 2) {
+        routeCoords = destPlace.gpxCoords;
+        targetKm = destPlace.distKm || estimateRoadKm(origin.lat, origin.lng, destPlace.lat, destPlace.lng);
+      } else {
+        if (!silent) showToast('실제 도보/도로 경로를 계산하는 중...');
+        const route = await fetchRoadRoute(origin, destPlace);
+        routeCoords = route.coords;
+        targetKm = (courseId === 'dmz' && destPlace.distKm > 0) ? destPlace.distKm : route.distKm;
+      }
 
       const now = Date.now();
       const deadlineTs = now + days * 24 * 60 * 60 * 1000;
@@ -1546,7 +1568,7 @@
           lng: destPlace.lng,
           description: destPlace.description || ''
         },
-        routeCoords: simplifyCoordsForStorage(route.coords, 160),
+        routeCoords: simplifyCoordsForStorage(routeCoords, 180),
         targetKm,
         progressKm: carryKm,
         targetDays: days,
@@ -1573,6 +1595,17 @@
           showToast(`'${destPlace.name}' 구간을 시작합니다! (${targetKm.toFixed(1)}km / ${days}일)`);
         }
       }
+    }
+
+    async function setDmzDirection(dir) {
+      if (state.dmzDirection === dir) return;
+      state.dmzDirection = dir;
+      state.courses.dmz.activeLeg = null;
+      await ensureActiveLeg('dmz');
+      saveState();
+      await renderAll();
+      fitCurrentRouteOnMap();
+      showToast(dir === 'west' ? '⬅️ 서쪽 출발 (강화 → 고성) 방향으로 전환했습니다.' : '➡️ 동쪽 출발 (고성 → 강화) 방향으로 전환했습니다.');
     }
 
     async function applyNewStartPoint(name, lat, lng) {
@@ -1634,7 +1667,12 @@
       }
 
       if (courseId === 'dmz') {
-        L.polyline(DMZ_WAYPOINTS.map(w => [w.lat, w.lng]), { color: '#cbd5e1', weight: 3, dashArray: '6, 8', opacity: 0.8 }).addTo(mapLayerGroup);
+        places.forEach(c => {
+          const line = (Array.isArray(c.gpxCoords) && c.gpxCoords.length >= 2)
+            ? c.gpxCoords
+            : [[c.startLat, c.startLng], [c.lat, c.lng]];
+          L.polyline(line, { color: '#cbd5e1', weight: 3, dashArray: '6, 8', opacity: 0.85 }).addTo(mapLayerGroup);
+        });
       }
 
       if (Array.isArray(cState.completedRoutes)) {
@@ -1654,9 +1692,9 @@
       });
 
       const unvisited = places.filter(p => !cState.visitedIds.includes(p.id));
-      const nearestUnvisited = [...unvisited]
-        .sort((a, b) => haversineKm(origin.lat, origin.lng, a.lat, a.lng) - haversineKm(origin.lat, origin.lng, b.lat, b.lng))
-        .slice(0, 80);
+      const nearestUnvisited = courseId === 'dmz'
+        ? unvisited
+        : [...unvisited].sort((a, b) => haversineKm(origin.lat, origin.lng, a.lat, a.lng) - haversineKm(origin.lat, origin.lng, b.lat, b.lng)).slice(0, 80);
 
       nearestUnvisited.forEach(p => {
         const isTarget = cState.activeLeg && cState.activeLeg.destId === p.id;
@@ -1673,7 +1711,7 @@
 
       const av = normalizeAvatar(state.profile.avatar);
       const fallbackEmoji = state.profile.style === 'runner' ? '🏃' : '🚶';
-      const avatarStyleAttr = `background:#${av.bgColor}; box-shadow: 0 0 0 3.5px ${av.ringColor}, 0 8px 18px rgba(15, 23, 42, 0.42);`;
+      const avatarStyleAttr = `background:#${av.backgroundColor}; box-shadow: 0 0 0 3.5px ${av.ringColor}, 0 8px 18px rgba(15, 23, 42, 0.42);`;
       const avatarHtml = `<div class="walk-avatar-marker" style="${avatarStyleAttr}">${buildAvatarImgHtml(av, fallbackEmoji)}</div>`;
 
       if (cState.activeLeg) {
@@ -1682,7 +1720,7 @@
         if (!Array.isArray(coords) || coords.length < 2) {
           const route = await fetchRoadRoute(leg.from, leg.to);
           coords = route.coords;
-          leg.routeCoords = simplifyCoordsForStorage(coords, 160);
+          leg.routeCoords = simplifyCoordsForStorage(coords, 180);
           saveState();
         }
 
@@ -1800,8 +1838,10 @@
 
       let nearby = [];
       if (courseId === 'dmz') {
-        const nextWp = DMZ_WAYPOINTS.find(w => !cState.visitedIds.includes(w.id));
-        if (nextWp) nearby = [{ ...nextWp, estKm: nextWp.legKmFromPrev }];
+        nearby = places
+          .filter(c => !cState.visitedIds.includes(c.id))
+          .slice(0, 3)
+          .map(c => ({ ...c, estKm: c.distKm }));
       } else {
         nearby = places
           .filter(p => !cState.visitedIds.includes(p.id))
@@ -1844,7 +1884,7 @@
       const av = normalizeAvatar(state.profile.avatar);
       const fallbackEmoji = state.profile.style === 'runner' ? '🏃' : '🚶';
       const miniEl = document.getElementById('headerAvatarMini');
-      miniEl.style.background = `#${av.bgColor}`;
+      miniEl.style.background = `#${av.backgroundColor}`;
       miniEl.style.borderColor = av.ringColor;
       miniEl.innerHTML = buildAvatarImgHtml(av, fallbackEmoji);
       document.getElementById('headerNickText').textContent = state.profile.nickname;
@@ -1860,6 +1900,52 @@
         document.getElementById('panelCarryBadge').textContent = `이월 대기: ${carry.toFixed(1)}km`;
       } else {
         banner.style.display = 'none';
+      }
+    }
+
+    function renderCourseSummaryCard() {
+      const cid = state.activeCourseId;
+      const card = document.getElementById('courseSummaryCard');
+      const originCard = document.getElementById('originCard');
+
+      if (cid === 'dmz') {
+        originCard.style.display = 'none';
+        const ordered = getOrderedDmzCourses();
+        const totalKm = ordered.reduce((s, c) => s + Number(c.distKm || 0), 0);
+        const walkDays = Math.max(1, Math.ceil(totalKm / 3.5));
+        const runDays = Math.max(1, Math.ceil(totalKm / 10));
+        card.style.display = 'block';
+        card.innerHTML = `
+          <div class="course-summary-main">
+            🕊️ DMZ 평화의 길 (${ordered.length}개 구간 · ${dmzSheetLoaded ? '구글 시트 연동' : '기본 10개 시·군'}): 총 약 ${totalKm.toFixed(1)} km
+          </div>
+          <div class="course-summary-sub">
+            🚶 하루 5,000보(3.5km) 기준 약 ${walkDays.toLocaleString()}일 / 🏃 하루 10km 러닝 기준 약 ${runDays.toLocaleString()}일 소요
+          </div>
+          <div class="dmz-dir-bar">
+            <button type="button" class="dmz-dir-btn ${state.dmzDirection === 'west' ? 'active' : ''}" id="dmzWestBtn">⬅️ 서쪽 출발 (강화 → 고성)</button>
+            <button type="button" class="dmz-dir-btn ${state.dmzDirection === 'east' ? 'active' : ''}" id="dmzEastBtn">➡️ 동쪽 출발 (고성 → 강화)</button>
+          </div>
+        `;
+        document.getElementById('dmzWestBtn').onclick = () => setDmzDirection('west');
+        document.getElementById('dmzEastBtn').onclick = () => setDmzDirection('east');
+        return;
+      }
+
+      originCard.style.display = 'block';
+      if (cid === 'girl' || cid === 'war') {
+        const est = computeFullTourEstimate(cid);
+        card.style.display = 'block';
+        card.innerHTML = `
+          <div class="course-summary-main">
+            🗺️ 내 위치 기준 전국 ${est.count.toLocaleString()}곳 모두 잇기: 예상 총 약 ${est.totalKm.toLocaleString()} km
+          </div>
+          <div class="course-summary-sub">
+            🚶 하루 5,000보(3.5km) 기준 약 ${est.walkDays.toLocaleString()}일 / 🏃 하루 10km 러닝 기준 약 ${est.runDays.toLocaleString()}일 소요
+          </div>
+        `;
+      } else {
+        card.style.display = 'none';
       }
     }
 
@@ -1957,8 +2043,7 @@
       const origin = getCurrentOrigin(courseId);
 
       if (courseId === 'dmz') {
-        const nextWp = DMZ_WAYPOINTS.find(w => !cState.visitedIds.includes(w.id));
-        return nextWp ? [{ ...nextWp, estKm: nextWp.legKmFromPrev }] : [];
+        return places.filter(c => !cState.visitedIds.includes(c.id)).map(c => ({ ...c, estKm: c.distKm }));
       }
 
       const q = (document.getElementById('destSearchInput').value || '').trim().toLowerCase();
@@ -2025,15 +2110,12 @@
         const unlocked = isCourseUnlocked(c.id);
         const places = getPlacesForCourse(c.id);
         const cState = state.courses[c.id];
-        const visitedCount = c.id === 'dmz' ? Math.max(0, cState.visitedIds.length - 1) : cState.visitedIds.length;
-        const totalCount = c.id === 'dmz' ? DMZ_WAYPOINTS.length - 1 : places.length;
-
         return `
           <div class="course-card ${state.activeCourseId === c.id ? 'active' : ''} ${!unlocked ? 'locked' : ''}" data-course="${c.id}">
             <div class="course-head">
               <span class="course-name">${c.emoji} ${escapeHtml(c.name)}</span>
               ${unlocked
-                ? `<span class="mini-badge">${visitedCount} / ${totalCount} 완료</span>`
+                ? `<span class="mini-badge">${cState.visitedIds.length} / ${places.length} 완료</span>`
                 : `<span class="mini-badge gray">준비중 (현장 추가 시 자동 개통)</span>`}
             </div>
             <div class="course-desc">${escapeHtml(c.desc)}</div>
@@ -2173,6 +2255,7 @@
     async function renderAll() {
       renderHeaderProfile();
       renderCarryBanner();
+      renderCourseSummaryCard();
       renderStats();
       renderActiveQuest();
       renderCourses();
@@ -2198,8 +2281,7 @@
       }
 
       initMap();
-      await loadSheetPlaces();
-      await fetchLiveRankingsIfConfigured();
+      await Promise.all([loadSheetPlaces(), loadDmzSheetCourses(), fetchLiveRankingsIfConfigured()]);
       await ensureActiveLeg(state.activeCourseId);
       await renderAll();
       fitCurrentRouteOnMap();
@@ -2278,7 +2360,6 @@
         fitCurrentRouteOnMap();
       };
 
-      // 출발 기준점 1) GPS
       document.getElementById('useGpsStartBtn').onclick = () => {
         if (!navigator.geolocation) return showToast('이 브라우저는 GPS 기능을 지원하지 않습니다.');
         showToast('현재 위치(GPS)를 확인하는 중...');
@@ -2288,7 +2369,6 @@
         );
       };
 
-      // 출발 기준점 2) 지도 클릭
       document.getElementById('pickMapStartBtn').onclick = (e) => {
         pickingStartOnMap = !pickingStartOnMap;
         e.target.classList.toggle('picking', pickingStartOnMap);
@@ -2299,7 +2379,6 @@
         }
       };
 
-      // 출발 기준점 3) 주소/지역명 검색
       async function searchOriginAddress() {
         const q = document.getElementById('originSearchInput').value.trim();
         if (!q) return showToast('검색할 주소나 지역명을 입력해 주세요.');
@@ -2321,7 +2400,6 @@
       document.getElementById('originSearchBtn').onclick = searchOriginAddress;
       document.getElementById('originSearchInput').onkeydown = (e) => { if (e.key === 'Enter') searchOriginAddress(); };
 
-      // 랭킹 서브탭
       document.querySelectorAll('.r-tab').forEach(btn => {
         btn.onclick = () => {
           document.querySelectorAll('.r-tab').forEach(b => b.classList.remove('active'));
@@ -2331,7 +2409,6 @@
         };
       });
 
-      // 지도 레이어 전환 & 한눈에 보기
       document.querySelectorAll('.layer-btn').forEach(btn => {
         btn.onclick = () => {
           document.querySelectorAll('.layer-btn').forEach(b => b.classList.remove('active'));
@@ -2342,112 +2419,95 @@
       });
       document.getElementById('fitRouteBtn').onclick = fitCurrentRouteOnMap;
 
-      // =========================================================
-      // 신규 3종 일러스트 아바타 꾸미기 모달 로직
-      // =========================================================
+      // DiceBear micah 공식 파츠 정밀 꾸미기 이벤트
       let draftStyle = state.profile.style;
       let draftAvatar = normalizeAvatar(state.profile.avatar);
-      let currentCharPool = [...CHARACTER_PRESETS[draftAvatar.gender]];
-
-      function renderCharCardGrid() {
-        const grid = document.getElementById('charCardGrid');
-        grid.innerHTML = currentCharPool.map((item, idx) => {
-          const isSelected = draftAvatar.seed === item.seed && Boolean(draftAvatar.flip) === Boolean(item.flip);
-          const cardAv = { ...draftAvatar, seed: item.seed, flip: item.flip };
-          return `
-            <div class="char-card ${isSelected ? 'active' : ''}" data-cidx="${idx}">
-              <div class="char-card-thumb" style="background:#${draftAvatar.bgColor};">
-                ${buildAvatarImgHtml(cardAv, '🙂')}
-              </div>
-              <span class="char-card-lbl">${item.label}</span>
-            </div>
-          `;
-        }).join('');
-
-        grid.querySelectorAll('.char-card').forEach(card => {
-          card.onclick = () => {
-            const item = currentCharPool[Number(card.dataset.cidx)];
-            if (!item) return;
-            draftAvatar.seed = item.seed;
-            draftAvatar.flip = item.flip;
-            refreshAvatarModalUI();
-          };
-        });
-      }
 
       function refreshAvatarModalUI() {
         const fallbackEmoji = draftStyle === 'runner' ? '🏃' : '🚶';
         const previewBox = document.getElementById('avatarPreviewBox');
-        previewBox.style.background = `#${draftAvatar.bgColor}`;
+        previewBox.style.background = `#${draftAvatar.backgroundColor}`;
         previewBox.style.boxShadow = `0 0 0 3.5px ${draftAvatar.ringColor}, 0 8px 18px rgba(15, 23, 42, 0.2)`;
         previewBox.innerHTML = buildAvatarImgHtml(draftAvatar, fallbackEmoji);
 
         document.querySelectorAll('#styleOptions .choice-btn').forEach(el => el.classList.toggle('active', el.dataset.style === draftStyle));
-        document.querySelectorAll('#avStyleOptions .choice-btn').forEach(el => el.classList.toggle('active', el.dataset.avstyle === draftAvatar.avStyle));
-        document.querySelectorAll('#genderTabOptions .choice-btn').forEach(el => el.classList.toggle('active', el.dataset.gender === draftAvatar.gender));
+        document.querySelectorAll('#hairOptions .choice-btn').forEach(el => el.classList.toggle('active', el.dataset.hair === draftAvatar.hair));
+        document.querySelectorAll('#shirtOptions .choice-btn').forEach(el => el.classList.toggle('active', el.dataset.shirt === draftAvatar.shirt));
+        document.querySelectorAll('#glassesOptions .choice-btn').forEach(el => el.classList.toggle('active', el.dataset.glasses === draftAvatar.glasses));
+        document.querySelectorAll('#mouthOptions .choice-btn').forEach(el => el.classList.toggle('active', el.dataset.mouth === draftAvatar.mouth));
 
+        document.querySelectorAll('#hairColorOptions .color-swatch').forEach(el => {
+          const act = el.dataset.hc === draftAvatar.hairColor;
+          el.classList.toggle('active', act); el.textContent = act ? '✓' : '';
+        });
+        document.querySelectorAll('#shirtColorOptions .color-swatch').forEach(el => {
+          const act = el.dataset.sc === draftAvatar.shirtColor;
+          el.classList.toggle('active', act); el.textContent = act ? '✓' : '';
+        });
+        document.querySelectorAll('#baseColorOptions .color-swatch').forEach(el => {
+          const act = el.dataset.bc === draftAvatar.baseColor;
+          el.classList.toggle('active', act); el.textContent = act ? '✓' : '';
+        });
         document.querySelectorAll('#bgColorOptions .color-swatch').forEach(el => {
-          const act = el.dataset.bg === draftAvatar.bgColor;
+          const act = el.dataset.bg === draftAvatar.backgroundColor;
           el.classList.toggle('active', act); el.textContent = act ? '✓' : '';
         });
         document.querySelectorAll('#ringColorOptions .color-swatch').forEach(el => {
           const act = el.dataset.ring === draftAvatar.ringColor;
           el.classList.toggle('active', act); el.textContent = act ? '✓' : '';
         });
-
-        renderCharCardGrid();
       }
 
       document.getElementById('openProfileBtn').onclick = () => {
         document.getElementById('nickInput').value = state.profile.nickname;
         draftStyle = state.profile.style;
         draftAvatar = normalizeAvatar(state.profile.avatar);
-        currentCharPool = [...CHARACTER_PRESETS[draftAvatar.gender]];
-        if (!currentCharPool.some(c => c.seed === draftAvatar.seed)) {
-          currentCharPool[0] = { seed: draftAvatar.seed, flip: draftAvatar.flip, label: '현재 선택' };
-        }
         refreshAvatarModalUI();
         openModal('profileModal');
       };
 
-      document.querySelectorAll('#styleOptions .choice-btn').forEach(el => {
-        el.onclick = () => { draftStyle = el.dataset.style; refreshAvatarModalUI(); };
-      });
-
-      document.querySelectorAll('#avStyleOptions .choice-btn').forEach(el => {
-        el.onclick = () => { draftAvatar.avStyle = el.dataset.avstyle; refreshAvatarModalUI(); };
-      });
-
-      document.querySelectorAll('#genderTabOptions .choice-btn').forEach(el => {
-        el.onclick = () => {
-          draftAvatar.gender = el.dataset.gender;
-          currentCharPool = [...CHARACTER_PRESETS[draftAvatar.gender]];
-          draftAvatar.seed = currentCharPool[0].seed;
-          draftAvatar.flip = currentCharPool[0].flip;
-          refreshAvatarModalUI();
+      document.getElementById('presetMaleBtn').onclick = () => {
+        draftAvatar = {
+          ...draftAvatar,
+          hair: 'dannyPhantom', hairColor: '1f2937', shirt: 'collared', shirtColor: '3b82f6',
+          glasses: 'none', mouth: 'smile', baseColor: 'f3b7a0', backgroundColor: 'dbeafe'
         };
-      });
-
-      document.getElementById('rerollCharsBtn').onclick = () => {
-        const prefix = draftAvatar.gender === 'female' ? 'Woman' : 'Man';
-        const batch = Math.floor(Math.random() * 90000) + 10000;
-        currentCharPool = Array.from({ length: 8 }, (_, i) => ({
-          seed: `${prefix}-${draftAvatar.avStyle}-${batch}-${i + 1}`,
-          flip: i % 3 === 1,
-          label: `추천 ${i + 1}`
-        }));
-        draftAvatar.seed = currentCharPool[0].seed;
-        draftAvatar.flip = currentCharPool[0].flip;
+        refreshAvatarModalUI();
+      };
+      document.getElementById('presetFemaleBtn').onclick = () => {
+        draftAvatar = {
+          ...draftAvatar,
+          hair: 'full', hairColor: '4a312c', shirt: 'crew', shirtColor: 'e11d48',
+          glasses: 'none', mouth: 'laughing', baseColor: 'f9c9b6', backgroundColor: 'ffedd5'
+        };
+        refreshAvatarModalUI();
+      };
+      document.getElementById('presetRandomBtn').onclick = () => {
+        const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+        draftAvatar = {
+          hair: pick(MICAH_HAIRS),
+          hairColor: pick(MICAH_HAIR_COLORS),
+          shirt: pick(MICAH_SHIRTS),
+          shirtColor: pick(MICAH_SHIRT_COLORS),
+          glasses: pick(MICAH_GLASSES),
+          mouth: pick(MICAH_MOUTHS),
+          baseColor: pick(MICAH_BASE_COLORS),
+          backgroundColor: pick(MICAH_BG_COLORS),
+          ringColor: pick(MICAH_RINGS)
+        };
         refreshAvatarModalUI();
       };
 
-      document.querySelectorAll('#bgColorOptions .color-swatch').forEach(el => {
-        el.onclick = () => { draftAvatar.bgColor = el.dataset.bg; refreshAvatarModalUI(); };
-      });
-
-      document.querySelectorAll('#ringColorOptions .color-swatch').forEach(el => {
-        el.onclick = () => { draftAvatar.ringColor = el.dataset.ring; refreshAvatarModalUI(); };
-      });
+      document.querySelectorAll('#styleOptions .choice-btn').forEach(el => { el.onclick = () => { draftStyle = el.dataset.style; refreshAvatarModalUI(); }; });
+      document.querySelectorAll('#hairOptions .choice-btn').forEach(el => { el.onclick = () => { draftAvatar.hair = el.dataset.hair; refreshAvatarModalUI(); }; });
+      document.querySelectorAll('#hairColorOptions .color-swatch').forEach(el => { el.onclick = () => { draftAvatar.hairColor = el.dataset.hc; refreshAvatarModalUI(); }; });
+      document.querySelectorAll('#shirtOptions .choice-btn').forEach(el => { el.onclick = () => { draftAvatar.shirt = el.dataset.shirt; refreshAvatarModalUI(); }; });
+      document.querySelectorAll('#shirtColorOptions .color-swatch').forEach(el => { el.onclick = () => { draftAvatar.shirtColor = el.dataset.sc; refreshAvatarModalUI(); }; });
+      document.querySelectorAll('#glassesOptions .choice-btn').forEach(el => { el.onclick = () => { draftAvatar.glasses = el.dataset.glasses; refreshAvatarModalUI(); }; });
+      document.querySelectorAll('#mouthOptions .choice-btn').forEach(el => { el.onclick = () => { draftAvatar.mouth = el.dataset.mouth; refreshAvatarModalUI(); }; });
+      document.querySelectorAll('#baseColorOptions .color-swatch').forEach(el => { el.onclick = () => { draftAvatar.baseColor = el.dataset.bc; refreshAvatarModalUI(); }; });
+      document.querySelectorAll('#bgColorOptions .color-swatch').forEach(el => { el.onclick = () => { draftAvatar.backgroundColor = el.dataset.bg; refreshAvatarModalUI(); }; });
+      document.querySelectorAll('#ringColorOptions .color-swatch').forEach(el => { el.onclick = () => { draftAvatar.ringColor = el.dataset.ring; refreshAvatarModalUI(); }; });
 
       document.getElementById('saveProfileBtn').onclick = () => {
         const nick = document.getElementById('nickInput').value.trim() || '평화걷기꾼';
@@ -2471,7 +2531,6 @@
         showToast('테스트 기록이 모두 초기화되었습니다.');
       };
 
-      // 백업 / 불러오기 모달
       document.getElementById('openBackupBtn').onclick = () => {
         document.getElementById('backupTextarea').value = JSON.stringify(state);
         openModal('backupModal');
@@ -2494,6 +2553,7 @@
           state = {
             ...defaultState(),
             ...parsed,
+            dmzDirection: parsed.dmzDirection === 'east' ? 'east' : 'west',
             profile: {
               ...defaultState().profile,
               ...(parsed.profile || {}),

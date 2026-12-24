@@ -39,12 +39,12 @@
       word-break: keep-all;
     }
 
-    /* 상단 네비게이션 */
+    /* 상단 네비게이션 + 읽기 진행 막대 */
     .nav {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
@@ -56,13 +56,32 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
     }
+    .read-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 3px;
+      background: transparent;
+      pointer-events: none;
+    }
+    .read-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #14b8a6 0%, var(--accent) 100%);
+      transition: width 0.08s linear;
+    }
+
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       text-decoration: none;
       color: var(--text-main);
+      flex-shrink: 0;
+      white-space: nowrap;
     }
     .brand img {
       height: 38px;
@@ -98,8 +117,36 @@
       font-size: 14.5px;
       font-weight: 600;
       transition: color 0.15s;
+      white-space: nowrap;
     }
     .nav-links a:hover { color: var(--text-main); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    /* 모바일 전용 [👣 평화 잇기] 바로가기 버튼 (PC에서는 숨김) */
+    .nav-challenge-mobile {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      padding: 8px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s, transform 0.15s;
+    }
+    .nav-challenge-mobile:hover { background: #d1fae5; }
+
     .nav-cta {
       background: var(--primary);
       color: #fff !important;
@@ -108,9 +155,33 @@
       font-size: 14px;
       font-weight: 700;
       text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
       transition: transform 0.15s, opacity 0.15s;
     }
     .nav-cta:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    /* 스크롤 글자 채우기 효과 (PC · 모바일 공통) */
+    .scroll-fill-text {
+      --fill-pct: 100%;
+      background-image: linear-gradient(
+        180deg,
+        #111827 0%,
+        #111827 var(--fill-pct),
+        #cbd5e1 calc(var(--fill-pct) + 12%),
+        #cbd5e1 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent !important;
+      -webkit-text-fill-color: transparent;
+      will-change: background-image;
+    }
+    .scroll-fill-text strong {
+      color: inherit;
+      -webkit-text-fill-color: transparent;
+      font-weight: 800;
+    }
 
     /* 히어로 섹션 */
     .hero {
@@ -149,6 +220,7 @@
       color: var(--text-sub);
       margin-bottom: 30px;
       max-width: 520px;
+      font-weight: 600;
     }
     .hero-actions {
       display: flex;
@@ -336,6 +408,7 @@
       max-width: 1120px;
       margin: 0 auto;
       padding: 68px 20px;
+      scroll-margin-top: 80px;
     }
     .section-label {
       color: var(--accent);
@@ -427,6 +500,14 @@
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
       display: flex;
       flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    @media (min-width: 901px) {
+      .challenge-step-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 14px 28px rgba(15, 118, 110, 0.14);
+        border-color: var(--accent-border);
+      }
     }
     .step-chip {
       display: inline-flex;
@@ -513,6 +594,7 @@
       color: var(--text-sub);
       margin-bottom: 12px;
       line-height: 1.7;
+      font-weight: 600;
     }
     .story-regions {
       display: flex;
@@ -835,6 +917,14 @@
     }
 
     @media (max-width: 900px) {
+      .nav-inner { padding: 0 12px; height: 62px; }
+      .brand img { height: 32px; }
+      .brand-name { font-size: 16.5px; }
+      .nav-links { display: none; }
+      .nav-actions { gap: 6px; }
+      .nav-challenge-mobile { display: inline-flex; padding: 7px 10px; font-size: 12.5px; }
+      .nav-cta { padding: 8px 12px; font-size: 12.5px; }
+
       .hero {
         grid-template-columns: 1fr;
         padding-top: 40px;
@@ -843,14 +933,40 @@
       .hero h1 { font-size: 34px; }
       .hero-desc { margin: 0 auto 26px; }
       .hero-actions, .hero-checks { justify-content: center; }
-      .nav-links { display: none; }
       .feature-grid, .video-grid { grid-template-columns: 1fr; }
-      .challenge-guide-wrap { padding: 28px 20px; }
-      .challenge-step-grid { grid-template-columns: 1fr; }
+
+      /* 모바일 전용: 4단계 카드 쌓기 효과 (position: sticky) */
+      .challenge-guide-wrap { padding: 28px 18px; }
+      .challenge-step-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        padding-bottom: 12px;
+      }
+      .challenge-step-card {
+        position: sticky;
+        background: #ffffff;
+        box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.07), 0 10px 24px rgba(15, 23, 42, 0.08);
+        border: 1px solid #d1e7dd;
+      }
+      .challenge-step-card:nth-child(1) { top: 76px; z-index: 1; }
+      .challenge-step-card:nth-child(2) { top: 88px; z-index: 2; }
+      .challenge-step-card:nth-child(3) { top: 100px; z-index: 3; }
+      .challenge-step-card:nth-child(4) { top: 112px; z-index: 4; }
+
       .story-card { grid-template-columns: 1fr; padding: 28px 22px; }
       .era-box { grid-template-columns: 1fr; padding: 24px; }
       .era-list { grid-template-columns: 1fr; }
       .float-tag { display: none; }
+    }
+
+    @media (max-width: 390px) {
+      .nav-inner { padding: 0 10px; gap: 6px; }
+      .brand { gap: 6px; }
+      .brand img { height: 28px; }
+      .brand-name { font-size: 15px; }
+      .nav-challenge-mobile { padding: 6px 8px; font-size: 12px; }
+      .nav-cta { padding: 7px 10px; font-size: 12px; }
     }
   </style>
 </head>
@@ -876,7 +992,14 @@
         <a href="#eras">시대별 기록</a>
         <a href="#faq">FAQ</a>
       </nav>
-      <a class="nav-cta" href="map.html">지도 바로 열기</a>
+      <div class="nav-actions">
+        <a class="nav-challenge-mobile" href="#peace-challenge">👣 평화 잇기</a>
+        <a class="nav-cta" href="map.html">지도 바로 열기</a>
+      </div>
+    </div>
+    <!-- 읽기 진행 막대 (PC · 모바일 공통) -->
+    <div class="read-progress-track" aria-hidden="true">
+      <div class="read-progress-bar" id="readProgressBar"></div>
     </div>
   </header>
 
@@ -885,7 +1008,7 @@
     <div>
       <div class="hero-badge">한국현대사 평화·역사 현장 지도</div>
       <h1>잊지 말아야 할 기억,<br />발걸음이 닿는 <span>여기로</span>.</h1>
-      <p class="hero-desc">
+      <p class="hero-desc scroll-fill-text">
         &lt;여&gt;기 한국현대사의 아픈 &lt;기&gt;억이 있는 길(路).<br />
         전국 곳곳에 남아있는 역사의 현장과 평화의 기록을 지도에서 한눈에 보고, 영상과 길찾기로 직접 걸어보세요.
       </p>
@@ -1005,13 +1128,13 @@
       <div>
         <span class="story-badge">워너피스 활동 스토리</span>
         <h2>청년 동아리 &lt;워너피스&gt;가<br />직접 발로 걸으며 만든 지도</h2>
-        <p>
+        <p class="scroll-fill-text">
           청년 동아리 <strong>&lt;워너피스&gt;</strong>는 한국전쟁 중 민간인 학살 희생지와 추모비가 사람들의 기억에서 잊히지 않도록 강화도, 용인, 여주 등 현장을 직접 찾아다니며 안내 팻말을 세우고 있습니다.
         </p>
-        <p>
+        <p class="scroll-fill-text">
           직접 세운 팻말과 추모비를 많은 분께 알리고자 기존 지도 앱에 등록을 요청했지만 받아들여지지 않아, 아픈 역사의 현장을 누구나 찾을 수 있도록 직접 <strong>&lt;여기로&gt;</strong> 지도를 만들게 되었습니다.
         </p>
-        <p style="margin-bottom: 0;">
+        <p class="scroll-fill-text" style="margin-bottom: 0;">
           앞으로도 &lt;워너피스&gt;는 <strong>매년 전국 곳곳을 찾아다니며 안내 팻말을 계속 세우고 기록해 나가겠습니다.</strong>
         </p>
         <div class="story-regions">
@@ -1329,6 +1452,48 @@
         console.warn('홈페이지 미디어 시트 불러오기 대기 중:', err);
       }
     }
+
+    // =========================================================
+    // 가벼운 스크롤 효과 (읽기 진행 막대 + 글자 채우기)
+    // =========================================================
+    (function initScrollEffects() {
+      const progressBar = document.getElementById('readProgressBar');
+      const fillEls = Array.from(document.querySelectorAll('.scroll-fill-text'));
+      let ticking = false;
+
+      function updateOnScroll() {
+        ticking = false;
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) {
+          progressBar.style.width = `${pct.toFixed(2)}%`;
+        }
+
+        const vh = window.innerHeight || 800;
+        const startLine = vh * 0.9;
+        const endLine = vh * 0.42;
+
+        fillEls.forEach(el => {
+          const rect = el.getBoundingClientRect();
+          // 요소 상단이 화면 하단(90%)에서 중앙(42%)으로 올라오는 동안 0% -> 100% 채우기
+          const raw = (startLine - rect.top) / (startLine - endLine);
+          const clamped = Math.min(1, Math.max(0, raw));
+          el.style.setProperty('--fill-pct', `${(clamped * 100).toFixed(1)}%`);
+        });
+      }
+
+      function requestTick() {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateOnScroll);
+        }
+      }
+
+      window.addEventListener('scroll', requestTick, { passive: true });
+      window.addEventListener('resize', requestTick, { passive: true });
+      updateOnScroll();
+    })();
 
     loadHomepageMedia();
   </script>

@@ -30,6 +30,8 @@
       --era-democracy-bg: #dbeafe;
       --era-girl: #5b21b6;
       --era-girl-bg: #ede9fe;
+      --era-dmz: #047857;
+      --era-dmz-bg: #d1fae5;
       --status-green: #047857;
       --status-green-bg: #d1fae5;
       --shadow-lg: 0 10px 25px -5px rgba(15, 23, 42, 0.14), 0 4px 10px -4px rgba(15, 23, 42, 0.08);
@@ -134,6 +136,7 @@
     .hover-era-war { background: var(--era-war-bg); color: var(--era-war); }
     .hover-era-dem { background: var(--era-democracy-bg); color: var(--era-democracy); }
     .hover-era-girl { background: var(--era-girl-bg); color: var(--era-girl); }
+    .hover-era-dmz { background: var(--era-dmz-bg); color: var(--era-dmz); }
     .hover-place-title {
       font-size: 13.5px;
       font-weight: 800;
@@ -161,6 +164,18 @@
     #map.zoom-mid .img-marker-wrap img { width: 32px; height: 32px; }
     #map.zoom-near .img-marker-wrap img { width: 40px; height: 40px; }
     .img-marker-wrap img.bg-multiply-fallback { mix-blend-mode: multiply; }
+
+    /* DMZ 코스 시작/도착 마커 */
+    .dmz-point-pin {
+      width: 24px; height: 24px; border-radius: 50%;
+      background: #059669; color: #fff; font-size: 11px; font-weight: 900;
+      border: 2.5px solid #fff; box-shadow: 0 3px 8px rgba(5, 150, 105, 0.4);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .dmz-point-pin.selected {
+      width: 30px; height: 30px; background: #047857; font-size: 12px;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.28), 0 4px 10px rgba(4, 120, 87, 0.45);
+    }
 
     /* 마커 클러스터 스타일 */
     .yeogiro-cluster { background: transparent; border: none; }
@@ -216,6 +231,7 @@
       min-width: 0;
     }
     .era-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .era-chip.dmz-chip.active { background: #059669; border-color: #059669; color: #fff; }
     .era-chip-label { display: flex; align-items: center; gap: 6px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
     .era-count { font-size: 11px; opacity: 0.75; flex-shrink: 0; }
@@ -245,6 +261,7 @@
       cursor: pointer; transition: all 0.15s ease;
     }
     .place-card:hover, .place-card.selected { border-color: var(--primary); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08); }
+    .place-card.dmz-selected { border-color: #059669; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.16); background: #f0fdf9; }
     .card-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-bottom: 7px; }
     .badge { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
     .badge-status { background: #f1f5f9; color: #334155; }
@@ -333,6 +350,14 @@
     .nav-kakao { background: #fee500; color: #191919; }
     .nav-naver { background: #03c75a; color: #fff; }
     .nav-google { background: #1e293b; color: #fff; }
+    .dmz-walk-cta {
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      width: 100%; text-decoration: none; padding: 12px 14px; border-radius: 12px;
+      background: #0f766e; color: #fff; font-size: 13.5px; font-weight: 800;
+      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.24); margin-bottom: 8px;
+      transition: opacity 0.15s;
+    }
+    .dmz-walk-cta:hover { opacity: 0.93; }
 
     /* 우측 하단 지도 종류 전환 */
     .layer-switcher {
@@ -595,13 +620,13 @@
       <input type="text" class="search-input" id="searchInput" placeholder="장소명, 지역, 사건 내용 검색..." />
       <div class="era-filters" id="eraFilters"></div>
       <div class="sub-filter-row">
-        <label class="check-label">
+        <label class="check-label" id="signOnlyWrap">
           <input type="checkbox" id="signOnlyCheck" />
           <span>팻말 설치 완료만 보기</span>
         </label>
         <span id="totalVisibleText">총 0곳</span>
       </div>
-      <div class="sub-filter-extra">
+      <div class="sub-filter-extra" id="subFilterExtra">
         <label class="check-label">
           <input type="checkbox" id="memorialOnlyCheck" />
           <span>추모비 있음만 보기</span>
@@ -644,6 +669,7 @@
     </div>
 
     <div class="detail-ref" id="detailRef" style="display:none;"></div>
+    <div id="detailExtraCta"></div>
     <div class="nav-btns" id="detailNavBtns"></div>
   </section>
 
@@ -785,9 +811,12 @@
     const APP_CONFIG = {
       ADMIN_PIN: '061%',
       DEFAULT_SHEET_URL: 'https://docs.google.com/spreadsheets/d/1RjhEit0ozq7z2hUIghxle9KH3aEB6ByUbQgTlR2A478/export?format=csv',
+      DMZ_SHEET_URL: 'https://docs.google.com/spreadsheets/d/1RjhEit0ozq7z2hUIghxle9KH3aEB6ByUbQgTlR2A478/gviz/tq?tqx=out:csv&sheet=DMZ%ED%8F%89%ED%99%94%EC%9D%98%EA%B8%B8',
       DEFAULT_REPORT_API_URL: 'https://script.google.com/macros/s/AKfycbwow2a0a9IdCadSnwT_IjBOVU0GA7OzYjiN2I_iT1BeCllOwrIUCFCPG3mjB9MBQE68/exec',
       DEFAULT_FORM_URL: ''
     };
+
+    const DMZ_FILTER_KEY = '__DMZ_PEACE_TRAIL__';
 
     function getAssetCandidates(filename) {
       return [
@@ -1047,6 +1076,7 @@
     ];
 
     let allPlaces = [];
+    let dmzCourses = [];
     let currentEra = 'ALL';
     let signOnly = false;
     let memorialOnly = false;
@@ -1054,8 +1084,10 @@
     let rightPerpOnly = false;
     let searchQuery = '';
     let selectedPlaceId = null;
+    let selectedDmzCourseId = null;
     let markerClusterGroup = null;
     let directMarkersLayer = null;
+    let dmzLayerGroup = null;
     let map = null;
     let tileLayers = {};
 
@@ -1147,6 +1179,21 @@
       return null;
     }
 
+    function parseGpxJsonCoords(raw) {
+      const txt = (raw || '').trim();
+      if (!txt || !txt.startsWith('[')) return null;
+      try {
+        const arr = JSON.parse(txt);
+        if (!Array.isArray(arr) || arr.length < 2) return null;
+        const valid = arr
+          .filter(p => Array.isArray(p) && p.length >= 2 && !isNaN(Number(p[0])) && !isNaN(Number(p[1])))
+          .map(p => [Number(p[0]), Number(p[1])]);
+        return valid.length >= 2 ? valid : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
     function updateMapZoomClass() {
       const mapEl = document.getElementById('map');
       if (!mapEl || !map) return;
@@ -1218,6 +1265,7 @@
       }
 
       directMarkersLayer = L.layerGroup();
+      dmzLayerGroup = L.layerGroup().addTo(map);
       markerClusterGroup.addTo(map);
 
       map.on('click', (e) => {
@@ -1331,7 +1379,7 @@
         return;
       }
       const p = editedTargetPlace || {
-        era: currentEra !== 'ALL' ? currentEra : '한국전쟁',
+        era: (currentEra !== 'ALL' && currentEra !== DMZ_FILTER_KEY) ? currentEra : '한국전쟁',
         name: '새 현장 명칭 입력',
         address: '주소 입력',
         description: '',
@@ -1434,6 +1482,59 @@
       adminText.textContent = adminMsg;
     }
 
+    // DMZ평화의길 탭 별도 로드
+    async function loadDmzCoursesData() {
+      try {
+        const bustUrl = `${APP_CONFIG.DMZ_SHEET_URL}&_t=${Date.now()}&r=${Math.random().toString(36).slice(2)}`;
+        const res = await fetch(bustUrl, { cache: 'no-store' });
+        if (!res.ok) return;
+        const text = await res.text();
+        if (text.trim().startsWith('<')) return;
+
+        const rows = parseCSV(text);
+        const parsed = [];
+        for (let i = 1; i < rows.length; i++) {
+          const r = rows[i];
+          if (!r || r.length < 8) continue;
+          const courseNo = (r[0] || '').trim();
+          const name = (r[1] || '').trim();
+          const region = (r[2] || '').trim();
+          const distRaw = (r[3] || '').trim();
+          const distNum = parseFloat(distRaw.replace(/[^0-9.]/g, ''));
+          const startLat = parseFloat((r[4] || '').replace(/,/g, '').trim());
+          const startLng = parseFloat((r[5] || '').replace(/,/g, '').trim());
+          const endLat = parseFloat((r[6] || '').replace(/,/g, '').trim());
+          const endLng = parseFloat((r[7] || '').replace(/,/g, '').trim());
+          const description = (r[8] || '').trim();
+          const media = (r[9] || '').trim();
+          const gpxCoords = parseGpxJsonCoords(r[10]);
+
+          if (!name) continue;
+          const hasStartEnd = !isNaN(startLat) && !isNaN(startLng) && !isNaN(endLat) && !isNaN(endLng);
+          if (!gpxCoords && !hasStartEnd) continue;
+
+          const pathCoords = gpxCoords || [[startLat, startLng], [endLat, endLng]];
+          parsed.push({
+            id: `dmz_${courseNo || i}`,
+            courseNo: courseNo || String(i),
+            name,
+            region,
+            distKm: !isNaN(distNum) && distNum > 0 ? Number(distNum.toFixed(1)) : null,
+            startLat: hasStartEnd ? startLat : pathCoords[0][0],
+            startLng: hasStartEnd ? startLng : pathCoords[0][1],
+            endLat: hasStartEnd ? endLat : pathCoords[pathCoords.length - 1][0],
+            endLng: hasStartEnd ? endLng : pathCoords[pathCoords.length - 1][1],
+            description,
+            media,
+            pathCoords
+          });
+        }
+        dmzCourses = parsed;
+      } catch (e) {
+        // DMZ 탭 로드 실패 시 기존 목록 유지
+      }
+    }
+
     async function loadPlacesData(showNotifyToast = false) {
       const savedUrl = localStorage.getItem('peace_sheet_url') || APP_CONFIG.DEFAULT_SHEET_URL;
       const csvBaseUrl = normalizeSheetCsvUrl(savedUrl);
@@ -1441,6 +1542,7 @@
       if (!csvBaseUrl) {
         allPlaces = [...FALLBACK_PLACES];
         updateSyncStatusUI(false, '● 기본 현장 데이터 표시 중', '시트 URL이 설정되지 않았습니다');
+        await loadDmzCoursesData();
         renderApp();
         return;
       }
@@ -1450,7 +1552,10 @@
       try {
         const sep = csvBaseUrl.includes('?') ? '&' : '?';
         const bustUrl = `${csvBaseUrl}${sep}_t=${Date.now()}&r=${Math.random().toString(36).slice(2)}`;
-        const res = await fetch(bustUrl, { cache: 'no-store' });
+        const [res] = await Promise.all([
+          fetch(bustUrl, { cache: 'no-store' }),
+          loadDmzCoursesData()
+        ]);
         if (!res.ok) throw new Error('Network error');
         const csvText = await res.text();
         const rows = parseCSV(csvText);
@@ -1484,7 +1589,7 @@
         if (parsed.length > 0) {
           allPlaces = parsed;
           updateSyncStatusUI(true, '● 구글 시트 실시간 연동 중', '구글 시트 실시간 동기화 완료');
-          if (showNotifyToast) showToast(`구글 시트에서 ${parsed.length}곳의 데이터를 불러왔습니다.`);
+          if (showNotifyToast) showToast(`구글 시트에서 ${parsed.length}곳(DMZ ${dmzCourses.length}코스)을 불러왔습니다.`);
         } else {
           allPlaces = [...FALLBACK_PLACES];
           updateSyncStatusUI(false, '● 시트 데이터 없음 (기본 표시)', '시트에 유효한 행이 없습니다');
@@ -1660,6 +1765,16 @@
       `;
     }
 
+    function buildDmzTooltipHtml(course) {
+      const distStr = course.distKm ? ` (${course.distKm}km)` : '';
+      return `
+        <div class="hover-row-inline">
+          <span class="hover-era-tag hover-era-dmz">DMZ ${escapeHtml(course.courseNo)}코스</span>
+          <span class="hover-place-title">${escapeHtml(course.name)}${distStr}</span>
+        </div>
+      `;
+    }
+
     function renderCategoryFilters() {
       const categories = getActiveCategories();
       const filterEl = document.getElementById('eraFilters');
@@ -1673,6 +1788,8 @@
       `;
       allBtn.onclick = () => {
         currentEra = 'ALL';
+        selectedDmzCourseId = null;
+        document.getElementById('detailSheet').classList.remove('open');
         renderApp();
       };
       filterEl.appendChild(allBtn);
@@ -1688,9 +1805,31 @@
         `;
         btn.onclick = () => {
           currentEra = cat;
+          selectedDmzCourseId = null;
+          document.getElementById('detailSheet').classList.remove('open');
           renderApp();
         };
         filterEl.appendChild(btn);
+
+        // [평화의 소녀상] 버튼 바로 옆에 🟢 DMZ 평화의 길 버튼 추가
+        if (cat === '평화의 소녀상') {
+          const dmzBtn = document.createElement('button');
+          dmzBtn.className = `era-chip dmz-chip ${currentEra === DMZ_FILTER_KEY ? 'active' : ''}`;
+          dmzBtn.innerHTML = `
+            <span class="era-chip-label"><i class="dot" style="background:#10b981"></i>DMZ 평화의 길</span>
+            <span class="era-count">${dmzCourses.length}</span>
+          `;
+          dmzBtn.onclick = () => {
+            const wasDmz = currentEra === DMZ_FILTER_KEY;
+            currentEra = DMZ_FILTER_KEY;
+            selectedPlaceId = null;
+            selectedDmzCourseId = null;
+            document.getElementById('detailSheet').classList.remove('open');
+            renderApp();
+            if (!wasDmz) fitAllDmzCourses();
+          };
+          filterEl.appendChild(dmzBtn);
+        }
       });
 
       const repEraSelect = document.getElementById('repEra');
@@ -1709,7 +1848,11 @@
 
     function updateSelectedCardUI() {
       document.querySelectorAll('.place-card').forEach(el => {
-        el.classList.toggle('selected', el.dataset.placeId === selectedPlaceId);
+        if (currentEra === DMZ_FILTER_KEY) {
+          el.classList.toggle('dmz-selected', el.dataset.dmzId === selectedDmzCourseId);
+        } else {
+          el.classList.toggle('selected', el.dataset.placeId === selectedPlaceId);
+        }
       });
     }
 
@@ -1730,8 +1873,176 @@
       return /(군경|치안대|경찰|국군|보도연맹|예비검속|부역|형무소|토벌|태극단|우익)/.test(text);
     }
 
+    function fitAllDmzCourses() {
+      const pts = [];
+      dmzCourses.forEach(c => {
+        if (Array.isArray(c.pathCoords) && c.pathCoords.length > 0) {
+          pts.push(c.pathCoords[0], c.pathCoords[c.pathCoords.length - 1]);
+        }
+      });
+      if (pts.length >= 2) {
+        map.fitBounds(L.latLngBounds(pts), { padding: [45, 45], maxZoom: 11 });
+      }
+    }
+
+    function renderDmzMode() {
+      const listEl = document.getElementById('placeList');
+      listEl.innerHTML = '';
+
+      // 기존 마커 숨기기
+      markerClusterGroup.clearLayers();
+      directMarkersLayer.clearLayers();
+      dmzLayerGroup.clearLayers();
+
+      // DMZ 모드에서는 역사 현장 전용 체크박스 숨김
+      document.getElementById('signOnlyWrap').style.visibility = 'hidden';
+      document.getElementById('subFilterExtra').style.display = 'none';
+
+      const filtered = dmzCourses.filter(c => {
+        if (!searchQuery) return true;
+        const hay = `${c.courseNo}코스 ${c.name} ${c.region} ${c.description}`.toLowerCase();
+        return hay.includes(searchQuery.toLowerCase());
+      });
+
+      document.getElementById('totalVisibleText').textContent = `총 ${filtered.length}개 코스`;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div style="padding:20px; text-align:center; font-size:13px; color:var(--text-sub);">표시할 DMZ 평화의 길 코스가 없습니다.</div>`;
+        return;
+      }
+
+      filtered.forEach(course => {
+        const isSelected = course.id === selectedDmzCourseId;
+        const mediaItems = extractMediaItems(course.media);
+        const hasVideo = mediaItems.some(m => m.type === 'youtube');
+        const hasPhoto = mediaItems.some(m => m.type === 'image');
+
+        // 좌측 코스 카드
+        const card = document.createElement('div');
+        card.className = `place-card ${isSelected ? 'dmz-selected' : ''}`;
+        card.dataset.dmzId = course.id;
+        card.innerHTML = `
+          <div class="card-badges">
+            <span class="badge" style="background:var(--era-dmz-bg);color:var(--era-dmz);">DMZ ${escapeHtml(course.courseNo)}코스</span>
+            ${course.distKm ? `<span class="badge badge-status done">${course.distKm} km</span>` : ''}
+            ${hasVideo ? `<span class="badge badge-media">▶ 영상</span>` : ''}
+            ${hasPhoto ? `<span class="badge badge-status">📷 사진</span>` : ''}
+          </div>
+          <div class="card-title">${escapeHtml(course.name)}</div>
+          <div class="card-addr">${escapeHtml(course.region || 'DMZ 평화의 길')}</div>
+          <div class="card-desc">${escapeHtml(course.description || 'DMZ 평화의 길 구간입니다.')}</div>
+        `;
+        card.onclick = () => selectDmzCourse(course, true);
+        listEl.appendChild(card);
+
+        // 지도 경로선 (K열 GPX JSON 또는 시작~도착 연결)
+        const coords = course.pathCoords;
+        if (Array.isArray(coords) && coords.length >= 2) {
+          if (isSelected) {
+            L.polyline(coords, {
+              color: '#ffffff',
+              weight: 10,
+              opacity: 0.95,
+              lineCap: 'round',
+              lineJoin: 'round'
+            }).addTo(dmzLayerGroup);
+          }
+
+          const line = L.polyline(coords, {
+            color: isSelected ? '#047857' : '#10b981',
+            weight: isSelected ? 6 : 4.5,
+            opacity: isSelected ? 1 : 0.88,
+            lineCap: 'round',
+            lineJoin: 'round'
+          }).addTo(dmzLayerGroup);
+
+          line.bindTooltip(buildDmzTooltipHtml(course), {
+            sticky: true,
+            direction: 'top',
+            opacity: 1,
+            className: 'place-hover-tooltip'
+          });
+          line.on('click', () => selectDmzCourse(course, false));
+
+          // 코스 번호 시작점 마커
+          const pin = L.marker(coords[0], {
+            icon: L.divIcon({
+              className: '',
+              html: `<div class="dmz-point-pin ${isSelected ? 'selected' : ''}">${escapeHtml(course.courseNo)}</div>`,
+              iconSize: isSelected ? [30, 30] : [24, 24],
+              iconAnchor: isSelected ? [15, 15] : [12, 12]
+            }),
+            zIndexOffset: isSelected ? 500 : 100
+          }).addTo(dmzLayerGroup);
+
+          pin.bindTooltip(buildDmzTooltipHtml(course), {
+            direction: 'top',
+            offset: [0, -14],
+            opacity: 1,
+            className: 'place-hover-tooltip'
+          });
+          pin.on('click', () => selectDmzCourse(course, false));
+        }
+      });
+    }
+
+    function selectDmzCourse(course, closeSidebarOnMobile) {
+      selectedDmzCourseId = course.id;
+
+      if (Array.isArray(course.pathCoords) && course.pathCoords.length >= 2) {
+        map.fitBounds(L.latLngBounds(course.pathCoords), { padding: [55, 55], maxZoom: 14 });
+      } else {
+        map.flyTo([course.startLat, course.startLng], 12, { duration: 0.6 });
+      }
+
+      if (closeSidebarOnMobile && window.innerWidth <= 768) {
+        document.getElementById('sidebar').classList.add('closed');
+      }
+
+      const badgesEl = document.getElementById('detailBadges');
+      badgesEl.innerHTML = `
+        <span class="badge" style="background:var(--era-dmz-bg);color:var(--era-dmz);">DMZ 평화의 길 · ${escapeHtml(course.courseNo)}코스</span>
+        ${course.distKm ? `<span class="badge badge-status done">거리 ${course.distKm} km</span>` : ''}
+      `;
+
+      document.getElementById('detailTitle').textContent = course.name;
+      document.getElementById('detailAddr').textContent = course.region || 'DMZ 평화의 길';
+      document.getElementById('detailCoords').textContent = `출발 ${course.startLat.toFixed(5)}, ${course.startLng.toFixed(5)} → 도착 ${course.endLat.toFixed(5)}, ${course.endLng.toFixed(5)}`;
+      document.getElementById('detailDesc').textContent = course.description || '';
+
+      renderMediaSection(course.media);
+
+      document.getElementById('detailRef').style.display = 'none';
+      document.getElementById('detailExtraCta').innerHTML = `
+        <a class="dmz-walk-cta" href="walk.html">👣 평화 잇기 챌린지로 걷기 →</a>
+      `;
+
+      const encodedName = encodeURIComponent(course.name);
+      document.getElementById('detailNavBtns').innerHTML = `
+        <a class="nav-btn nav-kakao" href="https://map.kakao.com/link/to/${encodedName},${course.startLat},${course.startLng}" target="_blank" rel="noopener">출발지 카카오맵</a>
+        <a class="nav-btn nav-naver" href="https://map.naver.com/v5/search/${encodedName}" target="_blank" rel="noopener">네이버지도 보기</a>
+        <a class="nav-btn nav-google" href="https://www.google.com/maps/dir/?api=1&destination=${course.startLat},${course.startLng}" target="_blank" rel="noopener">출발지 구글지도</a>
+      `;
+
+      const detailSheet = document.getElementById('detailSheet');
+      detailSheet.scrollTop = 0;
+      detailSheet.classList.add('open');
+
+      renderDmzMode();
+    }
+
     function renderApp() {
       renderCategoryFilters();
+
+      if (currentEra === DMZ_FILTER_KEY) {
+        renderDmzMode();
+        return;
+      }
+
+      // 일반 역사 현장 모드: DMZ 선 비우고 기존 체크박스 복원
+      dmzLayerGroup.clearLayers();
+      document.getElementById('signOnlyWrap').style.visibility = 'visible';
+      document.getElementById('subFilterExtra').style.display = 'flex';
 
       const filtered = allPlaces.filter(p => {
         if (currentEra !== 'ALL' && p.era !== currentEra) return false;
@@ -1870,6 +2181,8 @@
         refEl.style.display = 'none';
       }
 
+      document.getElementById('detailExtraCta').innerHTML = '';
+
       const encodedName = encodeURIComponent(place.name);
       document.getElementById('detailNavBtns').innerHTML = `
         <a class="nav-btn nav-kakao" href="https://map.kakao.com/link/to/${encodedName},${place.lat},${place.lng}" target="_blank" rel="noopener">카카오맵 길찾기</a>
@@ -1904,7 +2217,12 @@
       document.getElementById('closeDetailBtn').onclick = () => {
         document.getElementById('detailSheet').classList.remove('open');
         selectedPlaceId = null;
-        updateSelectedCardUI();
+        if (currentEra === DMZ_FILTER_KEY) {
+          selectedDmzCourseId = null;
+          renderDmzMode();
+        } else {
+          updateSelectedCardUI();
+        }
       };
 
       document.getElementById('searchInput').oninput = (e) => {

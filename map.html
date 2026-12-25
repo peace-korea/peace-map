@@ -179,10 +179,34 @@
     .dmz-dir-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 9px; }
     .dmz-dir-btn { border: 1.5px solid #cbd5e1; background: #fff; color: var(--text-sub); border-radius: 10px; padding: 8px 6px; font-size: 11.5px; font-weight: 800; cursor: pointer; }
     .dmz-dir-btn.active { border-color: var(--accent); background: var(--accent); color: #fff; }
+
+    /* 요약 통계 3칸 + 획득 도장 코스별 드롭다운 */
     .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .stat-box { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 9px 8px; text-align: center; }
+    .stat-box { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 9px 8px; text-align: center; transition: border-color 0.15s, background 0.15s; }
+    .stat-box.clickable { cursor: pointer; }
+    .stat-box.clickable:hover, .stat-box.clickable.open { border-color: var(--accent); background: var(--accent-soft); }
     .stat-val { font-size: 15.5px; font-weight: 900; } .stat-val.accent { color: var(--accent); } .stat-val.gold { color: var(--gold); }
     .stat-lbl { font-size: 11px; color: var(--text-sub); margin-top: 3px; font-weight: 600; }
+    .stamp-dropdown-card {
+      background: #fff; border: 1.5px solid var(--accent-border); border-radius: 14px;
+      padding: 10px 11px; box-shadow: var(--shadow-sm); display: none; flex-direction: column; gap: 6px;
+    }
+    .stamp-dropdown-card.open { display: flex; }
+    .stamp-drop-row {
+      width: 100%; border: 1px solid var(--border); background: var(--bg-page);
+      border-radius: 10px; padding: 8px 10px; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 12.5px; font-weight: 800; color: var(--text-main); transition: border-color 0.15s, background 0.15s;
+    }
+    .stamp-drop-row:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .stamp-drop-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .stamp-drop-count { font-size: 12px; font-weight: 900; color: var(--accent); white-space: nowrap; }
+    .stamp-drop-all-btn {
+      width: 100%; border: none; background: var(--accent); color: #fff;
+      border-radius: 9px; padding: 8px; font-size: 12px; font-weight: 800; cursor: pointer; margin-top: 2px;
+    }
+    .stamp-drop-all-btn:hover { background: var(--accent-hover); }
+
     .quest-card { background: linear-gradient(135deg, #0f766e 0%, #115e59 100%); color: #fff; border-radius: 18px; padding: 15px; }
     .quest-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 8px; }
     .quest-course-pill { font-size: 11px; font-weight: 800; padding: 3px 9px 3px 5px; border-radius: 999px; background: rgba(255,255,255,0.18); display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
@@ -421,11 +445,26 @@
           </div>
         </div>
         <div class="course-summary-card" id="courseSummaryCard" style="display:none;"></div>
+
+        <!-- 요약 통계 3칸 (획득 도장 클릭 시 코스별 드롭다운) -->
         <div class="stats-grid">
           <div class="stat-box"><div class="stat-val accent" id="statTotalKm">0.0km</div><div class="stat-lbl">누적 거리</div></div>
-          <div class="stat-box"><div class="stat-val" id="statTotalStamps">0개</div><div class="stat-lbl">획득 도장</div></div>
-          <div class="stat-box"><div class="stat-val gold" id="statGoldStamps">0개</div><div class="stat-lbl">현장 인증 금색</div></div>
+          <div class="stat-box clickable" id="statStampsBox" role="button" tabindex="0" aria-expanded="false" title="클릭하여 코스별 도장 개수 보기">
+            <div class="stat-val" id="statTotalStamps">0개</div>
+            <div class="stat-lbl">획득 도장 ▾</div>
+          </div>
+          <div class="stat-box clickable" id="statGoldBox" role="button" tabindex="0" title="도장첩으로 이동">
+            <div class="stat-val gold" id="statGoldStamps">0개</div>
+            <div class="stat-lbl">현장 인증 금색</div>
+          </div>
         </div>
+
+        <!-- 획득 도장 코스별 드롭다운 -->
+        <div class="stamp-dropdown-card" id="stampBreakdownDrop">
+          <div id="stampBreakdownList" style="display:flex; flex-direction:column; gap:6px;"></div>
+          <button type="button" class="stamp-drop-all-btn" id="goStampBookAllBtn">🏅 도장첩 전체 보기 →</button>
+        </div>
+
         <div id="activeQuestArea"></div>
         <div class="card">
           <div class="card-title-row"><span class="card-title">오늘의 발걸음 기록하기</span><span class="mini-badge" id="workoutCourseBadge">코스</span></div>
@@ -1041,7 +1080,6 @@
       return cs.currentPos || { ...state.startPoint };
     }
 
-    // 모든 코스 공통: 다음 최적 코스 1곳만 자동 계산 (DMZ=번호 순차, 소녀상·한국전쟁=최근접)
     function getNextOptimalPlace(cid) {
       const cs = state.courses[cid];
       const pl = getCoursePlaces(cid);
@@ -1112,7 +1150,6 @@
         celQuizEl.innerHTML = buildDmzQuizBtnHtml(cNo, qUrl, 'celebrate', 'cel-btn');
       }
 
-      // 다음 최적 코스 1곳만 표시 & 즉시 이어가기
       const nextPlace = getNextOptimalPlace(cid);
       const wrap = document.getElementById('celNextSingleWrap');
       if (!nextPlace) {
@@ -1155,6 +1192,44 @@
       const cid = state.activeCourseId;
       if (cid !== 'dmz') { state.courses[cid].currentPos = null; state.courses[cid].activeLeg = null; await ensureActiveLeg(cid); }
       saveState(); await renderChallengeAll(); fitCurrentBounds(); showToast(`출발 기준점: ${name}`);
+    }
+
+    // 도장첩 탭으로 이동 + 특정 코스 아코디언 자동 펼치기
+    function openStampBookTab(courseId = null) {
+      document.getElementById('stampBreakdownDrop').classList.remove('open');
+      document.getElementById('statStampsBox').classList.remove('open');
+      document.getElementById('statStampsBox').setAttribute('aria-expanded', 'false');
+      document.querySelector('[data-tab="stampView"]').click();
+      if (courseId) {
+        const mapId = { girl: 'accGirl', war: 'accWar', dmz: 'accDmz' }[courseId];
+        if (mapId) {
+          const el = document.getElementById(mapId);
+          if (el) { el.open = true; el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+        }
+      }
+    }
+
+    // 획득 도장 코스별 드롭다운 내용 렌더링
+    function renderStampBreakdownDropdown() {
+      const listEl = document.getElementById('stampBreakdownList');
+      if (!listEl) return;
+      const items = [
+        { id: 'girl', name: '평화의 소녀상', count: state.stamps.filter(s => s.courseId === 'girl').length },
+        { id: 'war', name: '한국전쟁 추모 현장', count: state.stamps.filter(s => s.courseId === 'war').length },
+        { id: 'dmz', name: 'DMZ 평화의 길', count: state.stamps.filter(s => s.courseId === 'dmz').length }
+      ];
+      listEl.innerHTML = items.map(it => `
+        <button type="button" class="stamp-drop-row" data-open-course="${it.id}">
+          <span class="stamp-drop-left">
+            <span class="acc-icon sm">${buildStampImgHtml(it.id, 'normal', { emojiSize: '13px' })}</span>
+            <span>${it.name}</span>
+          </span>
+          <span class="stamp-drop-count">${it.count}개 →</span>
+        </button>
+      `).join('');
+      listEl.querySelectorAll('.stamp-drop-row').forEach(btn => {
+        btn.onclick = () => openStampBookTab(btn.dataset.openCourse);
+      });
     }
 
     function renderStampAccordion() {
@@ -1220,6 +1295,7 @@
       document.getElementById('statTotalKm').textContent = `${state.logs.reduce((s, l) => s + (l.km || 0), 0).toFixed(1)}km`;
       document.getElementById('statTotalStamps').textContent = `${state.stamps.length}개`;
       document.getElementById('statGoldStamps').textContent = `${state.stamps.filter(s => s.type === 'gold').length}개`;
+      renderStampBreakdownDropdown();
       document.getElementById('workoutCourseBadge').innerHTML = `${buildCourseBadgeIconHtml(def, true)}<span>${escapeHtml(def.name)}</span>`;
 
       const qa = document.getElementById('activeQuestArea');
@@ -1278,7 +1354,6 @@
       window._lastBounds = pts;
     }
 
-    // 다음 최적 코스 1곳 카드 렌더링
     function renderNextOptimalCard() {
       const cid = state.activeCourseId;
       const next = getNextOptimalPlace(cid);
@@ -1322,6 +1397,20 @@
       document.getElementById('toggleSidebarBtn').onclick = () => (appMode === 'explore' ? document.getElementById('exploreSidebar') : document.getElementById('challengeSidebar')).classList.toggle('closed');
       document.getElementById('closeExploreSidebarBtn').onclick = () => document.getElementById('exploreSidebar').classList.add('closed');
       document.getElementById('closeDetailBtn').onclick = () => document.getElementById('detailSheet').classList.remove('open');
+
+      // 획득 도장 클릭 -> 코스별 드롭다운 토글 / 현장 인증 금색 클릭 -> 도장첩 바로가기
+      const stampsBox = document.getElementById('statStampsBox');
+      const stampsDrop = document.getElementById('stampBreakdownDrop');
+      const toggleStampDrop = () => {
+        const isOpen = stampsDrop.classList.toggle('open');
+        stampsBox.classList.toggle('open', isOpen);
+        stampsBox.setAttribute('aria-expanded', String(isOpen));
+      };
+      stampsBox.onclick = toggleStampDrop;
+      stampsBox.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleStampDrop(); } };
+      document.getElementById('goStampBookAllBtn').onclick = () => openStampBookTab(null);
+      document.getElementById('statGoldBox').onclick = () => openStampBookTab(null);
+      document.getElementById('statGoldBox').onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openStampBookTab(null); } };
 
       document.getElementById('searchInput').oninput = (e) => { searchQuery = e.target.value.trim(); renderExploreApp(); };
       document.getElementById('signOnlyCheck').onchange = (e) => { signOnly = e.target.checked; renderExploreApp(); };

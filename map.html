@@ -90,12 +90,12 @@
     .walk-node-pin { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 3px solid #7c3aed; }
     .walk-flag-pin { width: 32px; height: 32px; border-radius: 50%; background: #7c3aed; color: #fff; border: 2.5px solid #fff; display: flex; align-items: center; justify-content: center; font-size: 15px; }
 
-    /* 공통 사이드바 (일반 지도용 & 챌린지용) */
+    /* 공통 사이드바 */
     .sidebar { position: fixed; top: 58px; left: 0; bottom: 0; width: 360px; max-width: 88vw; background: #fff; border-right: 1px solid var(--border); z-index: 900; display: flex; flex-direction: column; transform: translateX(0); transition: transform 0.24s ease, height 0.24s ease; box-shadow: 4px 0 20px rgba(15,23,42,0.07); }
     .sidebar.closed { transform: translateX(-103%); }
     .sidebar.challenge-width { width: 410px; max-width: 92vw; }
 
-    /* 일반 지도 사이드바 내부 (원래 UI 그대로) */
+    /* 일반 지도 사이드바 내부 */
     .sidebar-head { padding: 14px 16px 12px; border-bottom: 1px solid var(--border); background: #fff; }
     .sidebar-title-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
     .sidebar-title { font-size: 15px; font-weight: 800; }
@@ -155,7 +155,7 @@
     .panel-body { flex: 1; overflow-y: auto; padding: 14px; background: var(--bg-page); display: flex; flex-direction: column; gap: 12px; }
     .card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 14px; box-shadow: var(--shadow-sm); }
     .card-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
-    .mini-badge { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); max-width: 185px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mini-badge { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); max-width: 210px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .mini-badge.gold { background: var(--gold-bg); color: #92400e; border-color: var(--gold-border); }
     .mini-badge.gray { background: #f1f5f9; color: #64748b; border-color: #e2e8f0; }
     .carry-banner { background: linear-gradient(135deg, #fff1f2 0%, #fef3c7 100%); border: 1.5px solid #fb7185; border-radius: 14px; padding: 11px 13px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -210,9 +210,31 @@
     .course-card { background: #fff; border: 1.5px solid var(--border); border-radius: 15px; padding: 13px 14px; cursor: pointer; text-align: left; width: 100%; }
     .course-card.active { border-color: var(--accent); background: var(--accent-soft); }
     .course-card.locked { opacity: 0.65; cursor: not-allowed; }
-    .stamp-card { border: 1px solid var(--border); border-radius: 13px; padding: 12px; background: #fff; display: flex; gap: 10px; }
+
+    /* 도장첩 & DMZ 34개 코스 도장판 */
+    .stamp-card { border: 1px solid var(--border); border-radius: 13px; padding: 12px; background: #fff; display: flex; gap: 10px; align-items: center; }
     .stamp-card.gold { border-color: var(--gold-border); background: #fffbeb; }
-    .stamp-icon { width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 19px; background: var(--accent-soft); }
+    .stamp-icon { width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 19px; background: var(--accent-soft); padding: 3px; overflow: hidden; border: 1.5px solid var(--accent-border); }
+    .stamp-card.gold .stamp-icon { background: var(--gold-bg); border-color: var(--gold-border); }
+    .stamp-icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .dmz-stamp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    @media (min-width: 420px) { .dmz-stamp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .dmz-stamp-cell { border: 1px solid var(--border); border-radius: 12px; padding: 9px 7px; background: #f8fafc; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; min-width: 0; }
+    .dmz-stamp-cell.earned { background: var(--era-dmz-bg); border-color: var(--accent-border); }
+    .dmz-stamp-thumb { width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+    .dmz-stamp-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .dmz-stamp-no { font-size: 11px; font-weight: 900; color: var(--text-sub); }
+    .dmz-stamp-cell.earned .dmz-stamp-no { color: var(--era-dmz); }
+    .dmz-stamp-name { font-size: 11px; font-weight: 700; color: var(--text-muted); line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; width: 100%; }
+    .dmz-stamp-cell.earned .dmz-stamp-name { color: var(--text-main); }
+    .dmz-quiz-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; margin-top: 4px; padding: 5px 7px; border-radius: 8px; background: var(--era-dmz); color: #fff; text-decoration: none; font-size: 10.5px; font-weight: 800; line-height: 1.25; width: 100%; }
+    .dmz-quiz-btn:hover { background: var(--accent-hover); }
+    .dmz-quiz-btn.cel-btn { width: auto; padding: 8px 12px; font-size: 12.5px; border-radius: 10px; margin-top: 4px; margin-bottom: 6px; }
+    .dmz-stamp-hint { font-size: 11.5px; color: var(--text-muted); margin-top: 9px; text-align: center; }
+
+    .cel-stamp-visual { width: 82px; height: 82px; margin: 0 auto 6px; display: flex; align-items: center; justify-content: center; font-size: 42px; }
+    .cel-stamp-visual img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
     .log-row { display: flex; justify-content: space-between; padding: 8px 10px; border-radius: 10px; background: var(--bg-page); border: 1px solid var(--border); font-size: 12px; }
     .demo-notice-box { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; border-radius: 11px; padding: 9px 11px; font-size: 11.8px; font-weight: 700; margin-bottom: 10px; }
     .rank-subtabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; background: #f1f5f9; padding: 4px; border-radius: 11px; margin-bottom: 10px; }
@@ -273,67 +295,21 @@
       .btn-report, .btn-admin { padding: 6px 9px; font-size: 11.5px; }
     }
 
-    /* [수정 1] 모바일 480px 이하(390px·384px 포함): 모드 전환 탭을 2행으로 내려 겹침 완전 해소 */
+    /* 모바일 480px 이하(390px·384px 포함): 모드 전환 탭 2행 유지 */
     @media (max-width: 480px) {
-      .app-header {
-        height: 96px;
-        flex-wrap: wrap;
-        align-content: center;
-        padding: 6px 10px;
-        gap: 6px;
-      }
-      .header-left {
-        display: contents;
-      }
-      .menu-btn {
-        order: 1;
-        height: 32px;
-        padding: 0 9px;
-        font-size: 12px;
-      }
-      .brand-link {
-        order: 2;
-        margin-right: auto;
-      }
-      .brand-logo-img {
-        height: 30px;
-        max-width: 68px;
-      }
-      .header-right {
-        order: 3;
-        gap: 5px;
-      }
-      .mode-switcher {
-        order: 4;
-        flex: 0 0 100%;
-        width: 100%;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-      }
-      .mode-tab {
-        justify-content: center;
-        padding: 6px 8px;
-        font-size: 12px;
-      }
-      .btn-report, .btn-admin {
-        padding: 6px 8px;
-        font-size: 11px;
-      }
-      .profile-pill {
-        height: 32px;
-        padding: 0 8px 0 4px;
-        font-size: 11.5px;
-      }
-      #headerNickText {
-        max-width: 72px;
-      }
-      .icon-btn {
-        height: 32px;
-        padding: 0 8px;
-      }
-      #map, .sidebar {
-        top: 96px;
-      }
+      .app-header { height: 96px; flex-wrap: wrap; align-content: center; padding: 6px 10px; gap: 6px; }
+      .header-left { display: contents; }
+      .menu-btn { order: 1; height: 32px; padding: 0 9px; font-size: 12px; }
+      .brand-link { order: 2; margin-right: auto; }
+      .brand-logo-img { height: 30px; max-width: 68px; }
+      .header-right { order: 3; gap: 5px; }
+      .mode-switcher { order: 4; flex: 0 0 100%; width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+      .mode-tab { justify-content: center; padding: 6px 8px; font-size: 12px; }
+      .btn-report, .btn-admin { padding: 6px 8px; font-size: 11px; }
+      .profile-pill { height: 32px; padding: 0 8px 0 4px; font-size: 11.5px; }
+      #headerNickText { max-width: 72px; }
+      .icon-btn { height: 32px; padding: 0 8px; }
+      #map, .sidebar { top: 96px; }
     }
   </style>
 </head>
@@ -367,7 +343,7 @@
     </div>
   </header>
 
-  <!-- 1. 일반 지도 전용 사이드바 (원래 UI 100% 유지) -->
+  <!-- 1. 일반 지도 전용 사이드바 -->
   <aside class="sidebar" id="exploreSidebar" style="display:none;">
     <div class="sidebar-head">
       <div class="sidebar-title-row">
@@ -469,9 +445,18 @@
         <div style="display:flex; flex-direction:column; gap:9px;" id="courseListContainer"></div>
       </div>
 
+      <!-- 도장첩 탭: DMZ 34코스 도장판 + 획득한 도장 + 최근 기록 -->
       <div id="stampView" class="tab-view" style="display:none; flex-direction:column; gap:12px;">
         <div class="card">
-          <div class="card-title-row"><span class="card-title">🏅 획득한 스탬프</span><span class="mini-badge gold" id="stampSummaryBadge">총 0개</span></div>
+          <div class="card-title-row">
+            <span class="card-title">🕊️ DMZ 평화의 길 34개 코스 도장</span>
+            <span class="mini-badge" id="dmzStampProgress">획득 0/34</span>
+          </div>
+          <div class="dmz-stamp-grid" id="dmzStampGrid"></div>
+          <p class="dmz-stamp-hint">코스 도장을 획득하면 그 코스의 1분 통일 퀴즈가 열립니다.</p>
+        </div>
+        <div class="card">
+          <div class="card-title-row"><span class="card-title">🏅 획득한 도장</span><span class="mini-badge gold" id="stampSummaryBadge">총 0개</span></div>
           <div style="display:flex; flex-direction:column; gap:8px;" id="stampListContainer"></div>
         </div>
         <div class="card">
@@ -580,12 +565,13 @@
       <div class="modal-head"><span class="modal-title">🎉 목표 달성!</span><button class="modal-close" id="closeCelebrateBtn">✕</button></div>
       <div style="text-align:center;">
         <div class="carry-banner" id="celCarryBanner" style="display:none; margin-bottom:10px; text-align:left;"><div class="carry-banner-text" id="celCarryText"></div></div>
-        <div style="font-size:40px;" id="celEmoji">📍</div>
-        <div class="mini-badge" id="celBadge" style="margin:6px 0;">📍 걸음 완주 스탬프</div>
+        <div class="cel-stamp-visual" id="celEmoji">📍</div>
+        <div class="mini-badge" id="celBadge" style="margin:6px 0;">📍 평화 도장</div>
         <h3 style="font-size:17px; font-weight:900;" id="celTitle"></h3>
         <div style="font-size:12px; color:var(--text-sub); margin-bottom:8px;" id="celMeta"></div>
         <div style="text-align:left; font-size:12.5px; background:var(--bg-page); padding:10px; border-radius:10px; margin-bottom:8px;" id="celDesc"></div>
         <div id="celYtWrap" style="text-align:left;"></div>
+        <div id="celQuizWrap" style="text-align:left;"></div>
         <div style="text-align:left; border-top:1px solid var(--border); padding-top:10px; margin-top:8px;">
           <div style="font-size:14px; font-weight:900; margin-bottom:6px;">다음으로 어디까지 이어갈까요?</div>
           <select class="period-select" id="celTargetDaysSelect"></select>
@@ -625,6 +611,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
+    const DMZ_STAMP_SRC = './dmz_stamp.png';
     const APP_CONFIG = {
       ADMIN_PIN: '061%',
       DEFAULT_SHEET_URL: 'https://docs.google.com/spreadsheets/d/1RjhEit0ozq7z2hUIghxle9KH3aEB6ByUbQgTlR2A478/export?format=csv',
@@ -665,6 +652,29 @@
     let selectedPlaceId = null, selectedDmzCourseId = null, pickingStartOnMap = false, selectedCandidateId = null, currentRankTab = 'weekKm';
     let map, tileLayers = {}, markerClusterGroup, dmzLayerGroup, challengeLayerGroup;
     const routeCache = {}, cutoutCache = {};
+
+    // 도장 이미지 안전 폴백 (1회 폴백 후 이모지 전환, 무한 루프 방지)
+    window.onStampImgErr = (img, fbUrl, emoji) => {
+      if (!img.dataset.fb && fbUrl) { img.dataset.fb = '1'; img.src = fbUrl; }
+      else { img.outerHTML = `<span style="font-size:${img.dataset.esize || '20px'};line-height:1;">${emoji}</span>`; }
+    };
+    function buildStampImgHtml(courseId, stampType = 'normal', { lazy = false, emojiSize = '20px' } = {}) {
+      const alt = stampType === 'gold' ? '기억 도장' : '평화 도장';
+      const fallbackEmoji = courseId === 'dmz' ? '🕊️' : (stampType === 'gold' ? '🏆' : '📍');
+      const lazyAttr = lazy ? ' loading="lazy"' : '';
+      let src = '', fb = '';
+      if (courseId === 'girl') { src = '마커이미지/평화나비.png'; fb = './평화나비.png'; }
+      else if (courseId === 'war') { src = cutoutCache['한국전쟁.png'] || './한국전쟁.png'; fb = '마커이미지/한국전쟁.png'; }
+      else if (courseId === 'dmz') { src = DMZ_STAMP_SRC; fb = DMZ_STAMP_SRC === './dmz_stamp.png' ? '마커이미지/dmz_stamp.png' : './dmz_stamp.png'; }
+      else { return `<span style="font-size:${emojiSize};line-height:1;">${fallbackEmoji}</span>`; }
+      const loadAttr = courseId === 'war' ? ` onload="onMkLoad(this,'한국전쟁.png')"` : '';
+      return `<img src="${src}" alt="${alt}"${lazyAttr} data-esize="${emojiSize}"${loadAttr} onerror="onStampImgErr(this,'${fb}','${fallbackEmoji}')" />`;
+    }
+    function buildDmzQuizBtnHtml(courseNo, quizUrl, placement, extraCls = '') {
+      if (!isYt(quizUrl)) return '';
+      const vid = ytId(quizUrl);
+      return `<a class="dmz-quiz-btn ${extraCls}" href="${escapeHtml(quizUrl)}" target="_blank" rel="noopener noreferrer" data-ga-event="dmz_quiz_click" data-course-no="${escapeHtml(courseNo)}" data-video-id="${escapeHtml(vid)}" data-placement="${placement}">🎬 이 코스 1분 통일 퀴즈 풀기</a>`;
+    }
 
     function defaultAvatar() { return { type: 'memoji', index: 1, photoData: '', ringColor: '#e11d48' }; }
     function normalizeAvatar(r) {
@@ -744,7 +754,6 @@
     function makeMarkerIcon(eraOrCid, { isVisited = false, isGold = false, isTarget = false } = {}) {
       const s = String(eraOrCid || ''), f = (s === 'girl' || s.includes('소녀상')) ? '평화나비.png' : (s === 'war' || s.includes('한국전쟁')) ? '한국전쟁.png' : null;
       if (f) {
-        // [수정 2] 한국전쟁.png는 루트 './한국전쟁.png'로 직접 연결해 404 콘솔 에러 제거
         const src = cutoutCache[f] || (f === '한국전쟁.png' ? './한국전쟁.png' : `마커이미지/${f}`), da = cutoutCache[f] ? 'data-done="1"' : '';
         const b = isVisited ? `<span class="marker-done-badge ${isGold ? 'gold' : ''}">${isGold ? '🏆' : '✅'}</span>` : '';
         const r = isTarget ? '<span class="marker-target-ring"></span>' : '';
@@ -804,7 +813,8 @@
             const name = (r[1] || '').trim(), sLat = parseFloat((r[4]||'').replace(/,/g,'')), sLng = parseFloat((r[5]||'').replace(/,/g,'')), eLat = parseFloat((r[6]||'').replace(/,/g,'')), eLng = parseFloat((r[7]||'').replace(/,/g,''));
             const gpx = parseGpx(r[10]); if (!name || (!gpx && (isNaN(sLat) || isNaN(sLng)))) continue;
             const path = gpx || [[sLat, sLng], [eLat, eLng]], dn = parseFloat((r[3]||'').replace(/[^0-9.]/g,''));
-            dlist.push({ id: `dmz_${(r[0]||'').trim()||i}`, courseNo: (r[0]||'').trim()||String(i), name, region: (r[2]||'').trim(), distKm: !isNaN(dn)&&dn>0 ? Number(dn.toFixed(1)) : estRoadKm(sLat,sLng,eLat,eLng), startLat: isNaN(sLat)?path[0][0]:sLat, startLng: isNaN(sLng)?path[0][1]:sLng, endLat: isNaN(eLat)?path[path.length-1][0]:eLat, endLng: isNaN(eLng)?path[path.length-1][1]:eLng, description: (r[8]||'').trim(), media: (r[9]||'').trim(), gpxCoords: gpx, pathCoords: path });
+            const quizUrl = isYt(r[11] || '') ? String(r[11]).trim() : '';
+            dlist.push({ id: `dmz_${(r[0]||'').trim()||i}`, courseNo: (r[0]||'').trim()||String(i), name, region: (r[2]||'').trim(), distKm: !isNaN(dn)&&dn>0 ? Number(dn.toFixed(1)) : estRoadKm(sLat,sLng,eLat,eLng), startLat: isNaN(sLat)?path[0][0]:sLat, startLng: isNaN(sLng)?path[0][1]:sLng, endLat: isNaN(eLat)?path[path.length-1][0]:eLat, endLng: isNaN(eLng)?path[path.length-1][1]:eLng, description: (r[8]||'').trim(), media: (r[9]||'').trim(), gpxCoords: gpx, pathCoords: path, quizUrl });
           }
           dmzCourses = dlist;
         }
@@ -858,7 +868,7 @@
       else { markerClusterGroup.clearLayers(); dmzLayerGroup.clearLayers(); await ensureActiveLeg(state.activeCourseId); await renderChallengeAll(); fitCurrentBounds(); }
     }
 
-    // ==================== 1. 일반 지도 렌더링 (원래 UI + 숫자 클러스터링) ====================
+    // ==================== 1. 일반 지도 렌더링 ====================
     function renderExploreApp() {
       const fEl = document.getElementById('eraFilters'); fEl.innerHTML = '';
       const addChip = (lbl, cnt, dot, act, fn, cls = '') => {
@@ -962,7 +972,7 @@
     // ==================== 2. 평화 잇기 챌린지 로직 ====================
     function getOrdDmz() {
       const e = state.dmzDirection === 'east';
-      return (e ? [...dmzCourses].reverse() : [...dmzCourses]).map(c => ({ id: c.id, era: 'DMZ 평화의 길', name: `[${c.courseNo}코스] ${c.name}`, address: c.region, lat: e ? c.startLat : c.endLat, lng: e ? c.startLng : c.endLng, startLat: e ? c.endLat : c.startLat, startLng: e ? c.endLng : c.startLng, distKm: c.distKm, description: c.description, gpxCoords: Array.isArray(c.gpxCoords) ? (e ? [...c.gpxCoords].reverse() : [...c.gpxCoords]) : null }));
+      return (e ? [...dmzCourses].reverse() : [...dmzCourses]).map(c => ({ id: c.id, courseNo: c.courseNo, era: 'DMZ 평화의 길', name: `[${c.courseNo}코스] ${c.name}`, address: c.region, lat: e ? c.startLat : c.endLat, lng: e ? c.startLng : c.endLng, startLat: e ? c.endLat : c.startLat, startLng: e ? c.endLng : c.startLng, distKm: c.distKm, description: c.description, gpxCoords: Array.isArray(c.gpxCoords) ? (e ? [...c.gpxCoords].reverse() : [...c.gpxCoords]) : null, quizUrl: c.quizUrl || '' }));
     }
     function getCoursePlaces(cid) { return cid === 'dmz' ? getOrdDmz() : allPlaces.filter(p => (cid === 'girl' && p.era.includes('소녀상')) || (cid === 'war' && p.era.includes('한국전쟁')) || (cid === 'japanese' && p.era.includes('일제')) || (cid === 'democracy' && p.era.includes('민주'))); }
     function getOrigin(cid) {
@@ -1010,14 +1020,28 @@
       state.stamps.unshift({ id: `st_${Date.now()}`, courseId: cid, placeId: leg.destId, placeName: leg.to.name, description: leg.to.description, distKm: leg.targetKm, targetDays: leg.targetDays, type, earnedAt: Date.now() });
       cs.pendingCarryKm = Math.max(0, Number(excessKm.toFixed(2))); cs.activeLeg = null; saveState();
       await renderChallengeAll();
+
+      // 완주 축하 모달: 코스별 도장 이미지 + 용어 통일 + DMZ 1분 통일 퀴즈 버튼
       document.getElementById('celCarryBanner').style.display = cs.pendingCarryKm > 0 ? 'flex' : 'none';
       if (cs.pendingCarryKm > 0) document.getElementById('celCarryText').innerHTML = `✨ 남은 발걸음 <strong>${cs.pendingCarryKm.toFixed(1)}km</strong>가 대기 중입니다!`;
-      document.getElementById('celEmoji').textContent = type === 'gold' ? '🏆' : '📍';
-      document.getElementById('celBadge').textContent = type === 'gold' ? '🏆 현장 방문 인증 (금색)' : '📍 걸음 완주 스탬프';
+      document.getElementById('celEmoji').innerHTML = buildStampImgHtml(cid, type, { emojiSize: '42px' });
+      const badgeEl = document.getElementById('celBadge');
+      badgeEl.className = `mini-badge ${type === 'gold' ? 'gold' : ''}`;
+      badgeEl.textContent = type === 'gold' ? '🏆 기억 도장 (현장 인증 · 금색)' : '📍 평화 도장';
       document.getElementById('celTitle').textContent = leg.to.name;
       document.getElementById('celMeta').textContent = `${leg.targetKm.toFixed(1)}km 완주 · 목표 ${leg.targetDays}일`;
       document.getElementById('celDesc').textContent = leg.to.description || '';
       document.getElementById('celYtWrap').innerHTML = ytBtnHtml(leg.to, 'challenge_celebrate');
+
+      const celQuizEl = document.getElementById('celQuizWrap');
+      celQuizEl.innerHTML = '';
+      if (cid === 'dmz') {
+        const matchedDmz = dmzCourses.find(x => x.id === leg.destId);
+        const qUrl = (matchedDmz && matchedDmz.quizUrl) || leg.to.quizUrl || '';
+        const cNo = (matchedDmz && matchedDmz.courseNo) || leg.to.courseNo || '';
+        celQuizEl.innerHTML = buildDmzQuizBtnHtml(cNo, qUrl, 'celebrate', 'cel-btn');
+      }
+
       const org = getOrigin(cid), pl = getCoursePlaces(cid);
       const near = pl.filter(p => !cs.visitedIds.includes(p.id)).map(p => ({ ...p, estKm: cid === 'dmz' ? p.distKm : estRoadKm(org.lat, org.lng, p.lat, p.lng) })).sort((a, b) => a.estKm - b.estKm).slice(0, 4);
       document.getElementById('celNextRecList').innerHTML = near.map(p => `<div class="dest-item" data-nid="${p.id}"><div><div style="font-weight:800;font-size:13px;">${escapeHtml(p.name)}</div></div><span class="dest-dist">약 ${p.estKm.toFixed(1)}km →</span></div>`).join('');
@@ -1032,7 +1056,7 @@
       if (cid === 'dmz' && dest.gpxCoords && dest.gpxCoords.length >= 2) { coords = dest.gpxCoords; targetKm = dest.distKm; }
       else { const r = await fetchRoute(org, dest); coords = r.coords; targetKm = (cid === 'dmz' && dest.distKm) ? dest.distKm : r.distKm; }
       const carry = Number(cs.pendingCarryKm || 0); cs.pendingCarryKm = 0;
-      const leg = { destId: dest.id, from: org, to: { id: dest.id, era: dest.era || cid, name: dest.name, address: dest.address || '', lat: dest.lat, lng: dest.lng, description: dest.description || '', yeogiroYoutube: dest.yeogiroYoutube || '' }, routeCoords: coords, targetKm, progressKm: carry, targetDays: days || recDays(targetKm), startedAt: Date.now(), deadlineTs: Date.now() + (days || 7) * 86400000 };
+      const leg = { destId: dest.id, from: org, to: { id: dest.id, courseNo: dest.courseNo || '', era: dest.era || cid, name: dest.name, address: dest.address || '', lat: dest.lat, lng: dest.lng, description: dest.description || '', yeogiroYoutube: dest.yeogiroYoutube || '', quizUrl: dest.quizUrl || '' }, routeCoords: coords, targetKm, progressKm: carry, targetDays: days || recDays(targetKm), startedAt: Date.now(), deadlineTs: Date.now() + (days || 7) * 86400000 };
       cs.activeLeg = leg;
       if (carry >= targetKm) { await completeLeg(cid, leg, carry - targetKm, 'normal'); return; }
       saveState(); if (!silent) { await renderChallengeAll(); fitCurrentBounds(); showToast(`'${dest.name}' 구간을 시작합니다!`); }
@@ -1043,6 +1067,25 @@
       const cid = state.activeCourseId;
       if (cid !== 'dmz') { state.courses[cid].currentPos = null; state.courses[cid].activeLeg = null; await ensureActiveLeg(cid); }
       saveState(); await renderChallengeAll(); fitCurrentBounds(); showToast(`출발 기준점: ${name}`);
+    }
+
+    function renderDmzStampBoard() {
+      const grid = document.getElementById('dmzStampGrid');
+      const prog = document.getElementById('dmzStampProgress');
+      if (!grid || !prog) return;
+      const sorted = [...dmzCourses].sort((a, b) => Number(a.courseNo) - Number(b.courseNo));
+      const total = sorted.length || 34;
+      let earnedCount = 0;
+      grid.innerHTML = sorted.map(c => {
+        const earned = state.stamps.some(s => s.courseId === 'dmz' && s.placeId === c.id);
+        if (earned) earnedCount++;
+        if (earned) {
+          const qBtn = buildDmzQuizBtnHtml(c.courseNo, c.quizUrl, 'stamp_book');
+          return `<div class="dmz-stamp-cell earned"><div class="dmz-stamp-thumb">${buildStampImgHtml('dmz', 'normal', { lazy: true, emojiSize: '24px' })}</div><div class="dmz-stamp-no">${escapeHtml(c.courseNo)}코스</div><div class="dmz-stamp-name">${escapeHtml(c.name)}</div>${qBtn}</div>`;
+        }
+        return `<div class="dmz-stamp-cell" title="아직 도장을 얻지 못한 코스입니다" aria-label="${escapeHtml(c.courseNo)}코스 아직 도장을 얻지 못한 코스입니다"><div class="dmz-stamp-thumb" aria-hidden="true">🔒</div><div class="dmz-stamp-no">${escapeHtml(c.courseNo)}코스</div><div class="dmz-stamp-name">${escapeHtml(c.name)}</div></div>`;
+      }).join('');
+      prog.textContent = `획득 ${earnedCount}/${total}`;
     }
 
     async function renderChallengeAll() {
@@ -1084,7 +1127,7 @@
           if (!navigator.geolocation) return showToast('GPS를 지원하지 않습니다.');
           navigator.geolocation.getCurrentPosition(async pos => {
             const d = haversineKm(pos.coords.latitude, pos.coords.longitude, l.to.lat, l.to.lng);
-            if (d <= APP_CONFIG.GPS_RADIUS_KM) { await completeLeg(cid, l, 0, 'gold'); showToast('🏆 현장 방문 인증 완료!'); }
+            if (d <= APP_CONFIG.GPS_RADIUS_KM) { await completeLeg(cid, l, 0, 'gold'); showToast('🏆 현장 방문 인증 완료! 기억 도장을 획득했습니다!'); }
             else showToast(`목적지와 약 ${d.toFixed(2)}km 떨어져 있습니다.`);
           }, () => showToast('GPS 위치를 확인할 수 없습니다.'));
         };
@@ -1100,8 +1143,9 @@
         document.querySelector('[data-tab="questView"]').click();
       });
 
+      renderDmzStampBoard();
       document.getElementById('stampSummaryBadge').textContent = `총 ${state.stamps.length}개`;
-      document.getElementById('stampListContainer').innerHTML = state.stamps.length ? state.stamps.map(s => `<div class="stamp-card ${s.type==='gold'?'gold':''}"><div class="stamp-icon">${s.type==='gold'?'🏆':'📍'}</div><div><div style="font-weight:800;font-size:13.5px;">${escapeHtml(s.placeName)}</div><div style="font-size:11.5px;color:var(--text-sub);">${s.distKm.toFixed(1)}km · ${formatDate(s.earnedAt)}</div></div></div>`).join('') : '<div style="font-size:12px;color:var(--text-sub);text-align:center;">아직 도장이 없습니다.</div>';
+      document.getElementById('stampListContainer').innerHTML = state.stamps.length ? state.stamps.map(s => `<div class="stamp-card ${s.type==='gold'?'gold':''}"><div class="stamp-icon">${buildStampImgHtml(s.courseId, s.type, { emojiSize: '19px' })}</div><div><div style="font-weight:800;font-size:13.5px;">${escapeHtml(s.placeName)}</div><div style="font-size:11.5px;color:var(--text-sub);">${s.type==='gold'?'기억 도장':'평화 도장'} · ${Number(s.distKm||0).toFixed(1)}km · ${formatDate(s.earnedAt)}</div></div></div>`).join('') : '<div style="font-size:12px;color:var(--text-sub);text-align:center;">아직 도장이 없습니다.</div>';
       document.getElementById('logCountBadge').textContent = `${state.logs.length}건`;
       document.getElementById('activityLogContainer').innerHTML = state.logs.slice(0, 20).map(l => `<div class="log-row"><span>${l.type==='walk'?'🚶':'🏃'} ${l.km.toFixed(2)}km</span><span>${escapeHtml(l.destName)}</span></div>`).join('');
 
@@ -1231,7 +1275,14 @@
       document.getElementById('photoLightbox').onclick = () => document.getElementById('photoLightbox').classList.remove('open');
       document.querySelectorAll('.modal-bg').forEach(m => m.onclick = (e) => { if (e.target === m) m.classList.remove('open'); });
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('.modal-bg.open').forEach(m => m.classList.remove('open')); });
-      document.addEventListener('click', (e) => { const y = e.target.closest('a[data-ga-event="youtube_click"]'); if (y && typeof gtag === 'function') gtag('event', 'youtube_click', { video_id: y.dataset.videoId || '', placement: y.dataset.placement || '' }); });
+
+      // 기존 youtube_click 유지 + 신규 dmz_quiz_click 추가
+      document.addEventListener('click', (e) => {
+        const y = e.target.closest('a[data-ga-event="youtube_click"]');
+        if (y && typeof gtag === 'function') gtag('event', 'youtube_click', { video_id: y.dataset.videoId || '', placement: y.dataset.placement || '' });
+        const q = e.target.closest('a[data-ga-event="dmz_quiz_click"]');
+        if (q && typeof gtag === 'function') gtag('event', 'dmz_quiz_click', { course_no: q.dataset.courseNo || '', video_id: q.dataset.videoId || '', placement: q.dataset.placement || '' });
+      });
     });
   </script>
 </body>

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>개인정보처리방침 | 여기로 평화지도</title>
+  <meta name="description" content="여기로 평화지도(평화교육연구소 윤슬) 개인정보처리방침 — 기기 브라우저에만 저장되는 정보, 위치 정보, 방문 통계(GA4), 현장 제보, 외부 서비스 안내." />
+  <link rel="canonical" href="https://peace-korea.github.io/peace-map/privacy.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="icon" type="image/png" href="마커이미지/여기로.png" />
+  <link rel="apple-touch-icon" href="마커이미지/여기로.png" />
+  <style>
+    :root {
+      --accent: #0f766e;
+      --accent-hover: #115e59;
+      --accent-soft: #ecfdf5;
+      --accent-border: #a7f3d0;
+      --bg-page: #f8faf9;
+      --bg-white: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --gold: #d97706;
+      --gold-bg: #fef3c7;
+      --gold-border: #fde68a;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.78;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+    a:hover { color: var(--accent-hover); }
+
+    header.site {
+      background: var(--bg-white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .site-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand { display: inline-flex; align-items: baseline; gap: 8px; color: var(--text-main); text-decoration: none; }
+    .brand b { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; color: var(--accent); }
+    .brand span { font-size: 12.5px; color: var(--text-muted); }
+    .site-nav { display: flex; gap: 14px; font-size: 13px; }
+    .site-nav a { text-decoration: none; font-weight: 600; }
+
+    .hero {
+      background: linear-gradient(180deg, var(--accent-soft) 0%, var(--bg-page) 100%);
+      border-bottom: 1px solid var(--accent-border);
+    }
+    .hero-inner { max-width: 860px; margin: 0 auto; padding: 30px 20px 24px; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--bg-white);
+      border: 1px solid var(--accent-border);
+      border-radius: 999px;
+      padding: 2px 10px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(22px, 4.2vw, 30px); line-height: 1.3; margin: 0 0 8px; letter-spacing: -0.02em; }
+    .hero p { margin: 0; color: var(--text-sub); font-size: 14px; }
+    .hero .dates { margin-top: 10px; font-size: 13px; color: var(--text-muted); }
+
+    main { max-width: 860px; margin: 0 auto; padding: 22px 16px 48px; }
+
+    .card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 26px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+    .intro { border-left: 4px solid var(--accent); }
+    .intro p { margin: 0; }
+
+    .toc { background: var(--bg-white); border: 1px solid var(--border); border-radius: 14px; padding: 16px 20px 14px; margin-bottom: 14px; }
+    .toc-title { font-size: 13px; font-weight: 800; color: var(--text-sub); margin: 0 0 8px; letter-spacing: 0.01em; }
+    .toc ol { margin: 0; padding-left: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 18px; }
+    .toc li { font-size: 13.5px; line-height: 1.6; }
+    .toc a { text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+
+    section.card h2 {
+      font-size: 17.5px;
+      line-height: 1.4;
+      margin: 0 0 12px;
+      letter-spacing: -0.01em;
+      color: var(--text-main);
+      scroll-margin-top: 70px;
+    }
+    h3 { font-size: 15px; margin: 18px 0 6px; color: var(--accent-hover); letter-spacing: -0.01em; }
+    h3:first-of-type { margin-top: 8px; }
+    section.card p { margin: 0 0 10px; color: var(--text-sub); }
+    section.card p:last-child { margin-bottom: 0; }
+    section.card strong { color: var(--text-main); }
+    ul, ol { margin: 6px 0 10px; padding-left: 20px; color: var(--text-sub); }
+    li { margin: 3px 0; }
+    li strong { color: var(--text-main); }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 5px;
+      color: #0f172a;
+      overflow-wrap: anywhere;
+    }
+
+    .note {
+      background: var(--bg-subtle);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      color: var(--text-sub);
+      margin: 10px 0 12px;
+    }
+    .note.teal { background: var(--accent-soft); border: 1px solid var(--accent-border); color: #134e4a; }
+    .note.gold { background: var(--gold-bg); border: 1px solid var(--gold-border); color: #78350f; }
+
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 8px 0 12px; border: 1px solid var(--border); border-radius: 10px; }
+    table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 13.5px; line-height: 1.6; }
+    table.svc { min-width: 0; table-layout: fixed; }
+    table.svc th:nth-child(1), table.svc td:nth-child(1) { width: 23%; }
+    table.svc th:nth-child(2), table.svc td:nth-child(2) { width: 30%; }
+    table.svc th, table.svc td { white-space: normal; overflow-wrap: anywhere; }
+    th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--text-sub); }
+    th { background: var(--bg-subtle); color: var(--text-main); font-weight: 700; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    td strong { color: var(--text-main); }
+
+    .biz { width: 100%; border-collapse: collapse; min-width: 0; }
+    .biz th { width: 152px; background: var(--bg-subtle); white-space: normal; }
+    .biz td, .biz th { padding: 10px 12px; }
+
+    footer.site-foot {
+      border-top: 1px solid var(--border);
+      background: var(--bg-white);
+      padding: 22px 16px 34px;
+    }
+    .foot-inner { max-width: 860px; margin: 0 auto; font-size: 13px; color: var(--text-muted); }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-bottom: 10px; font-size: 13.5px; }
+    .foot-links a { font-weight: 700; text-decoration: none; }
+    .foot-inner p { margin: 3px 0; }
+    .top-link { display: inline-block; margin-top: 10px; font-size: 13px; }
+
+    @media (max-width: 560px) {
+      body { font-size: 15px; line-height: 1.74; }
+      .hero-inner { padding: 22px 16px 18px; }
+      main { padding: 16px 10px 36px; }
+      .card { padding: 18px 16px; border-radius: 12px; }
+      .toc { padding: 14px 16px 12px; }
+      .toc ol { grid-template-columns: 1fr; }
+      section.card h2 { font-size: 16.5px; }
+      .biz th { width: 118px; }
+      .biz td, .biz th { padding: 8px 9px; font-size: 13px; }
+      table.svc th, table.svc td { padding: 7px 8px; font-size: 12.3px; line-height: 1.55; }
+    }
+    @media (max-width: 420px) {
+      .brand span { display: none; }
+      .site-nav { gap: 10px; font-size: 12.5px; }
+      .site-inner { padding: 10px 14px; }
+    }
+    @media print {
+      header.site { position: static; }
+      body { background: #fff; }
+      .card, .toc { box-shadow: none; break-inside: avoid; }
+      .site-nav, .top-link { display: none; }
+    }
+  </style>
+</head>
+<body id="top">
+
+<header class="site">
+  <div class="site-inner">
+    <a class="brand" href="index.html"><b>여기로</b><span>한국현대사 평화지도</span></a>
+    <nav class="site-nav" aria-label="바로가기">
+      <a href="index.html">홈페이지</a>
+      <a href="map.html">평화 잇기 챌린지</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">평화교육연구소 윤슬</span>
+    <h1>여기로 평화지도 개인정보처리방침</h1>
+    <p>‘여기로 평화지도’(이하 “서비스”)가 어떤 정보를 어떤 목적으로, 어떻게 처리하는지 알려 드립니다.</p>
+    <p class="dates">시행일 2026년 12월 7일 · 적용 대상: https://peace-korea.github.io/peace-map/ (홈페이지 · 지도 · 평화 잇기 챌린지)</p>
+  </div>
+</div>
+
+<main>
+
+  <div class="card intro">
+    <p>평화교육연구소 윤슬(이하 “운영자”)은 ‘여기로 평화지도’를 운영하면서 이용자의 개인정보를 소중히 다루고, 「개인정보 보호법」 등 관련 법령을 준수합니다. 서비스는 <strong>회원가입·로그인 없이</strong> 이용할 수 있고, 활동 기록은 이용자 기기의 브라우저에만 저장됩니다.</p>
+  </div>
+
+  <nav class="toc" aria-label="목차">
+    <p class="toc-title">목차</p>
+    <ol>
+      <li><a href="#art1">제1조 수집하는 정보와 처리 방법</a></li>
+      <li><a href="#art2">제2조 개인정보의 처리 목적</a></li>
+      <li><a href="#art3">제3조 보유 및 이용 기간</a></li>
+      <li><a href="#art4">제4조 제3자 제공 · 처리 위탁 및 국외 이전</a></li>
+      <li><a href="#art5">제5조 이용자의 권리와 행사 방법</a></li>
+      <li><a href="#art6">제6조 모바일 앱 전환 시 권한 안내</a></li>
+      <li><a href="#art7">제7조 안전성 확보 조치</a></li>
+      <li><a href="#art8">제8조 방침의 변경</a></li>
+      <li><a href="#biz">부칙 — 사업자 정보</a></li>
+    </ol>
+  </nav>
+
+  <section class="card" id="art1">
+    <h2>제1조 (수집하는 정보와 처리 방법)</h2>
+
+    <h3>1. 회원가입·로그인을 하지 않습니다</h3>
+    <p>이름·연락처·이메일·주소 등 이용자를 직접 식별하는 정보를 수집하지 않습니다. 계정도 만들지 않습니다.</p>
+
+    <h3>2. 기기(브라우저) 안에만 저장되는 정보</h3>
+    <p>이용자가 입력하거나 활동하며 생기는 아래 정보는 이용 기기의 브라우저 저장소(<code>localStorage</code>)에만 저장되며, <strong>운영자 서버로 전송·보관되지 않습니다.</strong></p>
+    <ul>
+      <li><strong>닉네임</strong> (기본값 ‘평화걷기꾼’, 기기에만 저장)</li>
+      <li><strong>활동 스타일</strong> (러너 · 뚜벅이 · 둘 다)</li>
+      <li><strong>아바타 설정</strong> — 3D 미모지·3D 클레이 번호 또는 직접 올린 사진. 직접 올린 사진은 브라우저 안에서 <strong>160×160</strong> 크기로 잘라·압축되어 기기 저장소에만 보관됩니다.</li>
+      <li><strong>마커 링 색</strong> (지도 위 내 아바타 표시 색)</li>
+      <li><strong>출발 기준점</strong> (이름 · 위도 · 경도)</li>
+      <li><strong>코스별 진행 상태</strong> (현재 위치, 방문한 현장, 완료한 경로, 남은 이월 거리, 누적 거리, DMZ 진행 방향)</li>
+      <li><strong>걷기·러닝 기록</strong> (날짜 · 걸음 수 · 거리 · 걸음/러닝 구분)</li>
+      <li><strong>도장 기록</strong> (평화 도장 · 기억 도장, 종류, 날짜, 현장·코스)</li>
+    </ul>
+    <p>저장 위치: 브라우저 <code>localStorage</code> 키 <code>yeogiro_peace_walk_v5</code> (활동 기록). 그 밖에 운영자가 관리자 도구에서 시트 주소를 바꾼 경우 그 설정값(<code>peace_sheet_url</code>)이 해당 기기에만 저장됩니다(운영자 설정용, 개인정보 아님).</p>
+    <div class="note">기록은 <strong>JSON 백업 파일</strong>(<code>yeogiro_backup.json</code>)으로 내려받아 보관하거나 다시 불러올 수 있습니다. 백업 파일도 이용자 기기에만 저장됩니다.</div>
+
+    <h3>3. 위치 정보</h3>
+    <p>이용자가 <strong>‘현재 GPS 위치’</strong> 또는 <strong>‘🏆 현장 방문 인증’</strong> 버튼을 눌렀을 때만 브라우저 위치 권한으로 현재 위치를 <strong>1회</strong> 확인합니다. 그 좌표는 이용자 기기 안에서 다음 목적에만 쓰이며, <strong>위치 정보는 서버로 전송·보관하지 않습니다.</strong></p>
+    <ul>
+      <li><strong>출발 기준점 설정</strong> — 이때 출발 기준점 좌표는 위 로컬 저장소에 함께 저장됩니다.</li>
+      <li><strong>현장 방문 인증 판정</strong> — 현재 목적지까지 <strong>반경 300m</strong> 이내인지 확인해 기억 도장(금색)을 받을 수 있게 합니다.</li>
+    </ul>
+    <div class="note teal">위치 권한을 허용하지 않아도 지도 탐색·걸음 수동 입력 등 서비스의 다른 기능은 그대로 이용할 수 있습니다.</div>
+
+    <h3>4. 방문 통계 (Google Analytics 4)</h3>
+    <p>운영자는 Google Analytics 4(측정 ID <code>G-VZP209740F</code>)로 페이지 조회수·방문자 수·유입 경로·기기·브라우저·운영체제·대략적 지역(IP 기반) 등 <strong>비식별 방문 통계</strong>를 수집합니다. Google은 쿠키(<code>_ga</code> 등)를 사용할 수 있습니다.</p>
+    <p>서비스가 GA4로 보내는 맞춤 이벤트는 다음과 같으며, <strong>이름·닉네임·프로필 사진·정확한 위치 좌표·현장 이름은 담지 않습니다.</strong></p>
+    <ul>
+      <li><code>youtube_click</code> — 영상 ID, 노출 위치 (현재 적용 중)</li>
+      <li><code>dmz_quiz_click</code> — 코스 번호, 영상 ID, 노출 위치 (DMZ 도장 획득 뒤 1분 통일 퀴즈 버튼에 적용 예정)</li>
+    </ul>
+
+    <h3>5. 현장 제보</h3>
+    <p>이용자가 지도 화면의 <strong>‘+ 현장 제보하기’</strong>에서 아래 항목을 입력해 접수하면, 그 내용이 Google Apps Script를 거쳐 운영자의 Google 시트(‘평화·역사 현장 시민 제보 접수함’)로 전송·저장됩니다.</p>
+    <ul>
+      <li><strong>입력 항목</strong>: 시대 구분, 현장 명칭, 주소, 설명</li>
+      <li><strong>받지 않는 정보</strong>: 이름·연락처 등 개인을 식별하는 정보는 입력란을 두지 않으며 받지 않습니다.</li>
+      <li><strong>이용 목적</strong>: 제보 내용의 확인과 지도 데이터 반영</li>
+    </ul>
+
+    <h3>6. 외부 서비스 접속</h3>
+    <p>서비스는 아래 외부 서비스에 접속하며, 서비스 제공에 필요한 값(주소 검색어, 경로 좌표, 지도 타일·영상 요청 등)이 해당 서비스로 전송됩니다. 각 서비스에는 그 서비스의 개인정보처리방침이 적용됩니다.</p>
+    <div class="table-wrap">
+      <table class="svc">
+        <thead>
+          <tr><th>서비스</th><th>접속 주소</th><th>전송되는 값 · 목적</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Google 지도 타일</td><td>mt1.google.com</td><td>지도 타일 요청(화면에 보이는 영역) — 지도 표시</td></tr>
+          <tr><td>Google Analytics</td><td>googletagmanager.com</td><td>비식별 방문 통계</td></tr>
+          <tr><td>Google 시트</td><td>docs.google.com</td><td>현장 데이터 조회(공개 시트)</td></tr>
+          <tr><td>Google Drive</td><td>drive.google.com</td><td>홈페이지 사진 표시</td></tr>
+          <tr><td>Google Apps Script</td><td>script.google.com</td><td>현장 제보 내용 접수</td></tr>
+          <tr><td>OSRM (경로 검색)</td><td>routing.openstreetmap.de<br />router.project-osrm.org</td><td>출발·도착 좌표 — 도보·차량 경로 조회</td></tr>
+          <tr><td>OpenStreetMap Nominatim</td><td>nominatim.openstreetmap.org</td><td>주소 검색어 — 주소 → 좌표 변환</td></tr>
+          <tr><td>jsDelivr</td><td>cdn.jsdelivr.net</td><td>3D 아바타 이미지 요청</td></tr>
+          <tr><td>unpkg</td><td>unpkg.com</td><td>지도 라이브러리(Leaflet 등) 로드</td></tr>
+          <tr><td>YouTube</td><td>youtube.com · img.youtube.com</td><td>영상 썸네일·임베드 표시</td></tr>
+          <tr><td>GitHub Pages</td><td>peace-korea.github.io</td><td>웹사이트 제공(호스팅). GitHub가 서비스 제공·보안을 위해 접속 기록(IP 주소 등)을 처리할 수 있습니다.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>외부 길찾기(카카오맵 · 네이버지도 · 구글지도)는 <strong>새 창으로 이동만</strong> 하며, 해당 서비스의 개인정보처리방침이 적용됩니다.</p>
+  </section>
+
+  <section class="card" id="art2">
+    <h2>제2조 (개인정보의 처리 목적)</h2>
+    <ul>
+      <li><strong>서비스 제공</strong>: 걷기·러닝 기록 저장·표시, 실제 도로 경로 안내, 도장·랭킹(시범 운영·데모) 표시, 기록 백업·불러오기, 현장 제보 접수</li>
+      <li><strong>서비스 개선</strong>: 비식별 방문·이용 통계 분석</li>
+      <li><strong>문의 대응</strong>: 이메일 문의에 대한 답변 (<a href="mailto:sungju-sj@hanmail.net">sungju-sj@hanmail.net</a>)</li>
+    </ul>
+  </section>
+
+  <section class="card" id="art3">
+    <h2>제3조 (보유 및 이용 기간)</h2>
+    <ul>
+      <li><strong>기기 로컬 저장소의 활동 기록</strong>: 이용자가 직접 삭제(프로필 모달의 ‘테스트 기록 전체 초기화’ 또는 브라우저 데이터 삭제)할 때까지 이용자 기기에만 남습니다. 운영자는 이를 보관하지 않습니다.</li>
+      <li><strong>GA4 방문 통계</strong>: Google Analytics 계정의 데이터 보존 설정에 따라 보관·삭제됩니다.</li>
+      <li><strong>현장 제보 내용</strong>: 제보 확인과 지도 데이터 반영이 끝날 때까지 보관하며, 삭제를 원하시면 아래 문의 이메일로 요청해 주시면 지체 없이 처리합니다.</li>
+      <li><strong>문의 이메일</strong>: 문의 대응 목적이 끝나면 지체 없이 파기합니다. 이용자가 삭제를 요청하는 경우 즉시 파기합니다.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="art4">
+    <h2>제4조 (제3자 제공 · 처리 위탁 및 국외 이전)</h2>
+    <ul>
+      <li>운영자는 이용자의 개인정보를 판매하거나 제3자에게 제공하지 않습니다.</li>
+      <li>운영자는 방문 통계 분석을 위해 <strong>Google LLC(미국)</strong>의 Google Analytics 4를 이용하며, 이 과정에서 비식별 방문 통계(접속 기록·이용 기록)가 국외로 이전되어 처리됩니다. 이전 시기·방법: 서비스 이용 시 네트워크를 통해 전송, 이전 목적: 방문 통계 분석, 보유 기간: Google Analytics 보존 설정에 따름.</li>
+      <li>현장 제보 내용은 Google Apps Script와 Google 시트(Google LLC)를 통해 저장·처리됩니다.</li>
+      <li>그 밖의 외부 서비스 접속은 서비스 제공을 위한 기술적 처리입니다.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="art5">
+    <h2>제5조 (이용자의 권리와 행사 방법)</h2>
+    <ul>
+      <li>이용자는 브라우저 설정에서 쿠키·로컬 저장소를 삭제하거나 차단할 수 있습니다. 기록은 JSON 백업으로 미리 파일로 저장해 둘 수 있습니다.</li>
+      <li>Google Analytics 수집을 거부하려면 브라우저의 차단 기능(쿠키 차단, 광고·추적 차단 확장 프로그램)을 사용할 수 있습니다.</li>
+      <li>현장 제보의 삭제·정정 등 요청은 아래 문의 이메일로 연락 주시면 지체 없이 답변·처리합니다.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="art6">
+    <h2>제6조 (모바일 앱 전환 시 권한 안내 — Google Play 배포 시)</h2>
+    <p>향후 Google Play 앱으로 제공할 경우 아래 권한을 추가로 요청할 수 있으며, 앱 첫 실행 때 또는 기능을 처음 사용할 때 목적을 설명하고 동의를 받습니다.</p>
+    <ul>
+      <li><strong>걸음 수 읽기</strong> (Health Connect <code>android.permission.health.READ_STEPS</code>, 미지원 기기는 <code>ACTIVITY_RECOGNITION</code> 보조): 걸음 수를 자동으로 읽어 걷기 기록에 반영합니다. 거부해도 수동 입력으로 이용할 수 있습니다.</li>
+      <li><strong>위치</strong> (포그라운드 전용 <code>ACCESS_COARSE_LOCATION</code> · <code>ACCESS_FINE_LOCATION</code>): 출발 기준점 설정과 현장 방문 인증(반경 300m)에만 사용합니다. 백그라운드 위치 권한은 요청하지 않습니다.</li>
+      <li><strong>네트워크</strong> (<code>INTERNET</code> · <code>ACCESS_NETWORK_STATE</code>): 지도·현장 데이터·경로 조회</li>
+      <li><strong>결제</strong>: 앱 안에서 ‘운영비 응원하기’ 결제가 열릴 경우 결제는 Google Play 결제 정책을 따르며, 운영자는 카드 정보를 받지 않습니다.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="art7">
+    <h2>제7조 (안전성 확보 조치)</h2>
+    <ul>
+      <li>서비스는 회원 정보를 서버에 저장하지 않으며, 활동 기록은 이용자 기기의 브라우저에만 보관됩니다.</li>
+      <li>서비스는 HTTPS로 제공됩니다.</li>
+      <li>운영자는 개인정보 취급 인원을 최소화하고, 개인정보 보호책임자를 지정해 관리합니다.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="art8">
+    <h2>제8조 (방침의 변경)</h2>
+    <p>이 방침은 시행일로부터 적용되며, 변경할 때에는 서비스 화면에 변경 내용과 시행일을 7일 전부터 공지합니다.</p>
+    <p>시행일: <strong>2026년 12월 7일</strong></p>
+  </section>
+
+  <section class="card" id="biz">
+    <h2>부칙 — 사업자 정보</h2>
+    <div class="table-wrap" style="border:none;">
+      <table class="biz">
+        <tbody>
+          <tr><th scope="row">상호</th><td><strong>평화교육연구소 윤슬</strong></td></tr>
+          <tr><th scope="row">사업자등록번호</th><td>357-22-02584</td></tr>
+          <tr><th scope="row">대표자</th><td>이성주</td></tr>
+          <tr><th scope="row">사업장 주소</th><td>강원특별자치도 원주시 북원로2425번길 41, 102동 502호(우산동)</td></tr>
+          <tr><th scope="row">개인정보 보호책임자</th><td>이성주</td></tr>
+          <tr><th scope="row">문의 이메일</th><td><a href="mailto:sungju-sj@hanmail.net">sungju-sj@hanmail.net</a></td></tr>
+          <tr><th scope="row">시행일</th><td>2026년 12월 7일</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <div class="foot-links">
+      <a href="index.html">← 여기로 홈페이지</a>
+      <a href="map.html">평화 잇기 챌린지</a>
+      <a href="#top" class="top-link" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ 맨 위로</a>
+    </div>
+    <p>여기로 평화지도 · 평화교육연구소 윤슬 · 사업자등록번호 357-22-02584 · 대표 이성주</p>
+    <p>강원특별자치도 원주시 북원로2425번길 41, 102동 502호(우산동) · 문의 sungju-sj@hanmail.net</p>
+    <p>시행일 2026년 12월 7일</p>
+  </div>
+</footer>
+
+</body>
+</html>

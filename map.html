@@ -12,16 +12,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>평화 잇기 챌린지 | 평화의 소녀상·625 민간인학살·DMZ 평화의 길 지도 — 여기로</title>
-  <meta name="description" content="평화의 소녀상 160곳, 한국전쟁 추모 현장 609곳, DMZ 평화의 길 34개 코스(약 493.7km)를 내 걸음으로 이어 걷는 '평화 잇기 챌린지'. 로그인 없이 무료." />
+  <meta name="description" content="평화의 소녀상 160곳, 한국전쟁 추모 현장 609곳, DMZ 평화의 길 34개 코스(약 493.7km)를 내 걸음으로 이어 걷는 '평화 잇기 챌린지' 및 일반 지도. 로그인 없이 무료." />
   <link rel="canonical" href="https://peace-korea.github.io/peace-map/map.html" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://peace-korea.github.io/peace-map/map.html" />
   <meta property="og:title" content="평화 잇기 챌린지 | 평화의 소녀상·625 민간인학살·DMZ 평화의 길 지도 — 여기로" />
-  <meta property="og:description" content="평화의 소녀상 160곳, 한국전쟁 추모 현장 609곳, DMZ 평화의 길 34개 코스(약 493.7km)를 내 걸음으로 이어 걷는 '평화 잇기 챌린지'. 로그인 없이 무료." />
+  <meta property="og:description" content="평화의 소녀상 160곳, 한국전쟁 추모 현장 609곳, DMZ 평화의 길 34개 코스(약 493.7km). 일반 지도 탐색과 평화 잇기 챌린지를 로그인 없이 무료로." />
   <meta property="og:image" content="https://peace-korea.github.io/peace-map/마커이미지/여기로.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="평화 잇기 챌린지 — 여기로" />
-  <meta name="twitter:description" content="소녀상 160곳 · 한국전쟁 추모 현장 609곳 · DMZ 평화의 길 34개 코스(약 493.7km) 무료 걷기 챌린지" />
+  <meta name="twitter:title" content="평화 잇기 챌린지 &amp; 일반 지도 — 여기로" />
+  <meta name="twitter:description" content="소녀상 160곳 · 한국전쟁 추모 현장 609곳 · DMZ 평화의 길 34개 코스(약 493.7km)" />
   <meta name="twitter:image" content="https://peace-korea.github.io/peace-map/마커이미지/여기로.png" />
   <link rel="icon" type="image/png" href="마커이미지/여기로.png" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -72,10 +72,11 @@
     .mode-tab {
       text-decoration: none; font-size: 12.5px; font-weight: 800;
       padding: 6px 10px; border-radius: 8px; color: var(--text-sub);
-      display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; transition: all 0.15s;
+      display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+      transition: all 0.15s; border: none; background: transparent; cursor: pointer;
     }
+    .mode-tab:hover { color: var(--text-main); }
     .mode-tab .short-label { display: none; }
-    .mode-tab.disabled-tab { color: var(--text-muted); opacity: 0.78; cursor: pointer; }
     .mode-tab.active { background: var(--accent); color: #fff; box-shadow: 0 2px 6px rgba(15, 118, 110, 0.25); }
     .home-link {
       text-decoration: none; height: 34px; padding: 0 10px; border-radius: 9px;
@@ -154,6 +155,57 @@
       flex: 1; overflow-y: auto; padding: 14px; background: var(--bg-page);
       display: flex; flex-direction: column; gap: 12px;
     }
+
+    /* 일반 지도 모드 전용 UI */
+    .explore-head-bar {
+      padding: 12px 14px 10px; border-bottom: 1px solid var(--border); background: #fff; flex-shrink: 0;
+    }
+    .explore-filter-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .exp-chip {
+      border: 1px solid var(--border); background: #fff; color: var(--text-main);
+      border-radius: 999px; padding: 5px 10px; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    }
+    .exp-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .exp-chip.dmz.active { background: var(--accent); border-color: var(--accent); }
+    .exp-card {
+      background: #fff; border: 1.5px solid var(--border); border-radius: 14px; padding: 12px;
+      cursor: pointer; transition: all 0.15s; text-align: left; width: 100%;
+    }
+    .exp-card:hover, .exp-card.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .exp-detail-box {
+      background: #fff; border: 1.5px solid var(--accent-border); border-radius: 16px;
+      padding: 14px; box-shadow: var(--shadow-sm);
+    }
+    .exp-nav-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+    .exp-nav-btn {
+      text-align: center; text-decoration: none; padding: 8px 4px; border-radius: 9px;
+      font-size: 11.5px; font-weight: 800; display: block;
+    }
+    .exp-kakao { background: #fee500; color: #191919; }
+    .exp-naver { background: #03c75a; color: #fff; }
+    .exp-google { background: #1e293b; color: #fff; }
+    .exp-media-links { display: flex; flex-direction: column; gap: 5px; margin-top: 8px; }
+    .exp-ext-link {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: #f8fafc; color: var(--text-main); text-decoration: none; font-size: 11.5px; font-weight: 700;
+    }
+    .exp-ext-link:hover { background: #f1f5f9; }
+
+    /* L열 '여기로 유튜브' 1분 영상 보조 버튼 */
+    .yt-shorts-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      margin-top: 8px; padding: 7px 11px; border-radius: 9px;
+      border: 1px solid #fecaca; background: #fff5f5; color: #b91c1c;
+      text-decoration: none; font-size: 12px; font-weight: 800; transition: background 0.15s;
+    }
+    .yt-shorts-btn:hover { background: #fee2e2; }
+    .yt-channel-link {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: #fff; color: var(--text-sub); text-decoration: none; font-size: 12px; font-weight: 800;
+    }
+    .yt-channel-link:hover { background: var(--bg-subtle); color: var(--text-main); }
 
     /* 공통 카드 */
     .card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 14px; box-shadow: var(--shadow-sm); }
@@ -340,8 +392,8 @@
     .celebrate-badge { display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 900; margin-bottom: 8px; }
     .celebrate-badge.gold { background: var(--gold-bg); color: #92400e; border: 1px solid #f59e0b; }
     .celebrate-badge.normal { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
-    .celebrate-desc { text-align: left; background: var(--bg-page); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 12.5px; color: #334155; line-height: 1.5; margin: 10px 0 12px; max-height: 95px; overflow-y: auto; }
-    .next-rec-section { text-align: left; border-top: 1px solid var(--border); padding-top: 12px; margin-top: 4px; }
+    .celebrate-desc { text-align: left; background: var(--bg-page); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 12.5px; color: #334155; line-height: 1.5; margin: 10px 0 8px; max-height: 95px; overflow-y: auto; }
+    .next-rec-section { text-align: left; border-top: 1px solid var(--border); padding-top: 12px; margin-top: 8px; }
     .next-rec-title { font-size: 14.5px; font-weight: 900; color: var(--text-main); margin-bottom: 8px; }
     .next-rec-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 8px; max-height: 210px; overflow-y: auto; }
     .next-rec-item { border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 12px; background: #fff; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
@@ -366,14 +418,13 @@
         transform: none !important;
       }
       .side-panel.sheet-collapsed { height: 58px; }
-      .side-panel.sheet-collapsed .panel-tabs, .side-panel.sheet-collapsed .panel-body { display: none; }
+      .side-panel.sheet-collapsed .panel-tabs, .side-panel.sheet-collapsed .explore-head-bar, .side-panel.sheet-collapsed .panel-body { display: none !important; }
       .side-panel.sheet-full { height: 86vh; }
       .sheet-handle-bar { display: flex; }
       .map-controls-br { right: 10px; bottom: calc(48vh + 10px); transition: bottom 0.24s ease; }
       body.sheet-is-collapsed .map-controls-br { bottom: 68px; }
       body.sheet-is-full .map-controls-br { bottom: 14px; z-index: 800; }
     }
-    /* 480px 이하 헤더 겹침 방지 */
     @media (max-width: 480px) {
       .app-header { padding: 0 8px; gap: 5px; }
       .header-left { gap: 5px; }
@@ -389,7 +440,6 @@
       .btn-fit-route { padding: 6px 9px; font-size: 11px; }
       .layer-btn { padding: 5px 7px; font-size: 11px; }
     }
-    /* 400px 이하 초소형 모바일(384/390px) */
     @media (max-width: 400px) {
       .app-header { padding: 0 6px; gap: 4px; }
       .panel-toggle-btn { padding: 0 7px; font-size: 11.5px; }
@@ -400,20 +450,20 @@
   </style>
 </head>
 <body>
-  <h1 class="sr-only">평화 잇기 챌린지 — 평화의 소녀상·625 민간인학살·DMZ 평화의 길 지도 여기로</h1>
+  <h1 class="sr-only">평화 잇기 챌린지 &amp; 일반 지도 — 평화의 소녀상·625 민간인학살·DMZ 평화의 길 여기로</h1>
 
   <header class="app-header">
     <div class="header-left">
       <button class="panel-toggle-btn" id="togglePanelBtn" aria-label="패널 열기 또는 접기">📋 패널</button>
       <div class="mode-switcher" role="tablist" aria-label="지도 모드 전환">
-        <a class="mode-tab disabled-tab" id="generalMapTab" href="map.html" role="tab" aria-disabled="true">
-          <span class="full-label">🗺️ 일반 지도 (준비중)</span>
-          <span class="short-label">🗺️ 준비중</span>
+        <a class="mode-tab" id="generalMapTab" href="map.html?mode=explore" role="tab" aria-selected="false">
+          <span class="full-label">🗺️ 일반 지도</span>
+          <span class="short-label">🗺️ 지도</span>
         </a>
-        <span class="mode-tab active" role="tab" aria-selected="true">
+        <a class="mode-tab active" id="challengeMapTab" href="map.html" role="tab" aria-selected="true">
           <span class="full-label">👣 평화 잇기 챌린지</span>
           <span class="short-label">👣 챌린지</span>
-        </span>
+        </a>
       </div>
       <a class="home-link" id="homeNavLink" href="index.html" title="홈페이지로 이동" aria-label="홈페이지로 이동">🏠 <span class="txt">홈페이지</span></a>
     </div>
@@ -430,7 +480,7 @@
     <span>📡 오프라인/임시 저장 데이터를 표시 중입니다</span>
   </div>
 
-  <aside class="side-panel" id="sidePanel" aria-label="평화 잇기 챌린지 패널">
+  <aside class="side-panel" id="sidePanel" aria-label="여기로 지도 패널">
     <div class="sheet-handle-bar" id="sheetHandleBar">
       <div style="min-width:0;">
         <div class="sheet-grip"></div>
@@ -442,14 +492,35 @@
       </div>
     </div>
 
-    <div class="panel-tabs" role="tablist">
+    <!-- 챌린지 모드 상단 4탭 -->
+    <div class="panel-tabs" id="challengePanelTabs" role="tablist">
       <button class="p-tab active" data-tab="questView" role="tab">🎯 챌린지</button>
       <button class="p-tab" data-tab="courseView" role="tab">🗺️ 코스</button>
       <button class="p-tab" data-tab="stampView" role="tab">🏅 도장첩</button>
       <button class="p-tab" data-tab="rankView" role="tab">🏆 랭킹</button>
     </div>
 
+    <!-- 일반 지도 모드 상단 검색/필터 바 -->
+    <div class="explore-head-bar" id="exploreHeadBar" style="display:none;">
+      <input type="text" class="dest-search" id="exploreSearchInput" style="margin-bottom:0;" placeholder="장소명, 지역, 사건 내용 검색..." aria-label="일반 지도 검색" />
+      <div class="explore-filter-grid" id="exploreFilterGrid"></div>
+    </div>
+
     <div class="panel-body">
+      <!-- [일반 지도 모드 뷰] -->
+      <div id="exploreView" class="tab-view" style="display:none; flex-direction:column; gap:10px;">
+        <div id="exploreDetailArea" style="display:none;"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--text-sub); font-weight:700;">
+          <span id="exploreCountText">총 0곳</span>
+          <button type="button" class="sheet-mini-btn" id="exploreToChallengeBtn">👣 챌린지로 전환</button>
+        </div>
+        <div id="exploreListContainer" style="display:flex; flex-direction:column; gap:8px;"></div>
+        <a class="yt-channel-link" id="ytChannelBtn" href="https://www.youtube.com/@여기로평화지도" target="_blank" rel="noopener noreferrer">
+          📺 여기로 평화지도 유튜브 채널 보기 ↗
+        </a>
+      </div>
+
+      <!-- [챌린지 모드 뷰 1~4] -->
       <div id="questView" class="tab-view" style="display:flex; flex-direction:column; gap:12px;">
         <div class="carry-banner" id="panelCarryBanner" style="display:none;">
           <div class="carry-banner-text">✨ 남은 발걸음이 대기 중입니다!<br/>다음 목적지를 고르면 바로 이어집니다.</div>
@@ -528,6 +599,7 @@
             <label class="period-label" for="targetDaysSelect">목표 완주 기간 선택 (자동 추천 · 1일~100일)</label>
             <select class="period-select" id="targetDaysSelect"></select>
             <div class="daily-avg-box" id="dailyAvgPreview">목적지를 선택하면 하루 평균 목표를 계산해 드립니다.</div>
+            <div id="candidateYtWrap" style="margin-bottom:8px;"></div>
             <button class="btn-accent-full" id="startLegBtn">이 목적지·기간으로 시작하기</button>
           </div>
         </div>
@@ -582,7 +654,7 @@
     </div>
   </aside>
 
-  <div id="map" role="region" aria-label="평화 잇기 챌린지 지도"></div>
+  <div id="map" role="region" aria-label="여기로 지도"></div>
 
   <div class="map-controls-br">
     <button class="btn-fit-route" id="fitRouteBtn">🎯 현재 코스 한눈에 보기</button>
@@ -691,6 +763,7 @@
         <h3 style="font-size:17.5px; font-weight:900;" id="celTitle">도착지 명칭</h3>
         <div style="font-size:12px; color:var(--text-sub); margin-top:3px;" id="celMeta"></div>
         <div class="celebrate-desc" id="celDesc"></div>
+        <div id="celYtWrap" style="text-align:left;"></div>
         <div class="next-rec-section">
           <div class="next-rec-title">다음으로 어디까지 이어갈까요?</div>
           <div class="form-group" style="margin-bottom:9px;">
@@ -709,6 +782,7 @@
     const APP_CONFIG = {
       DEFAULT_SHEET_URL: 'https://docs.google.com/spreadsheets/d/1RjhEit0ozq7z2hUIghxle9KH3aEB6ByUbQgTlR2A478/export?format=csv',
       DMZ_SHEET_URL: 'https://docs.google.com/spreadsheets/d/1RjhEit0ozq7z2hUIghxle9KH3aEB6ByUbQgTlR2A478/gviz/tq?tqx=out:csv&sheet=DMZ%ED%8F%89%ED%99%94%EC%9D%98%EA%B8%B8',
+      KOREAN_WAR_YT_SHEET_URL: 'https://docs.google.com/spreadsheets/d/1RjhEit0ozq7z2hUIghxle9KH3aEB6ByUbQgTlR2A478/gviz/tq?tqx=out:csv&sheet=%ED%95%9C%EA%B5%AD%EC%A0%84%EC%9F%81',
       RANKING_API_URL: '',
       STEP_KM: 0.0007,
       STORAGE_KEY: 'yeogiro_peace_walk_v5',
@@ -729,6 +803,30 @@
     function recommendTargetDays(distanceKm) {
       return Math.min(100, Math.max(3, Math.ceil(Math.max(0.1, Number(distanceKm || 0)) / 3.5)));
     }
+    function normalizePlaceKey(name) {
+      return String(name || '').trim().replace(/\s+/g, ' ');
+    }
+    function isValidYoutubeUrl(raw) {
+      const u = String(raw || '').trim();
+      if (!/^https?:\/\//i.test(u)) return false;
+      try {
+        const host = new URL(u).hostname.toLowerCase();
+        return host === 'youtu.be' || host === 'youtube.com' || host.endsWith('.youtube.com');
+      } catch (e) { return false; }
+    }
+    function extractYoutubeVideoId(raw) {
+      const m = String(raw || '').match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|v\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : '';
+    }
+    function getGaCourseId(eraOrId) {
+      const s = String(eraOrId || '');
+      if (s === 'war' || s.includes('한국전쟁')) return 'korean_war';
+      if (s === 'girl' || s.includes('소녀상')) return 'girl';
+      if (s === 'dmz' || s.includes('DMZ')) return 'dmz';
+      if (s === 'japanese' || s.includes('일제')) return 'japanese';
+      if (s === 'democracy' || s.includes('민주')) return 'democracy';
+      return 'general';
+    }
 
     const FALLBACK_DMZ_COURSES = [
       { id: 'dmz_c1', courseNo: '1', name: '강화 평화전망대 ~ 김포 애기봉', region: '인천 강화 · 경기 김포', distKm: 46.5, startLat: 37.8261, startLng: 126.4337, endLat: 37.7519, endLng: 126.6012, description: 'DMZ 평화의 길 서쪽 첫 구간입니다.', media: '', gpxCoords: null },
@@ -744,15 +842,10 @@
     ];
 
     const FALLBACK_PLACES = [
-      { id: 'fb_g1', era: '평화의 소녀상', name: '서울 종로 평화의 소녀상', address: '서울특별시 종로구 율곡로2길 25', lat: 37.574850, lng: 126.980330, description: '최초의 평화의 소녀상입니다.' },
-      { id: 'fb_g2', era: '평화의 소녀상', name: '김포 평화의 소녀상', address: '경기도 김포시 사우중로 74', lat: 37.611900, lng: 126.715600, description: '김포 시민들이 건립한 평화의 소녀상입니다.' },
-      { id: 'fb_g3', era: '평화의 소녀상', name: '수원 평화의 소녀상', address: '경기도 수원시 팔달구 효원로 241', lat: 37.263600, lng: 127.028600, description: '수원 올림픽공원의 평화의 소녀상입니다.' },
-      { id: 'fb_w1', era: '한국전쟁', name: '한국전쟁중 용인지역 부역혐의자 학살터', address: '경기 용인시 처인구 원삼면 사암리 산 173-12', lat: 37.172500, lng: 127.295000, description: '워너피스가 안내 팻말을 세운 추모 현장입니다.' },
-      { id: 'fb_w2', era: '한국전쟁', name: '한국전쟁중 강화지역 민간인 희생자 추모비', address: '인천광역시 강화군 길상면 온수리 산 21-10', lat: 37.631071, lng: 126.497455, description: '강화도 일대 민간인 희생자 추모비입니다.' },
-      { id: 'fb_w3', era: '한국전쟁', name: '여주 양섬 평화공원', address: '경기도 여주시 하동 3-112', lat: 37.304764, lng: 127.620424, description: '여주 지역 민간인 희생자 추모 공간입니다.' },
-      { id: 'fb_w4', era: '한국전쟁', name: '대전 산내 골령골 민간인 학살지', address: '대전 동구 곤룡로 93', lat: 36.281558, lng: 127.476801, description: '대전 산내 골령골 민간인 희생 현장입니다.' },
-      { id: 'fb_j1', era: '일제강점기', name: '서대문형무소역사관', address: '서울특별시 서대문구 통일로 251', lat: 37.574300, lng: 126.956200, description: '독립운동가들이 투옥되었던 역사의 현장입니다.' },
-      { id: 'fb_d1', era: '민주화운동', name: '국립 5·18 민주묘지', address: '광주광역시 북구 민주로 200', lat: 35.235463, lng: 126.940134, description: '5·18 민주 영령들이 안장된 묘지입니다.' }
+      { id: 'fb_g1', era: '평화의 소녀상', name: '서울 종로 평화의 소녀상', address: '서울특별시 종로구 율곡로2길 25', lat: 37.574850, lng: 126.980330, description: '최초의 평화의 소녀상입니다.', status: '추모비 있음', media: '' },
+      { id: 'fb_g2', era: '평화의 소녀상', name: '김포 평화의 소녀상', address: '경기도 김포시 사우중로 74', lat: 37.611900, lng: 126.715600, description: '김포 시민들이 건립한 평화의 소녀상입니다.', status: '추모비 있음', media: '' },
+      { id: 'fb_w1', era: '한국전쟁', name: '한국전쟁중 용인지역 부역혐의자 학살터', address: '경기 용인시 처인구 원삼면 사암리 산 173-12', lat: 37.172500, lng: 127.295000, description: '워너피스가 안내 팻말을 세운 추모 현장입니다.', status: '추모비 있음, 팻말 설치 완료', media: '' },
+      { id: 'fb_w2', era: '한국전쟁', name: '한국전쟁중 강화지역 민간인 희생자 추모비', address: '인천광역시 강화군 길상면 온수리 산 21-10', lat: 37.631071, lng: 126.497455, description: '강화도 일대 민간인 희생자 추모비입니다.', status: '추모비 있음, 팻말 설치 완료', media: '' }
     ];
 
     const DEMO_RANKERS = [
@@ -763,7 +856,6 @@
       { id: 'demo_5', nickname: '용인러너(데모)', style: 'runner', weekKm: 11.0, weekStamps: 1, totalStamps: 4 }
     ];
 
-    // 대용량 마커 이미지(평화나비.png 5.6MB, girl.png 7.0MB)는 추후 128px WebP 경량화 변환 권장
     const COURSE_DEFS = [
       { id: 'girl', name: '평화의 소녀상 잇기', emoji: '🦋', eraKey: '평화의 소녀상', imgFile: '평화나비.png', desc: '우리 집(출발지)에서 전국 평화의 소녀상 현장을 실제 도보/도로로 이어 걷는 코스' },
       { id: 'war', name: '한국전쟁 추모 현장 잇기', emoji: '🪧', eraKey: '한국전쟁', imgFile: '한국전쟁.png', desc: '전국 한국전쟁 민간인 희생지와 추모비·팻말 현장을 이어 걷는 기억의 코스' },
@@ -773,7 +865,9 @@
     ];
     const STYLE_LABELS = { runner: '🏃 러너', walker: '🚶 뚜벅이 걷기', both: '👟 둘 다' };
 
-    let allPlaces = [], dmzCourses = [...FALLBACK_DMZ_COURSES], dmzSheetLoaded = false;
+    let appMode = new URLSearchParams(window.location.search).get('mode') === 'explore' ? 'explore' : 'challenge';
+    let exploreFilter = 'ALL', exploreSelectedId = null, activeChallengeTab = 'questView';
+    let allPlaces = [], dmzCourses = [...FALLBACK_DMZ_COURSES], dmzSheetLoaded = false, youtubeMap = {};
     let map = null, tileLayers = {}, mapLayerGroup = null;
     let pickingStartOnMap = false, selectedCandidateId = null, currentRankTab = 'weekKm', liveRankings = null;
     const routeCache = {}, cutoutCache = {};
@@ -859,6 +953,21 @@
       syncRankingIfConfigured();
     }
 
+    function getYoutubeUrlForPlace(place) {
+      if (!place) return '';
+      if (isValidYoutubeUrl(place.yeogiroYoutube)) return place.yeogiroYoutube.trim();
+      const key = normalizePlaceKey(place.name);
+      const mapped = youtubeMap[key];
+      return isValidYoutubeUrl(mapped) ? mapped.trim() : '';
+    }
+    function buildYoutubeShortsBtnHtml(place, placement) {
+      const url = getYoutubeUrlForPlace(place);
+      if (!url) return '';
+      const vid = extractYoutubeVideoId(url);
+      const cid = getGaCourseId(place.era || state.activeCourseId);
+      return `<a class="yt-shorts-btn" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" data-ga-event="youtube_click" data-video-id="${escapeHtml(vid)}" data-course-id="${escapeHtml(cid)}" data-placement="${escapeHtml(placement)}">🎬 이곳 1분 영상 보기</a>`;
+    }
+
     function getAssetCandidates(filename) {
       return filename === '한국전쟁.png' ? ['마커이미지/한국전쟁.png', '한국전쟁.png'] : [`마커이미지/${filename}`, filename];
     }
@@ -891,9 +1000,15 @@
       else img.outerHTML = '<div class="walk-node-pin"></div>';
     };
 
-    function buildCourseMarkerIcon(courseId, { isVisited = false, isGold = false, isTarget = false, placeName = '' } = {}) {
-      const def = COURSE_DEFS.find(c => c.id === courseId), imgFile = def ? def.imgFile : null;
-      const aria = `role="button" tabindex="0" aria-label="${escapeHtml(placeName || (def ? def.name : '현장 마커'))}"`;
+    function getImgFileByEra(eraOrCid) {
+      const s = String(eraOrCid || '');
+      if (s === 'girl' || s.includes('소녀상')) return '평화나비.png';
+      if (s === 'war' || s.includes('한국전쟁')) return '한국전쟁.png';
+      return null;
+    }
+    function buildCourseMarkerIcon(courseOrEra, { isVisited = false, isGold = false, isTarget = false, placeName = '' } = {}) {
+      const imgFile = getImgFileByEra(courseOrEra);
+      const aria = `role="button" tabindex="0" aria-label="${escapeHtml(placeName || '현장 마커')}"`;
       if (imgFile) {
         const firstPath = cutoutCache[imgFile] || getAssetCandidates(imgFile)[0];
         const doneAttr = cutoutCache[imgFile] ? 'data-cutout-done="1"' : '';
@@ -902,7 +1017,7 @@
         const ring = isTarget ? '<span class="marker-target-ring"></span>' : '';
         return L.divIcon({
           className: '', iconSize: [size, size], iconAnchor: [size / 2, size / 2],
-          html: `<div class="course-img-marker ${isTarget ? 'is-target' : ''}" ${aria}>${ring}<img src="${firstPath}" alt="${escapeHtml(placeName || def.name)}" data-fallback-idx="0" ${doneAttr} onload="handleCourseImgLoad(this,'${imgFile}')" onerror="handleCourseImgFallback(this,'${imgFile}')" />${badge}</div>`
+          html: `<div class="course-img-marker ${isTarget ? 'is-target' : ''}" ${aria}>${ring}<img src="${firstPath}" alt="${escapeHtml(placeName || '')}" data-fallback-idx="0" ${doneAttr} onload="handleCourseImgLoad(this,'${imgFile}')" onerror="handleCourseImgFallback(this,'${imgFile}')" />${badge}</div>`
         });
       }
       if (isTarget) return L.divIcon({ className: '', html: `<div class="walk-flag-pin" ${aria}>🚩</div>`, iconSize: [32, 32], iconAnchor: [16, 16] });
@@ -1005,7 +1120,13 @@
           const r = rows[i]; if (!r || r.length < 4) continue;
           const name = (r[1] || '').trim(), coords = extractCoordsFromRow(r[3], r[4]);
           if (!name || !coords) continue;
-          parsed.push({ id: `sheet_${i}`, era: (r[0] || '').trim() || '한국전쟁', name, address: (r[2] || '').trim(), lat: coords.lat, lng: coords.lng, description: (r[5] || '').trim(), status: (r[6] || '').trim() });
+          const lCol = (r[11] || '').trim();
+          parsed.push({
+            id: `sheet_${i}`, era: (r[0] || '').trim() || '한국전쟁', name, address: (r[2] || '').trim(),
+            lat: coords.lat, lng: coords.lng, description: (r[5] || '').trim(), status: (r[6] || '').trim(),
+            media: (r[7] || '').trim(), reference: (r[8] || '').trim(),
+            yeogiroYoutube: isValidYoutubeUrl(lCol) ? lCol : ''
+          });
         }
         if (parsed.length > 0) { allPlaces = parsed; writeSheetCache({ places: parsed }); return; }
         throw new Error('empty');
@@ -1013,6 +1134,26 @@
         const c = readSheetCache();
         allPlaces = (c && Array.isArray(c.places) && c.places.length > 0) ? c.places : [...FALLBACK_PLACES];
         setOfflineBanner(true);
+      }
+    }
+
+    // 한국전쟁 탭 gviz CSV(12열, L열 인덱스 11)에서 B열 장소명 -> L열 유튜브 URL 매핑 로드
+    async function loadKoreanWarYoutubeMap() {
+      try {
+        const res = await fetchWithTimeout(`${APP_CONFIG.KOREAN_WAR_YT_SHEET_URL}&_t=${Date.now()}`);
+        if (!res.ok) throw new Error('err');
+        const text = await res.text(); if (text.trim().startsWith('<')) throw new Error('html');
+        const rows = parseCSV(text), mapObj = {};
+        for (let i = 1; i < rows.length; i++) {
+          const r = rows[i]; if (!r || r.length < 12) continue;
+          const key = normalizePlaceKey(r[1]), ytUrl = (r[11] || '').trim();
+          if (key && isValidYoutubeUrl(ytUrl)) mapObj[key] = ytUrl;
+        }
+        youtubeMap = mapObj;
+        writeSheetCache({ youtubeMap: mapObj });
+      } catch (e) {
+        const c = readSheetCache();
+        youtubeMap = (c && c.youtubeMap && typeof c.youtubeMap === 'object') ? c.youtubeMap : {};
       }
     }
 
@@ -1173,7 +1314,7 @@
       const finalDays = days || recommendTargetDays(targetKm), now = Date.now(), carryKm = Number(cs.pendingCarryKm || 0);
       cs.pendingCarryKm = 0;
       const leg = {
-        destId: dest.id, from: origin, to: { id: dest.id, name: dest.name, address: dest.address || '', lat: dest.lat, lng: dest.lng, description: dest.description || '' },
+        destId: dest.id, from: origin, to: { id: dest.id, era: dest.era || cid, name: dest.name, address: dest.address || '', lat: dest.lat, lng: dest.lng, description: dest.description || '', yeogiroYoutube: dest.yeogiroYoutube || '' },
         routeCoords: simplifyCoordsForStorage(routeCoords, 180), targetKm, progressKm: carryKm, targetDays: finalDays,
         startedAt: now, deadlineTs: now + finalDays * 86400000
       };
@@ -1223,7 +1364,7 @@
     }
 
     function initMap() {
-      map = L.map('map', { center: [37.55, 126.98], zoom: 12, zoomControl: true });
+      map = L.map('map', { center: [36.8, 127.6], zoom: 7, zoomControl: true });
       tileLayers = {
         roadmap: L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}&hl=ko&gl=KR', { maxZoom: 20, attribution: 'Map data © Google' }),
         satellite: L.tileLayer('https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}&hl=ko&gl=KR', { maxZoom: 20, attribution: 'Imagery © Google' }),
@@ -1232,7 +1373,7 @@
       tileLayers.roadmap.addTo(map);
       mapLayerGroup = L.layerGroup().addTo(map);
       map.on('click', async (e) => {
-        if (!pickingStartOnMap) return;
+        if (appMode !== 'challenge' || !pickingStartOnMap) return;
         pickingStartOnMap = false;
         const btn = document.getElementById('pickMapStartBtn'); btn.classList.remove('picking'); btn.textContent = '🗺️ 지도 클릭 지정';
         await applyNewStartPoint(`지도 지정 (${e.latlng.lat.toFixed(3)}, ${e.latlng.lng.toFixed(3)})`, e.latlng.lat, e.latlng.lng);
@@ -1245,7 +1386,143 @@
       L.polyline(coords, { color: '#e11d48', weight: 5.5, opacity: 0.98, lineCap: 'round', lineJoin: 'round' }).addTo(mapLayerGroup);
     }
 
+    // =========================================================
+    // 일반 지도 모드 (map.html?mode=explore)
+    // =========================================================
+    function setAppMode(mode, updateUrl = true) {
+      appMode = mode === 'explore' ? 'explore' : 'challenge';
+      const isExplore = appMode === 'explore';
+      document.getElementById('generalMapTab').classList.toggle('active', isExplore);
+      document.getElementById('generalMapTab').setAttribute('aria-selected', String(isExplore));
+      document.getElementById('challengeMapTab').classList.toggle('active', !isExplore);
+      document.getElementById('challengeMapTab').setAttribute('aria-selected', String(!isExplore));
+
+      document.getElementById('challengePanelTabs').style.display = isExplore ? 'none' : 'grid';
+      document.getElementById('exploreHeadBar').style.display = isExplore ? 'block' : 'none';
+      document.getElementById('exploreView').style.display = isExplore ? 'flex' : 'none';
+      ['questView', 'courseView', 'stampView', 'rankView'].forEach(id => {
+        document.getElementById(id).style.display = (!isExplore && activeChallengeTab === id) ? 'flex' : 'none';
+      });
+      document.getElementById('fitRouteBtn').textContent = isExplore ? '🎯 전국 한눈에 보기' : '🎯 현재 코스 한눈에 보기';
+
+      if (updateUrl) {
+        try {
+          const nextUrl = isExplore ? 'map.html?mode=explore' : 'map.html';
+          window.history.replaceState({ mode: appMode }, '', nextUrl);
+        } catch (e) {}
+      }
+      renderAll().then(() => fitCurrentRouteOnMap());
+    }
+
+    function getFilteredExploreItems() {
+      const q = (document.getElementById('exploreSearchInput').value || '').trim().toLowerCase();
+      if (exploreFilter === 'DMZ') {
+        return getOrderedDmzCourses().filter(c => !q || `${c.name} ${c.address} ${c.description}`.toLowerCase().includes(q));
+      }
+      return allPlaces.filter(p => {
+        if (exploreFilter !== 'ALL' && !p.era.includes(exploreFilter)) return false;
+        if (q && !`${p.name} ${p.address} ${p.description} ${p.era}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+    }
+
+    function renderExploreDetail(item, isDmz = false) {
+      const area = document.getElementById('exploreDetailArea');
+      if (!item) { area.style.display = 'none'; area.innerHTML = ''; return; }
+      const links = String(item.media || '').split(/[\n,\s]+/).map(s => s.trim()).filter(s => /^https?:\/\//i.test(s));
+      const mediaHtml = links.length ? `<div class="exp-media-links">${links.map((u, idx) => `<a class="exp-ext-link" href="${escapeHtml(u)}" target="_blank" rel="noopener noreferrer"><span>🔗 관련 사진·기사·영상 ${links.length > 1 ? idx + 1 : ''}</span><span>↗</span></a>`).join('')}</div>` : '';
+      const ytBtnHtml = isDmz ? '' : buildYoutubeShortsBtnHtml(item, 'explore_pin');
+      const lat = isDmz ? item.startLat : item.lat, lng = isDmz ? item.startLng : item.lng;
+      const enc = encodeURIComponent(item.name);
+
+      area.style.display = 'block';
+      area.innerHTML = `
+        <div class="exp-detail-box">
+          <div class="card-title-row" style="margin-bottom:6px;">
+            <span class="mini-badge">${escapeHtml(item.era || '현장')}</span>
+            <button type="button" class="modal-close" id="closeExpDetailBtn" style="font-size:16px;" aria-label="상세 닫기">✕</button>
+          </div>
+          <div style="font-size:15.5px; font-weight:900; line-height:1.35; margin-bottom:3px;">${escapeHtml(item.name)}</div>
+          <div style="font-size:12px; color:var(--text-sub); margin-bottom:6px;">${escapeHtml(item.address || '')}${item.status ? ` · ${escapeHtml(item.status)}` : ''}${isDmz && item.distKm ? ` · ${item.distKm}km` : ''}</div>
+          <div style="font-size:12.5px; color:#334155; line-height:1.55; white-space:pre-line;">${escapeHtml(item.description || '상세 설명이 등록되지 않았습니다.')}</div>
+          ${mediaHtml}
+          ${ytBtnHtml}
+          <div class="exp-nav-row">
+            <a class="exp-nav-btn exp-kakao" href="https://map.kakao.com/link/to/${enc},${lat},${lng}" target="_blank" rel="noopener noreferrer">카카오맵</a>
+            <a class="exp-nav-btn exp-naver" href="https://map.naver.com/v5/search/${enc}" target="_blank" rel="noopener noreferrer">네이버지도</a>
+            <a class="exp-nav-btn exp-google" href="https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}" target="_blank" rel="noopener noreferrer">구글지도</a>
+          </div>
+        </div>
+      `;
+      document.getElementById('closeExpDetailBtn').onclick = () => { exploreSelectedId = null; renderExploreDetail(null); };
+      area.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function renderExploreUIAndMap() {
+      const filters = [
+        { id: 'ALL', label: `전체 ${allPlaces.length}` },
+        { id: '한국전쟁', label: `한국전쟁 ${allPlaces.filter(p => p.era.includes('한국전쟁')).length}` },
+        { id: '소녀상', label: `소녀상 ${allPlaces.filter(p => p.era.includes('소녀상')).length}` },
+        { id: 'DMZ', label: `DMZ ${dmzCourses.length}코스`, isDmz: true }
+      ];
+      const fg = document.getElementById('exploreFilterGrid');
+      fg.innerHTML = filters.map(f => `<button type="button" class="exp-chip ${f.isDmz ? 'dmz' : ''} ${exploreFilter === f.id ? 'active' : ''}" data-ef="${f.id}">${f.label}</button>`).join('');
+      fg.querySelectorAll('.exp-chip').forEach(b => b.onclick = () => { exploreFilter = b.dataset.ef; exploreSelectedId = null; renderExploreDetail(null); renderExploreUIAndMap(); fitCurrentRouteOnMap(); });
+
+      const items = getFilteredExploreItems();
+      const isDmz = exploreFilter === 'DMZ';
+      document.getElementById('exploreCountText').textContent = isDmz ? `DMZ 평화의 길 ${items.length}개 코스 (약 493.7km)` : `총 ${items.length}곳`;
+      document.getElementById('sheetHandleSummary').textContent = `🗺️ 일반 지도 · ${isDmz ? `DMZ ${items.length}코스` : `${items.length}곳`}`;
+
+      const listEl = document.getElementById('exploreListContainer');
+      listEl.innerHTML = items.slice(0, 120).map(it => {
+        const hasYt = !isDmz && Boolean(getYoutubeUrlForPlace(it));
+        return `<button type="button" class="exp-card ${it.id === exploreSelectedId ? 'selected' : ''}" data-eid="${it.id}">
+          <div style="display:flex;justify-content:space-between;gap:6px;margin-bottom:4px;">
+            <span class="mini-badge">${escapeHtml(it.era)}</span>
+            ${hasYt ? '<span class="mini-badge" style="background:#fff5f5;color:#b91c1c;border-color:#fecaca;">🎬 1분 영상</span>' : (isDmz && it.distKm ? `<span class="mini-badge gray">${it.distKm}km</span>` : '')}
+          </div>
+          <div class="dest-name">${escapeHtml(it.name)}</div>
+          <div class="dest-addr">${escapeHtml(it.address || '')}</div>
+        </button>`;
+      }).join('');
+      listEl.querySelectorAll('.exp-card').forEach(el => {
+        el.onclick = () => {
+          const found = items.find(x => x.id === el.dataset.eid); if (!found) return;
+          exploreSelectedId = found.id;
+          renderExploreDetail(found, isDmz);
+          if (isDmz && Array.isArray(found.gpxCoords) && found.gpxCoords.length >= 2) map.fitBounds(L.latLngBounds(found.gpxCoords), { padding: [50, 50], maxZoom: 13 });
+          else map.flyTo([isDmz ? found.startLat : found.lat, isDmz ? found.startLng : found.lng], 14, { duration: 0.5 });
+        };
+      });
+
+      mapLayerGroup.clearLayers();
+      const pts = [];
+      if (isDmz) {
+        items.forEach(c => {
+          const line = (Array.isArray(c.gpxCoords) && c.gpxCoords.length >= 2) ? c.gpxCoords : [[c.startLat, c.startLng], [c.lat, c.lng]];
+          const poly = L.polyline(line, { color: c.id === exploreSelectedId ? '#047857' : '#10b981', weight: c.id === exploreSelectedId ? 6 : 4, opacity: 0.9 }).addTo(mapLayerGroup);
+          poly.bindTooltip(escapeHtml(c.name), { sticky: true });
+          poly.on('click', () => { exploreSelectedId = c.id; renderExploreDetail(c, true); });
+          pts.push(line[0], line[line.length - 1]);
+        });
+      } else {
+        items.forEach(p => {
+          const m = L.marker([p.lat, p.lng], { icon: buildCourseMarkerIcon(p.era, { placeName: p.name, isTarget: p.id === exploreSelectedId }) })
+            .bindTooltip(escapeHtml(p.name), { direction: 'top' }).addTo(mapLayerGroup);
+          m.on('click', () => {
+            trackEvent('pin_click', { course_id: getGaCourseId(p.era) });
+            exploreSelectedId = p.id;
+            renderExploreDetail(p, false);
+          });
+          pts.push([p.lat, p.lng]);
+        });
+      }
+      window._lastBoundsPts = pts;
+    }
+
     async function renderMap() {
+      if (appMode === 'explore') { renderExploreUIAndMap(); return; }
       mapLayerGroup.clearLayers();
       const cid = state.activeCourseId, cs = state.courses[cid], places = getPlacesForCourse(cid), origin = getCurrentOrigin(cid), pts = [];
       if (cid !== 'dmz') {
@@ -1287,7 +1564,7 @@
 
     function fitCurrentRouteOnMap() {
       const pts = window._lastBoundsPts || [];
-      if (pts.length >= 2) map.fitBounds(L.latLngBounds(pts), { padding: [60, 60], maxZoom: 15 });
+      if (pts.length >= 2) map.fitBounds(L.latLngBounds(pts), { padding: [55, 55], maxZoom: appMode === 'explore' ? 12 : 15 });
       else if (pts.length === 1) map.flyTo(pts[0], 13, { duration: 0.6 });
     }
 
@@ -1318,6 +1595,8 @@
       document.getElementById('celTitle').textContent = leg.to.name;
       document.getElementById('celMeta').textContent = `${leg.targetKm.toFixed(1)}km 완주 · 목표 ${leg.targetDays}일`;
       document.getElementById('celDesc').textContent = leg.to.description || '소중한 평화·역사의 현장에 발걸음이 닿았습니다.';
+      document.getElementById('celYtWrap').innerHTML = buildYoutubeShortsBtnHtml(leg.to, 'challenge_celebrate');
+
       const cid = state.activeCourseId, cs = state.courses[cid], places = getPlacesForCourse(cid), origin = getCurrentOrigin(cid);
       const nearby = cid === 'dmz'
         ? places.filter(c => !cs.visitedIds.includes(c.id)).slice(0, 3).map(c => ({ ...c, estKm: c.distKm }))
@@ -1366,8 +1645,10 @@
       document.getElementById('statTotalKm').textContent = `${totalKm.toFixed(1)}km`;
       document.getElementById('statTotalStamps').textContent = `${state.stamps.length}개`;
       document.getElementById('statGoldStamps').textContent = `${state.stamps.filter(s => s.type === 'gold').length}개`;
-      const cs = state.courses[state.activeCourseId], el = document.getElementById('sheetHandleSummary');
-      if (el) el.textContent = cs.activeLeg ? `🚩 ${cs.activeLeg.to.name} (${cs.activeLeg.progressKm.toFixed(1)}/${cs.activeLeg.targetKm.toFixed(1)}km)` : `👣 누적 ${totalKm.toFixed(1)}km · 도장 ${state.stamps.length}개`;
+      if (appMode === 'challenge') {
+        const cs = state.courses[state.activeCourseId], el = document.getElementById('sheetHandleSummary');
+        if (el) el.textContent = cs.activeLeg ? `🚩 ${cs.activeLeg.to.name} (${cs.activeLeg.progressKm.toFixed(1)}/${cs.activeLeg.targetKm.toFixed(1)}km)` : `👣 누적 ${totalKm.toFixed(1)}km · 도장 ${state.stamps.length}개`;
+      }
     }
     function renderActiveQuest() {
       const cid = state.activeCourseId, def = COURSE_DEFS.find(c => c.id === cid), cs = state.courses[cid], area = document.getElementById('activeQuestArea');
@@ -1393,9 +1674,11 @@
     }
     function updateDailyAvgPreview() {
       const cands = getCandidateListForCourse(), t = cands.find(c => c.id === selectedCandidateId) || cands[0], days = Number(document.getElementById('targetDaysSelect').value || 7), el = document.getElementById('dailyAvgPreview');
-      if (!t) { el.textContent = '이 코스의 모든 현장을 완주하셨습니다!'; return; }
+      const ytWrap = document.getElementById('candidateYtWrap');
+      if (!t) { el.textContent = '이 코스의 모든 현장을 완주하셨습니다!'; ytWrap.innerHTML = ''; return; }
       const dKm = t.estKm / days;
       el.innerHTML = `<strong>${escapeHtml(t.name)}</strong> (${t.estKm.toFixed(1)}km · 하루 5,000보 기준 약 ${Math.max(1, Math.ceil(t.estKm / 3.5))}일)<br/>👉 ${days}일 목표 시 하루 평균 <strong>${dKm.toFixed(1)}km (약 ${Math.round(dKm / APP_CONFIG.STEP_KM).toLocaleString()}보)</strong>`;
+      ytWrap.innerHTML = buildYoutubeShortsBtnHtml(t, 'challenge_candidate');
     }
     function renderCandidates() {
       const cid = state.activeCourseId, listEl = document.getElementById('destCandidateList'), cands = getCandidateListForCourse();
@@ -1453,8 +1736,11 @@
     }
 
     function switchPanelTab(tabId) {
+      activeChallengeTab = tabId;
       document.querySelectorAll('.p-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
-      document.querySelectorAll('.tab-view').forEach(v => { v.style.display = v.id === tabId ? 'flex' : 'none'; });
+      if (appMode === 'challenge') {
+        ['questView', 'courseView', 'stampView', 'rankView'].forEach(id => { document.getElementById(id).style.display = id === tabId ? 'flex' : 'none'; });
+      }
       if (tabId === 'rankView') renderRankings();
     }
     async function renderAll() { renderHeaderProfile(); renderCarryBanner(); renderCourseSummaryCard(); renderStats(); renderActiveQuest(); renderCourses(); renderStampsAndLogs(); renderRankings(); await renderMap(); }
@@ -1467,21 +1753,25 @@
     }
 
     document.addEventListener('DOMContentLoaded', async () => {
-      trackEvent('map_open', { course_id: state.activeCourseId });
+      trackEvent('map_open', { course_id: state.activeCourseId, mode: appMode });
       const sel1 = document.getElementById('targetDaysSelect'), sel2 = document.getElementById('celTargetDaysSelect');
       for (let d = 1; d <= 100; d++) [sel1, sel2].forEach(s => { const o = document.createElement('option'); o.value = d; o.textContent = `${d}일 안에 완주하기`; if (d === 7) o.selected = true; s.appendChild(o); });
 
-      document.getElementById('generalMapTab').onclick = (e) => { e.preventDefault(); showToast('일반 지도 기능은 업데이트 준비 중입니다. 현재는 평화 잇기 챌린지를 이용하실 수 있어요.'); };
+      // 상단 일반 지도 ↔ 챌린지 탭 전환 (재로딩 없음, localStorage 유지)
+      document.getElementById('generalMapTab').onclick = (e) => { e.preventDefault(); setAppMode('explore', true); };
+      document.getElementById('challengeMapTab').onclick = (e) => { e.preventDefault(); setAppMode('challenge', true); };
+      document.getElementById('exploreToChallengeBtn').onclick = () => setAppMode('challenge', true);
+      document.getElementById('exploreSearchInput').oninput = () => renderExploreUIAndMap();
       document.getElementById('homeNavLink').onclick = () => trackEvent('outbound_click', { target: 'home_index' });
+      document.getElementById('ytChannelBtn').onclick = () => trackEvent('outbound_click', { target: 'youtube_channel' });
 
       document.querySelectorAll('.modal-bg').forEach(bg => bg.addEventListener('click', (e) => { if (e.target === bg) bg.classList.remove('open'); }));
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('.modal-bg.open').forEach(m => m.classList.remove('open')); });
 
       initMap();
-      await Promise.all([loadSheetPlaces(), loadDmzSheetCourses(), fetchLiveRankingsIfConfigured()]);
+      await Promise.all([loadSheetPlaces(), loadKoreanWarYoutubeMap(), loadDmzSheetCourses(), fetchLiveRankingsIfConfigured()]);
       await ensureActiveLeg(state.activeCourseId);
-      await renderAll();
-      fitCurrentRouteOnMap();
+      setAppMode(appMode, false);
 
       document.getElementById('togglePanelBtn').onclick = () => {
         const p = document.getElementById('sidePanel');
@@ -1610,16 +1900,21 @@
         } catch (e) { showToast('올바른 백업 코드가 아닙니다.'); }
       };
 
+      // 전역 이벤트 위임: L열 'youtube_click' 및 기존 H열 'youtube_link_click' 분리 추적
       document.addEventListener('click', (e) => {
-        if (e.target.closest('a[href*="youtu"]')) trackEvent('youtube_link_click', { course_id: state.activeCourseId });
-        const sup = e.target.closest('[data-support-btn]'); if (sup) trackEvent('support_button_click', { amount: sup.dataset.amount || 'none' });
+        const ytBtn = e.target.closest('a[data-ga-event="youtube_click"]');
+        if (ytBtn) {
+          trackEvent('youtube_click', {
+            course_id: ytBtn.dataset.courseId || 'korean_war',
+            video_id: ytBtn.dataset.videoId || '',
+            placement: ytBtn.dataset.placement || 'explore_pin'
+          });
+          return;
+        }
+        if (e.target.closest('a[href*="youtu"]')) {
+          trackEvent('youtube_link_click', { course_id: state.activeCourseId });
+        }
       });
-
-      /* [P1 확장 고려 훅 메모]
-       * - 딥링크: URLSearchParams(?site=<id>, ?course=<id>) 파싱 후 자동 이동
-       * - 연속 기록(스트릭): state.logs 날짜(YYYY-MM-DD) 기준 연속 일수 계산
-       * - '오늘의 현장 1곳' 카드 / 9:16 완주 공유 카드 (HTML5 Canvas)
-       */
     });
   </script>
 </body>

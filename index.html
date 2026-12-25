@@ -12,7 +12,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>여기로 | 한국현대사의 아픈 기억이 있는 길(路)</title>
-  <meta name="description" content="평화의 소녀상 160곳, 한국전쟁 추모 현장 609곳, DMZ 평화의 길 34개 코스(약 493.7km). 회원가입 없이 무료로 걷기·러닝 기록을 쌓으며 전국 기억의 현장을 이어 걷는 평화 잇기 챌린지입니다." />
+  <meta name="description" content="평화의 소녀상 160곳, 한국전쟁 추모 현장 609곳, DMZ 평화의 길 34개 코스(약 493.7km). 회원가입 없이 무료로 일반 지도를 살펴보고 걷기·러닝 기록으로 전국 기억의 현장을 이어 걷는 평화 잇기 챌린지입니다." />
 
   <!-- SEO & Canonical -->
   <link rel="canonical" href="https://peace-korea.github.io/peace-map/" />
@@ -266,7 +266,7 @@
       font-weight: 600;
     }
 
-    /* 히어로 챌린지 핵심 숫자 카드 (3초 이해) */
+    /* 히어로 챌린지 핵심 숫자 카드 */
     .hero-metrics {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -303,7 +303,7 @@
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 12px;
     }
     .hero-mode-hint {
@@ -320,9 +320,9 @@
       background: var(--primary);
       color: #fff;
       text-decoration: none;
-      padding: 15px 26px;
+      padding: 14px 22px;
       border-radius: 14px;
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 800;
       box-shadow: 0 8px 20px rgba(17, 24, 39, 0.16);
       transition: transform 0.15s, opacity 0.15s;
@@ -332,13 +332,14 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       background: #fff;
       color: var(--text-main);
+      text-decoration: none;
       border: 1px solid #d1d5db;
-      padding: 15px 22px;
+      padding: 14px 19px;
       border-radius: 14px;
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 700;
       cursor: pointer;
       transition: background 0.15s, border-color 0.15s;
@@ -541,7 +542,7 @@
       line-height: 1.65;
     }
 
-    /* NEW! 평화 잇기 챌린지 안내 섹션 */
+    /* 평화 잇기 챌린지 안내 섹션 */
     .challenge-guide-wrap {
       background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 55%, #f0f9ff 100%);
       border: 1px solid #b5e4d4;
@@ -848,7 +849,7 @@
     }
     .video-ext:hover { color: var(--text-main); }
 
-    /* 시대별 기록 칩 섹션 */
+    /* 코스 현황 섹션 */
     .era-box {
       background: var(--bg-white);
       border: 1px solid var(--border);
@@ -925,6 +926,16 @@
     .faq-a {
       font-size: 14.5px;
       color: var(--text-sub);
+      line-height: 1.65;
+    }
+    .faq-explore-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--accent);
+      font-weight: 800;
+      text-decoration: underline;
+      margin-left: 4px;
     }
 
     /* 하단 CTA 배너 */
@@ -946,6 +957,13 @@
       font-size: 16px;
       margin-bottom: 26px;
     }
+    .bottom-cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
     .btn-white {
       display: inline-flex;
       align-items: center;
@@ -953,11 +971,26 @@
       background: #fff;
       color: var(--primary);
       text-decoration: none;
-      padding: 15px 28px;
+      padding: 15px 26px;
       border-radius: 14px;
       font-size: 16px;
       font-weight: 800;
     }
+    .btn-outline-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      text-decoration: none;
+      padding: 14px 24px;
+      border-radius: 14px;
+      font-size: 15.5px;
+      font-weight: 800;
+      transition: background 0.15s;
+    }
+    .btn-outline-white:hover { background: rgba(255, 255, 255, 0.18); }
 
     /* 푸터 */
     footer {
@@ -1082,7 +1115,6 @@
   <header class="nav">
     <div class="nav-inner">
       <a class="brand" href="#">
-        <!-- 404 방지: 정상 경로 직접 연결 (6.4MB 원본 PNG는 추후 20~40KB WebP 변환 교체 권장) -->
         <img
           src="마커이미지/여기로.png"
           alt="여기로 로고"
@@ -1142,10 +1174,11 @@
 
       <div class="hero-actions">
         <a class="btn-primary" href="map.html">👣 평화 잇기 챌린지 시작하기</a>
+        <a class="btn-secondary" href="map.html?mode=explore">🗺️ 일반 지도 바로 보기</a>
         <button class="btn-secondary" onclick="openModal('installModal')">📱 스마트폰 앱처럼 설치</button>
       </div>
       <p class="hero-mode-hint">
-        💡 별도 가입 없이 출발 기준점만 정하면 바로 실제 도로 경로로 걷기를 시작할 수 있습니다.
+        💡 별도 가입 없이 평화 잇기 챌린지와 일반 지도를 자유롭게 오가며 이용할 수 있습니다.
       </p>
       <div class="hero-checks">
         <span><i>✓</i> 완전 무료 이용</span>
@@ -1203,12 +1236,12 @@
       <div class="feature-card">
         <div class="feature-icon">🏅</div>
         <h3>도장첩 &amp; JSON 기록 백업</h3>
-        <p>목적지 도착 시 가상 도장과 현장 해설이 도장첩에 쌓입니다. 로그인 없이도 JSON 백업·불러오기로 내 기록을 안전하게 보관할 수 있습니다. (현장 제보·길찾기 연동은 추후 업데이트 예정)</p>
+        <p>목적지 도착 시 가상 도장과 현장 해설이 도장첩에 쌓입니다. 로그인 없이도 JSON 백업·불러오기로 내 기록을 안전하게 보관할 수 있습니다. (현장 제보: 준비중)</p>
       </div>
     </div>
   </section>
 
-  <!-- NEW! 평화 잇기 챌린지 안내 섹션 -->
+  <!-- 평화 잇기 챌린지 안내 섹션 -->
   <section class="section" id="peace-challenge" style="padding-top: 16px;">
     <div class="challenge-guide-wrap">
       <span class="challenge-new-badge">평화 잇기 챌린지 이용 안내</span>
@@ -1239,7 +1272,7 @@
         <div class="challenge-step-card">
           <span class="step-chip">STEP 4</span>
           <h3>가상 도장첩 &amp; 기록 백업</h3>
-          <p>목표 거리에 도달하면 가상 도장(기간 내 완주 시 금색 특별 도장)을 획득합니다. <strong>랭킹 준비 중(시범 운영·데모) — 지금은 내 기록과 경쟁</strong>하며 JSON 백업으로 기록을 보관하세요.</p>
+          <p>목표 거리에 도달하면 가상 도장(현장 방문 인증 시 금색 특별 도장)을 획득합니다. <strong>랭킹 준비 중(시범 운영·데모) — 지금은 내 기록과 경쟁</strong>하며 JSON 백업으로 기록을 보관하세요.</p>
         </div>
       </div>
 
@@ -1354,8 +1387,11 @@
         <div class="faq-a">현재는 <strong>랭킹 준비 중(시범 운영·데모) — 지금은 내 기록과 경쟁</strong>하는 방식으로 운영되고 있습니다. 추후 정식 랭킹 서버 연동이 업데이트될 예정입니다.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-q">Q. 일반 지도 탐색이나 현장 제보, 길찾기 기능은 어디에 있나요?</div>
-        <div class="faq-a">현재 배포 버전은 ‘평화 잇기 챌린지’ 기능에 집중되어 있으며, 일반 지도 탐색·팻말 필터·현장 제보·외부 지도 길찾기 연동은 <strong>추후 업데이트 예정</strong>입니다.</div>
+        <div class="faq-q">Q. 일반 지도에서 현장을 둘러보거나 길찾기를 할 수 있나요?</div>
+        <div class="faq-a">
+          일반 지도는 지금 바로 이용할 수 있습니다. <strong>일반 지도 바로 보기</strong> 버튼으로 들어가면 평화의 소녀상 160곳·한국전쟁 추모 현장 609곳·DMZ 평화의 길 34개 코스(약 493.7km)를 지도에서 자유롭게 살펴보고, 핀을 눌러 현장 해설·사진·영상 링크와 카카오맵·네이버지도·구글지도 길찾기를 이용할 수 있습니다. 현장 제보는 준비중입니다.
+          <a class="faq-explore-link" href="map.html?mode=explore">🗺️ 일반 지도 바로 보기 →</a>
+        </div>
       </div>
     </div>
   </section>
@@ -1365,7 +1401,10 @@
     <div class="bottom-cta">
       <h2>지금 바로 기억의 길을 이어 걸어보세요</h2>
       <p>평화의 소녀상 160곳, 한국전쟁 추모 현장 609곳, DMZ 평화의 길 약 493.7km (34개 코스)가 기다리고 있습니다.</p>
-      <a class="btn-white" href="map.html">👣 평화 잇기 챌린지 시작하기</a>
+      <div class="bottom-cta-actions">
+        <a class="btn-white" href="map.html">👣 평화 잇기 챌린지 시작하기</a>
+        <a class="btn-outline-white" href="map.html?mode=explore">🗺️ 일반 지도 바로 보기</a>
+      </div>
     </div>
   </section>
 

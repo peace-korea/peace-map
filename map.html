@@ -203,10 +203,10 @@
     .calc-preview { margin-top: 8px; font-size: 12.5px; color: var(--accent); font-weight: 700; display: flex; justify-content: space-between; }
     .quick-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
     .q-chip { border: 1px solid var(--border); background: #fff; border-radius: 999px; padding: 4px 10px; font-size: 11.5px; font-weight: 700; color: var(--text-sub); cursor: pointer; }
-    .dest-list { display: flex; flex-direction: column; gap: 7px; max-height: 200px; overflow-y: auto; margin-bottom: 10px; }
-    .dest-item { border: 1.5px solid var(--border); border-radius: 12px; padding: 9px 11px; cursor: pointer; background: #fff; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .dest-item.selected { border-color: var(--accent); background: var(--accent-soft); }
-    .dest-dist { font-size: 12px; font-weight: 900; color: var(--accent); background: #fff; border: 1px solid var(--accent-border); padding: 4px 8px; border-radius: 999px; white-space: nowrap; }
+    .next-single-box { border: 1.5px solid var(--accent); background: var(--accent-soft); border-radius: 12px; padding: 11px 12px; margin-bottom: 10px; }
+    .next-single-tag { font-size: 11px; font-weight: 800; color: var(--accent); margin-bottom: 4px; }
+    .next-single-title { font-size: 14px; font-weight: 900; color: var(--text-main); margin-bottom: 3px; }
+    .next-single-sub { font-size: 11.5px; color: var(--text-sub); }
     .period-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
     .period-select { width: 100%; padding: 9px 11px; border-radius: 9px; border: 1px solid #cbd5e1; font-size: 13.5px; font-weight: 700; background: #fff; margin: 6px 0 8px; }
     .daily-avg-box { background: var(--gold-bg); border: 1px solid var(--gold-border); color: #92400e; border-radius: 9px; padding: 8px 10px; font-size: 12.5px; font-weight: 800; margin-bottom: 10px; }
@@ -319,7 +319,6 @@
       .btn-report, .btn-admin { padding: 6px 9px; font-size: 11.5px; }
     }
 
-    /* 모바일 480px 이하(384px·390px·430px·480px): 2행 헤더 및 가로 넘침 방지 */
     @media (max-width: 480px) {
       .app-header { height: 96px; flex-wrap: wrap; align-content: center; padding: 6px 10px; gap: 6px; }
       .header-left { display: contents; }
@@ -404,7 +403,7 @@
     <div class="panel-body">
       <div id="questView" class="tab-view" style="display:flex; flex-direction:column; gap:12px;">
         <div class="carry-banner" id="panelCarryBanner" style="display:none;">
-          <div class="carry-banner-text">✨ 남은 발걸음이 대기 중입니다!<br/>다음 목적지를 고르면 바로 이어집니다.</div>
+          <div class="carry-banner-text">✨ 남은 발걸음이 대기 중입니다!<br/>다음 코스로 바로 이어집니다.</div>
           <span class="carry-pill" id="panelCarryBadge">이월 대기: 0.0km</span>
         </div>
         <div class="origin-card" id="originCard">
@@ -451,16 +450,17 @@
             </div>
           </div>
         </div>
+
+        <!-- 자동 추천 최적 코스 1곳 & 목표 기간 설정 카드 -->
         <div class="card" id="nextDestCard" style="display:none;">
-          <div class="card-title-row"><span class="card-title">🚩 목적지 &amp; 목표 기간 변경</span><button class="modal-close" id="closeDestCardBtn">✕</button></div>
-          <input type="text" class="search-input" id="destSearchInput" placeholder="목적지 이름·지역 검색..." />
-          <div class="dest-list" id="destCandidateList"></div>
+          <div class="card-title-row"><span class="card-title">🚩 다음 최적 코스 &amp; 목표 기간</span><button class="modal-close" id="closeDestCardBtn">✕</button></div>
+          <div id="nextSinglePreview"></div>
           <div class="period-box">
             <label class="form-label" for="targetDaysSelect">목표 완주 기간 (1일~100일)</label>
             <select class="period-select" id="targetDaysSelect"></select>
             <div class="daily-avg-box" id="dailyAvgPreview"></div>
             <div id="candidateYtWrap" style="margin-bottom:8px;"></div>
-            <button class="btn-accent-full" id="startLegBtn">이 목적지·기간으로 시작하기</button>
+            <button class="btn-accent-full" id="startLegBtn">이 코스·기간으로 이어가기</button>
           </div>
         </div>
       </div>
@@ -609,7 +609,7 @@
     </div>
   </div>
 
-  <!-- 축하 모달 -->
+  <!-- 축하 모달 (다음 최적 코스 1곳 자동 연결) -->
   <div class="modal-bg" id="celebrateModal">
     <div class="modal-card">
       <div class="modal-head"><span class="modal-title">🎉 목표 달성!</span><button class="modal-close" id="closeCelebrateBtn">✕</button></div>
@@ -623,9 +623,9 @@
         <div id="celYtWrap" style="text-align:left;"></div>
         <div id="celQuizWrap" style="text-align:left;"></div>
         <div style="text-align:left; border-top:1px solid var(--border); padding-top:10px; margin-top:8px;">
-          <div style="font-size:14px; font-weight:900; margin-bottom:6px;">다음으로 어디까지 이어갈까요?</div>
+          <div style="font-size:14px; font-weight:900; margin-bottom:6px;">다음 이어지는 코스</div>
           <select class="period-select" id="celTargetDaysSelect"></select>
-          <div style="display:flex; flex-direction:column; gap:7px;" id="celNextRecList"></div>
+          <div id="celNextSingleWrap"></div>
         </div>
       </div>
     </div>
@@ -680,9 +680,9 @@
       '평화의 소녀상': { dot: '#7c3aed', bg: '#ede9fe', text: '#5b21b6', hc: 'hover-era-girl' }
     };
     const COURSE_DEFS = [
-      { id: 'girl', name: '평화의 소녀상 잇기', emoji: '🦋', imgFile: 'peace-butterfly.webp', desc: '전국 평화의 소녀상 현장을 실제 도로로 이어 걷는 코스' },
-      { id: 'war', name: '한국전쟁 추모 현장 잇기', emoji: '🪧', imgFile: '한국전쟁.png', desc: '전국 한국전쟁 민간인 희생지와 추모비를 잇는 코스' },
-      { id: 'dmz', name: 'DMZ 평화의 길 잇기', emoji: '🕊️', imgFile: null, desc: '약 493.7km (34개 코스) · 서쪽/동쪽 출발 선택' },
+      { id: 'girl', name: '평화의 소녀상 잇기', emoji: '🦋', imgFile: 'peace-butterfly.webp', desc: '가장 가까운 소녀상부터 하나로 이어 걷는 최적 코스' },
+      { id: 'war', name: '한국전쟁 추모 현장 잇기', emoji: '🪧', imgFile: '한국전쟁.png', desc: '가장 가까운 추모 현장부터 하나로 이어 걷는 최적 코스' },
+      { id: 'dmz', name: 'DMZ 평화의 길 잇기', emoji: '🕊️', imgFile: null, desc: '약 493.7km (34개 코스) · 1→34 순서대로 자동 연결' },
       { id: 'japanese', name: '일제강점기 역사 코스', emoji: '🕯️', imgFile: null, desc: '준비중 (현장 2곳 이상 등록 시 자동 개통)' },
       { id: 'democracy', name: '민주화운동 코스', emoji: '✊', imgFile: null, desc: '준비중 (현장 2곳 이상 등록 시 자동 개통)' }
     ];
@@ -700,7 +700,7 @@
     let appMode = new URLSearchParams(location.search).get('mode') === 'explore' ? 'explore' : 'challenge';
     let allPlaces = [], dmzCourses = [], youtubeMap = {};
     let currentEra = 'ALL', signOnly = false, memorialOnly = false, leftPerpOnly = false, rightPerpOnly = false, searchQuery = '';
-    let selectedPlaceId = null, selectedDmzCourseId = null, pickingStartOnMap = false, selectedCandidateId = null, currentRankTab = 'weekKm';
+    let selectedPlaceId = null, selectedDmzCourseId = null, pickingStartOnMap = false, currentRankTab = 'weekKm';
     let map, tileLayers = {}, markerClusterGroup, dmzLayerGroup, challengeLayerGroup;
     const routeCache = {}, cutoutCache = {};
 
@@ -1028,9 +1028,11 @@
       document.getElementById('detailSheet').classList.add('open');
     }
 
+    // ==================== 2. 평화 잇기 챌린지 (자동 순차·최적 연결) ====================
     function getOrdDmz() {
       const e = state.dmzDirection === 'east';
-      return (e ? [...dmzCourses].reverse() : [...dmzCourses]).map(c => ({ id: c.id, courseNo: c.courseNo, era: 'DMZ 평화의 길', name: `[${c.courseNo}코스] ${c.name}`, address: c.region, lat: e ? c.startLat : c.endLat, lng: e ? c.startLng : c.endLng, startLat: e ? c.endLat : c.startLat, startLng: e ? c.endLng : c.startLng, distKm: c.distKm, description: c.description, gpxCoords: Array.isArray(c.gpxCoords) ? (e ? [...c.gpxCoords].reverse() : [...c.gpxCoords]) : null, quizUrl: c.quizUrl || '' }));
+      const sorted = [...dmzCourses].sort((a, b) => Number(a.courseNo) - Number(b.courseNo));
+      return (e ? sorted.reverse() : sorted).map(c => ({ id: c.id, courseNo: c.courseNo, era: 'DMZ 평화의 길', name: `[${c.courseNo}코스] ${c.name}`, address: c.region, lat: e ? c.startLat : c.endLat, lng: e ? c.startLng : c.endLng, startLat: e ? c.endLat : c.startLat, startLng: e ? c.endLng : c.startLng, distKm: c.distKm, description: c.description, gpxCoords: Array.isArray(c.gpxCoords) ? (e ? [...c.gpxCoords].reverse() : [...c.gpxCoords]) : null, quizUrl: c.quizUrl || '' }));
     }
     function getCoursePlaces(cid) { return cid === 'dmz' ? getOrdDmz() : allPlaces.filter(p => (cid === 'girl' && p.era.includes('소녀상')) || (cid === 'war' && p.era.includes('한국전쟁')) || (cid === 'japanese' && p.era.includes('일제')) || (cid === 'democracy' && p.era.includes('민주'))); }
     function getOrigin(cid) {
@@ -1038,6 +1040,22 @@
       if (cid === 'dmz') { const ord = getOrdDmz(), nx = ord.find(c => !cs.visitedIds.includes(c.id)); return nx ? { name: `${nx.address} 출발`, lat: nx.startLat, lng: nx.startLng } : { ...state.startPoint }; }
       return cs.currentPos || { ...state.startPoint };
     }
+
+    // 모든 코스 공통: 다음 최적 코스 1곳만 자동 계산 (DMZ=번호 순차, 소녀상·한국전쟁=최근접)
+    function getNextOptimalPlace(cid) {
+      const cs = state.courses[cid];
+      const pl = getCoursePlaces(cid);
+      if (cid === 'dmz') {
+        const next = pl.find(c => !cs.visitedIds.includes(c.id)) || null;
+        return next ? { ...next, estKm: next.distKm } : null;
+      }
+      const org = getOrigin(cid);
+      const unv = pl.filter(p => !cs.visitedIds.includes(p.id))
+        .map(p => ({ ...p, straightKm: haversineKm(org.lat, org.lng, p.lat, p.lng), estKm: estRoadKm(org.lat, org.lng, p.lat, p.lng) }))
+        .sort((a, b) => a.straightKm - b.straightKm);
+      return unv[0] || null;
+    }
+
     async function fetchRoute(from, to) {
       const key = `${from.lng.toFixed(4)},${from.lat.toFixed(4)}->${to.lng.toFixed(4)},${to.lat.toFixed(4)}`;
       if (routeCache[key]) return routeCache[key];
@@ -1061,13 +1079,8 @@
 
     async function ensureActiveLeg(cid) {
       const cs = state.courses[cid]; if (cs.activeLeg || (cs.pendingCarryKm > 0 && cs.visitedIds.length > 0)) return;
-      const pl = getCoursePlaces(cid), org = getOrigin(cid);
-      let rec = cid === 'dmz' ? pl.find(c => !cs.visitedIds.includes(c.id)) : null;
-      if (!rec && cid !== 'dmz') {
-        const unv = pl.filter(p => !cs.visitedIds.includes(p.id)).map(p => ({ p, d: haversineKm(org.lat, org.lng, p.lat, p.lng) })).sort((a, b) => a.d - b.d);
-        if (unv.length) rec = (unv.find(x => x.d >= 1 && x.d <= 3) || unv[0]).p;
-      }
-      if (rec) await startNewLeg(rec, recDays(cid === 'dmz' ? rec.distKm : estRoadKm(org.lat, org.lng, rec.lat, rec.lng)), true);
+      const next = getNextOptimalPlace(cid);
+      if (next) await startNewLeg(next, recDays(next.estKm), true);
     }
 
     async function completeLeg(cid, leg, excessKm, type = 'normal') {
@@ -1080,7 +1093,7 @@
       await renderChallengeAll();
 
       document.getElementById('celCarryBanner').style.display = cs.pendingCarryKm > 0 ? 'flex' : 'none';
-      if (cs.pendingCarryKm > 0) document.getElementById('celCarryText').innerHTML = `✨ 남은 발걸음 <strong>${cs.pendingCarryKm.toFixed(1)}km</strong>가 대기 중입니다!`;
+      if (cs.pendingCarryKm > 0) document.getElementById('celCarryText').innerHTML = `✨ 남은 발걸음 <strong>${cs.pendingCarryKm.toFixed(1)}km</strong>가 다음 코스에 바로 이어집니다!`;
       document.getElementById('celEmoji').innerHTML = buildStampImgHtml(cid, type, { emojiSize: '42px' });
       const badgeEl = document.getElementById('celBadge');
       badgeEl.className = `mini-badge ${type === 'gold' ? 'gold' : ''}`;
@@ -1099,10 +1112,28 @@
         celQuizEl.innerHTML = buildDmzQuizBtnHtml(cNo, qUrl, 'celebrate', 'cel-btn');
       }
 
-      const org = getOrigin(cid), pl = getCoursePlaces(cid);
-      const near = pl.filter(p => !cs.visitedIds.includes(p.id)).map(p => ({ ...p, estKm: cid === 'dmz' ? p.distKm : estRoadKm(org.lat, org.lng, p.lat, p.lng) })).sort((a, b) => a.estKm - b.estKm).slice(0, 4);
-      document.getElementById('celNextRecList').innerHTML = near.map(p => `<div class="dest-item" data-nid="${p.id}"><div><div style="font-weight:800;font-size:13px;">${escapeHtml(p.name)}</div></div><span class="dest-dist">약 ${p.estKm.toFixed(1)}km →</span></div>`).join('');
-      document.querySelectorAll('#celNextRecList .dest-item').forEach(el => el.onclick = async () => { const t = near.find(x => x.id === el.dataset.nid); closeModal('celebrateModal'); if (t) await startNewLeg(t, Number(document.getElementById('celTargetDaysSelect').value || 7), false); });
+      // 다음 최적 코스 1곳만 표시 & 즉시 이어가기
+      const nextPlace = getNextOptimalPlace(cid);
+      const wrap = document.getElementById('celNextSingleWrap');
+      if (!nextPlace) {
+        wrap.innerHTML = '<div style="font-size:13px;font-weight:800;color:var(--accent);padding:10px 0;">🎉 이 코스의 모든 구간을 완주하셨습니다!</div>';
+      } else {
+        document.getElementById('celTargetDaysSelect').value = String(recDays(nextPlace.estKm));
+        const tagText = cid === 'dmz' ? '다음 순차 코스' : '가장 가까운 다음 현장';
+        wrap.innerHTML = `
+          <div class="next-single-box">
+            <div class="next-single-tag">${tagText} · 약 ${nextPlace.estKm.toFixed(1)}km</div>
+            <div class="next-single-title">${escapeHtml(nextPlace.name)}</div>
+            <div class="next-single-sub">${escapeHtml(nextPlace.address || '')}</div>
+          </div>
+          <button class="btn-accent-full" id="celContinueNextBtn">🚩 다음 코스로 바로 이어가기 →</button>
+        `;
+        document.getElementById('celContinueNextBtn').onclick = async () => {
+          const days = Number(document.getElementById('celTargetDaysSelect').value || recDays(nextPlace.estKm));
+          closeModal('celebrateModal');
+          await startNewLeg(nextPlace, days, false);
+        };
+      }
       openModal('celebrateModal');
     }
 
@@ -1179,7 +1210,7 @@
         document.getElementById('originCard').style.display = 'none';
         const ord = getOrdDmz(), tot = ord.reduce((s, c) => s + Number(c.distKm || 0), 0);
         sc.style.display = 'block';
-        sc.innerHTML = `<div class="course-summary-main"><span class="acc-icon sm">${buildStampImgHtml('dmz', 'normal', { emojiSize: '13px' })}</span><span>DMZ 평화의 길 (${ord.length}개 코스 · 약 ${tot.toFixed(1)}km)</span></div><div class="dmz-dir-bar"><button class="dmz-dir-btn ${state.dmzDirection==='west'?'active':''}" id="dmzW">⬅️ 서쪽 출발</button><button class="dmz-dir-btn ${state.dmzDirection==='east'?'active':''}" id="dmzE">➡️ 동쪽 출발</button></div>`;
+        sc.innerHTML = `<div class="course-summary-main"><span class="acc-icon sm">${buildStampImgHtml('dmz', 'normal', { emojiSize: '13px' })}</span><span>DMZ 평화의 길 (${ord.length}개 코스 · 약 ${tot.toFixed(1)}km)</span></div><div class="dmz-dir-bar"><button class="dmz-dir-btn ${state.dmzDirection==='west'?'active':''}" id="dmzW">⬅️ 서쪽 출발 (1→34)</button><button class="dmz-dir-btn ${state.dmzDirection==='east'?'active':''}" id="dmzE">➡️ 동쪽 출발 (34→1)</button></div>`;
         document.getElementById('dmzW').onclick = async () => { state.dmzDirection = 'west'; state.courses.dmz.activeLeg = null; await ensureActiveLeg('dmz'); saveState(); renderChallengeAll(); };
         document.getElementById('dmzE').onclick = async () => { state.dmzDirection = 'east'; state.courses.dmz.activeLeg = null; await ensureActiveLeg('dmz'); saveState(); renderChallengeAll(); };
       } else {
@@ -1193,12 +1224,12 @@
 
       const qa = document.getElementById('activeQuestArea');
       if (!cs.activeLeg) {
-        qa.innerHTML = `<div class="card"><p style="font-size:13px;margin-bottom:8px;">다음 현장을 골라 오늘의 발걸음을 이어가 보세요.</p><button class="btn-accent-full" id="pickNextBtn">🚩 다음 목적지 선택하기</button></div>`;
-        document.getElementById('pickNextBtn').onclick = () => { document.getElementById('nextDestCard').style.display = 'block'; renderCandidates(); };
+        qa.innerHTML = `<div class="card"><p style="font-size:13px;margin-bottom:8px;">다음 최적 코스로 발걸음을 이어가 보세요.</p><button class="btn-accent-full" id="pickNextBtn">🚩 다음 코스 바로 이어가기</button></div>`;
+        document.getElementById('pickNextBtn').onclick = () => { document.getElementById('nextDestCard').style.display = 'block'; renderNextOptimalCard(); };
       } else {
         const l = cs.activeLeg, pct = Math.min(100, Math.round(l.progressKm / l.targetKm * 100)), rem = Math.max(0, l.targetKm - l.progressKm);
-        qa.innerHTML = `<div class="quest-card"><div class="quest-top"><span class="quest-course-pill">${buildCourseBadgeIconHtml(def, true)}<span>${escapeHtml(def.name)}</span></span><span class="quest-dday">${l.targetDays}일 목표</span></div><div class="quest-dest">🚩 ${escapeHtml(l.to.name)}</div><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div><div class="progress-meta"><span>${l.progressKm.toFixed(1)}/${l.targetKm.toFixed(1)}km (${pct}%)</span><span>남은 ${rem.toFixed(1)}km</span></div><div class="quest-action-row"><button class="quest-change-btn" id="chgDestBtn">⚙ 목적지·기간 변경</button><button class="quest-gps-btn" id="gpsAuthBtn">🏆 현장 방문 인증</button></div></div>`;
-        document.getElementById('chgDestBtn').onclick = () => { const c = document.getElementById('nextDestCard'); c.style.display = c.style.display === 'block' ? 'none' : 'block'; if (c.style.display === 'block') renderCandidates(); };
+        qa.innerHTML = `<div class="quest-card"><div class="quest-top"><span class="quest-course-pill">${buildCourseBadgeIconHtml(def, true)}<span>${escapeHtml(def.name)}</span></span><span class="quest-dday">${l.targetDays}일 목표</span></div><div class="quest-dest">🚩 ${escapeHtml(l.to.name)}</div><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div><div class="progress-meta"><span>${l.progressKm.toFixed(1)}/${l.targetKm.toFixed(1)}km (${pct}%)</span><span>남은 ${rem.toFixed(1)}km</span></div><div class="quest-action-row"><button class="quest-change-btn" id="chgDestBtn">⚙ 목표 기간 설정</button><button class="quest-gps-btn" id="gpsAuthBtn">🏆 현장 방문 인증</button></div></div>`;
+        document.getElementById('chgDestBtn').onclick = () => { const c = document.getElementById('nextDestCard'); c.style.display = c.style.display === 'block' ? 'none' : 'block'; if (c.style.display === 'block') renderNextOptimalCard(); };
         document.getElementById('gpsAuthBtn').onclick = () => {
           if (!navigator.geolocation) return showToast('GPS를 지원하지 않습니다.');
           navigator.geolocation.getCurrentPosition(async pos => {
@@ -1215,7 +1246,8 @@
       }).join('');
       document.querySelectorAll('#courseListContainer .course-card').forEach(b => b.onclick = async () => {
         if (b.classList.contains('locked')) return showToast('준비중인 코스입니다.');
-        state.activeCourseId = b.dataset.c; await ensureActiveLeg(state.activeCourseId); saveState(); await renderChallengeAll(); fitCurrentBounds();
+        state.activeCourseId = b.dataset.c; document.getElementById('nextDestCard').style.display = 'none';
+        await ensureActiveLeg(state.activeCourseId); saveState(); await renderChallengeAll(); fitCurrentBounds();
         document.querySelector('[data-tab="questView"]').click();
       });
 
@@ -1246,17 +1278,34 @@
       window._lastBounds = pts;
     }
 
-    function renderCandidates() {
-      const cid = state.activeCourseId, cs = state.courses[cid], org = getOrigin(cid), q = (document.getElementById('destSearchInput').value || '').toLowerCase();
-      const cands = getCoursePlaces(cid).filter(p => !cs.visitedIds.includes(p.id) && (!q || `${p.name} ${p.address}`.toLowerCase().includes(q))).map(p => ({ ...p, estKm: cid === 'dmz' ? p.distKm : estRoadKm(org.lat, org.lng, p.lat, p.lng) })).sort((a, b) => a.estKm - b.estKm).slice(0, 15);
-      if (!selectedCandidateId && cands[0]) selectedCandidateId = cands[0].id;
-      document.getElementById('destCandidateList').innerHTML = cands.map(c => `<div class="dest-item ${c.id===selectedCandidateId?'selected':''}" data-cid="${c.id}"><div><div style="font-weight:800;font-size:13px;">${escapeHtml(c.name)}</div><div style="font-size:11px;color:var(--text-sub);">${escapeHtml(c.address||'')}</div></div><span class="dest-dist">약 ${c.estKm.toFixed(1)}km</span></div>`).join('');
-      document.querySelectorAll('#destCandidateList .dest-item').forEach(el => el.onclick = () => { selectedCandidateId = el.dataset.cid; renderCandidates(); });
-      const t = cands.find(c => c.id === selectedCandidateId) || cands[0];
-      if (t) {
-        document.getElementById('dailyAvgPreview').innerHTML = `<strong>${escapeHtml(t.name)}</strong> (${t.estKm.toFixed(1)}km)`;
-        document.getElementById('candidateYtWrap').innerHTML = ytBtnHtml(t, 'challenge_candidate');
+    // 다음 최적 코스 1곳 카드 렌더링
+    function renderNextOptimalCard() {
+      const cid = state.activeCourseId;
+      const next = getNextOptimalPlace(cid);
+      const previewEl = document.getElementById('nextSinglePreview');
+      const avgEl = document.getElementById('dailyAvgPreview');
+      const ytWrap = document.getElementById('candidateYtWrap');
+      const sel = document.getElementById('targetDaysSelect');
+
+      if (!next) {
+        previewEl.innerHTML = '<div style="font-size:13px;font-weight:800;color:var(--accent);padding:10px 0;">🎉 이 코스의 모든 구간을 완주했습니다!</div>';
+        avgEl.textContent = ''; ytWrap.innerHTML = ''; return;
       }
+      const tag = cid === 'dmz'
+        ? (state.dmzDirection === 'east' ? '자동 순차 코스 (동쪽→서쪽)' : '자동 순차 코스 (서쪽→동쪽)')
+        : '현재 위치 기준 가장 가까운 최적 코스';
+      previewEl.innerHTML = `
+        <div class="next-single-box">
+          <div class="next-single-tag">${tag} · 약 ${next.estKm.toFixed(1)}km</div>
+          <div class="next-single-title">${escapeHtml(next.name)}</div>
+          <div class="next-single-sub">${escapeHtml(next.address || '')}</div>
+        </div>
+      `;
+      if (!sel.dataset.userTouched) sel.value = String(recDays(next.estKm));
+      const days = Number(sel.value || recDays(next.estKm));
+      const dailyKm = next.estKm / days;
+      avgEl.innerHTML = `${days}일 목표 시 하루 평균 <strong>${dailyKm.toFixed(1)}km (약 ${Math.round(dailyKm / APP_CONFIG.STEP_KM).toLocaleString()}보)</strong>`;
+      ytWrap.innerHTML = ytBtnHtml(next, 'challenge_candidate');
     }
 
     function fitCurrentBounds() {
@@ -1299,8 +1348,22 @@
       document.getElementById('addRunBtn').onclick = () => { const v = Number(document.getElementById('runKmInput').value||0); document.getElementById('runKmInput').value=''; addRec('run', v); };
 
       document.getElementById('closeDestCardBtn').onclick = () => document.getElementById('nextDestCard').style.display = 'none';
-      document.getElementById('destSearchInput').oninput = renderCandidates;
-      document.getElementById('startLegBtn').onclick = async () => { const pl = getCoursePlaces(state.activeCourseId), t = pl.find(p => p.id === selectedCandidateId); document.getElementById('nextDestCard').style.display = 'none'; if (t) await startNewLeg(t, Number(document.getElementById('targetDaysSelect').value||7), false); };
+      document.getElementById('targetDaysSelect').onchange = (e) => { e.target.dataset.userTouched = '1'; renderNextOptimalCard(); };
+      document.getElementById('startLegBtn').onclick = async () => {
+        const next = getNextOptimalPlace(state.activeCourseId);
+        document.getElementById('nextDestCard').style.display = 'none';
+        if (next) {
+          const days = Number(document.getElementById('targetDaysSelect').value || recDays(next.estKm));
+          const cs = state.courses[state.activeCourseId];
+          if (cs.activeLeg && cs.activeLeg.destId === next.id) {
+            cs.activeLeg.targetDays = days;
+            cs.activeLeg.deadlineTs = cs.activeLeg.startedAt + days * 86400000;
+            saveState(); await renderChallengeAll(); showToast(`목표 기간이 ${days}일로 변경되었습니다.`);
+          } else {
+            await startNewLeg(next, days, false);
+          }
+        }
+      };
       document.getElementById('closeCelebrateBtn').onclick = () => closeModal('celebrateModal');
       document.getElementById('useGpsStartBtn').onclick = () => navigator.geolocation && navigator.geolocation.getCurrentPosition(p => applyNewStartPoint('우리 집 (GPS)', p.coords.latitude, p.coords.longitude));
       document.getElementById('pickMapStartBtn').onclick = (e) => { pickingStartOnMap = !pickingStartOnMap; e.target.classList.toggle('picking', pickingStartOnMap); e.target.textContent = pickingStartOnMap ? '지도를 클릭하세요...' : '🗺️ 지도 클릭 지정'; };

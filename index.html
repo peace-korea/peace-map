@@ -14,27 +14,23 @@
   <title>여기로 | 한국현대사의 아픈 기억이 있는 길(路)</title>
   <meta name="description" content="평화의 소녀상 160곳, 한국전쟁 추모 현장 609곳, DMZ 평화의 길 34개 코스(약 493.7km). 회원가입 없이 무료로 일반 지도를 살펴보고 걷기·러닝 기록으로 전국 기억의 현장을 이어 걷는 평화 잇기 챌린지입니다." />
 
-  <!-- SEO & Canonical -->
   <link rel="canonical" href="https://peace-korea.github.io/peace-map/" />
-
-  <!-- Open Graph / Twitter Card (추후 1200x630 전용 OG 이미지 제작 시 og:image 교체 권장) -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://peace-korea.github.io/peace-map/" />
   <meta property="og:title" content="여기로 | 한국현대사의 아픈 기억이 있는 길(路)" />
   <meta property="og:description" content="소녀상 160곳 · 한국전쟁 추모 현장 609곳 · DMZ 34개 코스(약 493.7km). 로그인 없이 무료로 걸으며 전국 평화의 길을 이어보세요." />
-  <meta property="og:image" content="https://peace-korea.github.io/peace-map/마커이미지/여기로.png" />
+  <meta property="og:image" content="https://peace-korea.github.io/peace-map/마커이미지/yeogiro-logo.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="여기로 | 한국현대사의 아픈 기억이 있는 길(路)" />
   <meta name="twitter:description" content="소녀상 160곳 · 한국전쟁 추모 현장 609곳 · DMZ 34개 코스(약 493.7km) 평화 잇기 챌린지" />
-  <meta name="twitter:image" content="https://peace-korea.github.io/peace-map/마커이미지/여기로.png" />
+  <meta name="twitter:image" content="https://peace-korea.github.io/peace-map/마커이미지/yeogiro-logo.webp" />
 
-  <!-- Favicon & PWA -->
-  <link rel="icon" type="image/png" href="마커이미지/여기로.png" />
-  <link rel="apple-touch-icon" href="마커이미지/여기로.png" />
+  <!-- 경량 파비콘 · 앱 아이콘 · PWA -->
+  <link rel="icon" type="image/png" href="마커이미지/favicon-32.png" />
+  <link rel="apple-touch-icon" href="마커이미지/icon-192.png" />
   <link rel="manifest" href="manifest.webmanifest" />
   <meta name="theme-color" content="#0f766e" />
 
-  <!-- JSON-LD 구조화 데이터 -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -43,10 +39,8 @@
         "@type": "Organization",
         "name": "여기로",
         "url": "https://peace-korea.github.io/peace-map/",
-        "logo": "https://peace-korea.github.io/peace-map/마커이미지/여기로.png",
-        "sameAs": [
-          "https://www.youtube.com/@여기로평화지도"
-        ]
+        "logo": "https://peace-korea.github.io/peace-map/마커이미지/yeogiro-logo.webp",
+        "sameAs": ["https://www.youtube.com/@여기로평화지도"]
       },
       {
         "@type": "WebSite",
@@ -59,18 +53,20 @@
 
   <style>
     :root {
-      --bg-page: #f8faf9;
+      --bg-page: #f7f8f6;
       --bg-white: #ffffff;
+      --bg-subtle: #f1f3f1;
       --text-main: #111827;
-      --text-sub: #4b5563;
-      --text-muted: #6b7280;
-      --border: #e5e7eb;
+      --text-sub: #374151;
+      --text-muted: #525c6a;
+      --border: #e2e5e2;
       --primary: #111827;
       --accent: #0f766e;
-      --accent-soft: #ecfdf5;
-      --accent-border: #a7f3d0;
-      --shadow-sm: 0 2px 8px rgba(17, 24, 39, 0.05);
-      --shadow-lg: 0 20px 45px -12px rgba(17, 24, 39, 0.14);
+      --accent-hover: #115e59;
+      --accent-soft: #eef7f4;
+      --accent-border: #b8ddd2;
+      --shadow-sm: 0 2px 10px rgba(17, 24, 39, 0.04);
+      --shadow-lg: 0 18px 40px -14px rgba(17, 24, 39, 0.14);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -79,1033 +75,292 @@
       font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", sans-serif;
       color: var(--text-main);
       background: var(--bg-page);
-      line-height: 1.6;
+      line-height: 1.65;
       word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
     }
 
     /* 상단 네비게이션 + 읽기 진행 막대 */
     .nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.94);
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 20px;
-      height: 68px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      max-width: 1100px; margin: 0 auto; padding: 0 20px; height: 66px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .read-progress-track {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -1px;
-      height: 3px;
-      background: transparent;
-      pointer-events: none;
-    }
-    .read-progress-bar {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #14b8a6 0%, var(--accent) 100%);
-      transition: width 0.08s linear;
-    }
+    .read-progress-track { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: transparent; pointer-events: none; }
+    .read-progress-bar { height: 100%; width: 0%; background: var(--accent); transition: width 0.08s linear; }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      text-decoration: none;
-      color: var(--text-main);
-      flex-shrink: 0;
-      white-space: nowrap;
-    }
-    .brand img {
-      height: 38px;
-      width: auto;
-      object-fit: contain;
-      mix-blend-mode: multiply;
-    }
-    .brand-fallback {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--accent);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 16px;
-    }
-    .brand-name {
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-    }
-    .nav-links a {
-      text-decoration: none;
-      color: var(--text-sub);
-      font-size: 14.5px;
-      font-weight: 600;
-      transition: color 0.15s;
-      white-space: nowrap;
-    }
+    .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--text-main); flex-shrink: 0; white-space: nowrap; }
+    .brand img { height: 36px; width: auto; object-fit: contain; mix-blend-mode: multiply; }
+    .brand-fallback { width: 32px; height: 32px; border-radius: 9px; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; }
+    .brand-name { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a { text-decoration: none; color: var(--text-sub); font-size: 14px; font-weight: 600; transition: color 0.15s; white-space: nowrap; }
     .nav-links a:hover { color: var(--text-main); }
 
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .nav-challenge-mobile {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--accent-border);
-      padding: 8px 11px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 800;
-      text-decoration: none;
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: background 0.15s, transform 0.15s;
+      display: none; align-items: center; justify-content: center;
+      background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border);
+      padding: 7px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+      text-decoration: none; white-space: nowrap; flex-shrink: 0;
     }
-    .nav-challenge-mobile:hover { background: #d1fae5; }
-
     .nav-cta {
-      background: var(--primary);
-      color: #fff !important;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 700;
-      text-decoration: none;
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: transform 0.15s, opacity 0.15s;
+      background: var(--primary); color: #fff !important;
+      padding: 9px 17px; border-radius: 999px; font-size: 13.5px; font-weight: 700;
+      text-decoration: none; white-space: nowrap; flex-shrink: 0; transition: opacity 0.15s;
     }
-    .nav-cta:hover { opacity: 0.9; transform: translateY(-1px); }
+    .nav-cta:hover { opacity: 0.9; }
 
-    /* 스크롤 글자 채우기 효과 (PC · 모바일 공통) */
+    /* 스크롤 글자 채우기 효과 (기존 로직 유지) */
     .scroll-fill-text {
       --fill-pct: 100%;
-      background-image: linear-gradient(
-        180deg,
-        #111827 0%,
-        #111827 var(--fill-pct),
-        #cbd5e1 calc(var(--fill-pct) + 12%),
-        #cbd5e1 100%
-      );
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent !important;
-      -webkit-text-fill-color: transparent;
+      background-image: linear-gradient(180deg, #111827 0%, #111827 var(--fill-pct), #cbd5e1 calc(var(--fill-pct) + 12%), #cbd5e1 100%);
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent !important; -webkit-text-fill-color: transparent;
       will-change: background-image;
     }
-    .scroll-fill-text strong {
-      color: inherit;
-      -webkit-text-fill-color: transparent;
-      font-weight: 800;
+    .scroll-fill-text strong { color: inherit; -webkit-text-fill-color: transparent; font-weight: 800; }
+
+    /* 절제된 등장 모션 (prefers-reduced-motion 지원) */
+    .reveal-up { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .reveal-up.is-visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-up { opacity: 1; transform: none; transition: none; }
     }
 
     /* 히어로 섹션 */
     .hero {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 56px 20px 76px;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 44px;
-      align-items: center;
+      max-width: 1100px; margin: 0 auto; padding: 60px 20px 76px;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center;
     }
     .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--accent-border);
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 18px;
+      display: inline-flex; align-items: center;
+      background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border);
+      padding: 5px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700; margin-bottom: 18px;
     }
-    .hero h1 {
-      font-size: 44px;
-      line-height: 1.22;
-      font-weight: 900;
-      letter-spacing: -0.03em;
-      margin-bottom: 16px;
-      color: var(--text-main);
-    }
+    .hero h1 { font-size: 42px; line-height: 1.24; font-weight: 900; letter-spacing: -0.03em; margin-bottom: 16px; color: var(--text-main); }
     .hero h1 span { color: var(--accent); }
-    .hero-desc {
-      font-size: 16.5px;
-      color: var(--text-sub);
-      margin-bottom: 22px;
-      max-width: 540px;
-      font-weight: 600;
-    }
+    .hero-desc { font-size: 16.5px; color: var(--text-sub); margin-bottom: 24px; max-width: 530px; font-weight: 600; }
 
-    /* 히어로 챌린지 핵심 숫자 카드 */
-    .hero-metrics {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 24px;
-      max-width: 540px;
-    }
-    .metric-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      box-shadow: var(--shadow-sm);
-      text-align: left;
-    }
-    .metric-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 2px;
-    }
-    .metric-value {
-      font-size: 15px;
-      font-weight: 900;
-      color: var(--text-main);
-      letter-spacing: -0.02em;
-    }
-    .metric-value span {
-      color: var(--accent);
-      font-size: 13px;
-      font-weight: 800;
-    }
+    .hero-metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 24px; max-width: 530px; }
+    .metric-card { background: var(--bg-white); border: 1px solid var(--border); border-radius: 14px; padding: 13px 15px; box-shadow: var(--shadow-sm); text-align: left; }
+    .metric-label { font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 3px; }
+    .metric-value { font-size: 15px; font-weight: 900; color: var(--text-main); letter-spacing: -0.02em; }
+    .metric-value span { color: var(--accent); font-size: 13px; font-weight: 800; }
 
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .hero-mode-hint {
-      font-size: 13.5px;
-      color: var(--accent);
-      font-weight: 700;
-      margin-bottom: 20px;
-    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .hero-mode-hint { font-size: 13.5px; color: var(--accent); font-weight: 700; margin-bottom: 18px; }
     .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: var(--primary);
-      color: #fff;
-      text-decoration: none;
-      padding: 14px 22px;
-      border-radius: 14px;
-      font-size: 15.5px;
-      font-weight: 800;
-      box-shadow: 0 8px 20px rgba(17, 24, 39, 0.16);
-      transition: transform 0.15s, opacity 0.15s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      background: var(--primary); color: #fff; text-decoration: none;
+      padding: 14px 22px; border-radius: 12px; font-size: 15px; font-weight: 800;
+      box-shadow: 0 6px 16px rgba(17, 24, 39, 0.14); transition: opacity 0.15s;
     }
-    .btn-primary:hover { transform: translateY(-2px); opacity: 0.94; }
+    .btn-primary:hover { opacity: 0.92; }
     .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      background: #fff;
-      color: var(--text-main);
-      text-decoration: none;
-      border: 1px solid #d1d5db;
-      padding: 14px 19px;
-      border-radius: 14px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      background: #fff; color: var(--text-main); text-decoration: none;
+      border: 1px solid #cbd5e1; padding: 14px 18px; border-radius: 12px;
+      font-size: 14.5px; font-weight: 700; cursor: pointer; transition: background 0.15s, border-color 0.15s;
     }
-    .btn-secondary:hover { background: #f3f4f6; border-color: #9ca3af; }
+    .btn-secondary:hover { background: var(--bg-subtle); border-color: #94a3b8; }
 
-    .hero-checks {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 18px;
-      font-size: 13.5px;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
+    .hero-checks { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--text-muted); font-weight: 600; }
     .hero-checks span { display: inline-flex; align-items: center; gap: 5px; }
     .hero-checks i { color: var(--accent); font-style: normal; font-weight: 900; }
 
     /* 오른쪽 스마트폰 미리보기 목업 */
-    .phone-stage {
-      position: relative;
-      display: flex;
-      justify-content: center;
-    }
-    .phone-frame {
-      width: 310px;
-      background: #111827;
-      border-radius: 42px;
-      padding: 12px;
-      box-shadow: var(--shadow-lg);
-      position: relative;
-      z-index: 1;
-    }
-    .phone-screen {
-      background: #eef2f6;
-      border-radius: 32px;
-      overflow: hidden;
-      height: 540px;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-    .mock-header {
-      background: #fff;
-      padding: 16px 14px 12px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .mock-title { font-size: 14px; font-weight: 800; }
-    .mock-pill {
-      background: var(--accent);
-      color: #fff;
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 999px;
-    }
-    .mock-map {
-      flex: 1;
-      position: relative;
-      background:
-        radial-gradient(circle at 25% 30%, #d1fae5 0%, transparent 45%),
-        radial-gradient(circle at 75% 70%, #dbeafe 0%, transparent 45%),
-        linear-gradient(135deg, #e2e8f0 0%, #f1f5f9 100%);
-      overflow: hidden;
-    }
+    .phone-stage { position: relative; display: flex; justify-content: center; }
+    .phone-frame { width: 304px; background: #18181b; border-radius: 40px; padding: 12px; box-shadow: var(--shadow-lg); position: relative; z-index: 1; }
+    .phone-screen { background: #eef1ef; border-radius: 30px; overflow: hidden; height: 520px; display: flex; flex-direction: column; position: relative; }
+    .mock-header { background: #fff; padding: 15px 14px 12px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .mock-title { font-size: 13.5px; font-weight: 800; }
+    .mock-pill { background: var(--accent); color: #fff; font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+    .mock-map { flex: 1; position: relative; background: #e8eeea; overflow: hidden; }
     .mock-grid {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(to right, rgba(255,255,255,0.6) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255,255,255,0.6) 1px, transparent 1px);
+      position: absolute; inset: 0;
+      background-image: linear-gradient(to right, rgba(255,255,255,0.55) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.55) 1px, transparent 1px);
       background-size: 36px 36px;
     }
-    .mock-pin {
-      position: absolute;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-weight: 800;
-      font-size: 11px;
-      border-radius: 50%;
-      border: 2.5px solid #fff;
-      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.25);
-    }
+    .mock-pin { position: absolute; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 11px; border-radius: 50%; border: 2.5px solid #fff; box-shadow: 0 4px 10px rgba(15, 23, 42, 0.22); }
     .pin-1 { width: 40px; height: 40px; background: #991b1b; top: 24%; left: 30%; }
     .pin-2 { width: 34px; height: 34px; background: #0f766e; top: 44%; left: 60%; }
-    .pin-3 { width: 36px; height: 36px; background: #7c3aed; top: 58%; left: 26%; }
+    .pin-3 { width: 36px; height: 36px; background: #334155; top: 58%; left: 26%; }
 
-    .mock-card {
-      position: absolute;
-      left: 12px;
-      right: 12px;
-      bottom: 14px;
-      background: #fff;
-      border-radius: 18px;
-      padding: 14px;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
-    }
-    .mock-card-badge {
-      display: inline-block;
-      background: #fee2e2;
-      color: #b91c1c;
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
+    .mock-card { position: absolute; left: 12px; right: 12px; bottom: 14px; background: #fff; border-radius: 16px; padding: 14px; box-shadow: 0 8px 22px rgba(15, 23, 42, 0.12); }
+    .mock-card-badge { display: inline-block; background: #fee2e2; color: #b91c1c; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; margin-bottom: 6px; }
     .mock-card-title { font-size: 14px; font-weight: 800; margin-bottom: 3px; }
     .mock-card-sub { font-size: 11.5px; color: var(--text-sub); margin-bottom: 10px; }
-    .mock-card-btn {
-      display: block;
-      text-align: center;
-      background: var(--accent);
-      color: #fff;
-      text-decoration: none;
-      font-size: 12.5px;
-      font-weight: 800;
-      padding: 9px;
-      border-radius: 10px;
-    }
+    .mock-card-btn { display: block; text-align: center; background: var(--accent); color: #fff; text-decoration: none; font-size: 12.5px; font-weight: 800; padding: 9px; border-radius: 10px; }
 
-    /* 떠있는 말풍선 배지 */
-    .float-tag {
-      position: absolute;
-      z-index: 20;
-      background: #fff;
-      border: 1px solid var(--border);
-      padding: 8px 13px;
-      border-radius: 12px;
-      font-size: 12.5px;
-      font-weight: 700;
-      box-shadow: 0 8px 20px rgba(17, 24, 39, 0.1);
-      white-space: nowrap;
-    }
-    .tag-top { top: 44px; left: -24px; }
-    .tag-bottom { bottom: 135px; right: -22px; }
+    .float-tag { position: absolute; z-index: 20; background: #fff; border: 1px solid var(--border); padding: 8px 13px; border-radius: 10px; font-size: 12px; font-weight: 700; box-shadow: 0 6px 18px rgba(17, 24, 39, 0.08); white-space: nowrap; }
+    .tag-top { top: 42px; left: -22px; }
+    .tag-bottom { bottom: 132px; right: -20px; }
 
-    /* 공통 섹션 스타일 */
-    .section {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 68px 20px;
-      scroll-margin-top: 80px;
-    }
-    .section-label {
-      color: var(--accent);
-      font-size: 14px;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-    .section-title {
-      font-size: 32px;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      margin-bottom: 12px;
-    }
-    .section-sub {
-      font-size: 16px;
-      color: var(--text-sub);
-      margin-bottom: 32px;
-    }
+    /* 공통 섹션 */
+    .section { max-width: 1100px; margin: 0 auto; padding: 64px 20px; scroll-margin-top: 80px; }
+    .section-label { color: var(--accent); font-size: 13px; font-weight: 800; letter-spacing: 0.02em; margin-bottom: 8px; }
+    .section-title { font-size: 30px; font-weight: 900; letter-spacing: -0.025em; margin-bottom: 12px; line-height: 1.3; }
+    .section-sub { font-size: 15.5px; color: var(--text-sub); margin-bottom: 32px; }
 
     /* 3단 기능 카드 */
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-    .feature-card {
-      background: var(--bg-white);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 28px 24px;
-      box-shadow: var(--shadow-sm);
-    }
-    .feature-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      margin-bottom: 18px;
-    }
-    .feature-card h3 {
-      font-size: 19px;
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
-    .feature-card p {
-      font-size: 14.5px;
-      color: var(--text-sub);
-      line-height: 1.65;
-    }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .feature-card { background: var(--bg-white); border: 1px solid var(--border); border-radius: 18px; padding: 26px 24px; box-shadow: var(--shadow-sm); }
+    .feature-num { font-size: 12px; font-weight: 900; color: var(--accent); letter-spacing: 0.06em; margin-bottom: 12px; }
+    .feature-card h3 { font-size: 18px; font-weight: 800; margin-bottom: 10px; }
+    .feature-card p { font-size: 14.5px; color: var(--text-sub); line-height: 1.65; }
 
     /* 평화 잇기 챌린지 안내 섹션 */
-    .challenge-guide-wrap {
-      background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 55%, #f0f9ff 100%);
-      border: 1px solid #b5e4d4;
-      border-radius: 28px;
-      padding: 40px 34px;
-      box-shadow: var(--shadow-sm);
-    }
-    .challenge-new-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--accent);
-      color: #ffffff;
-      font-size: 12.5px;
-      font-weight: 800;
-      padding: 5px 13px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-      letter-spacing: 0.01em;
-    }
-    .challenge-step-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      margin-top: 24px;
-      margin-bottom: 30px;
-    }
-    .challenge-step-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px 20px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-    }
+    .challenge-guide-wrap { background: var(--bg-white); border: 1px solid var(--accent-border); border-radius: 24px; padding: 40px 34px; box-shadow: var(--shadow-sm); }
+    .challenge-new-badge { display: inline-flex; align-items: center; background: var(--accent); color: #ffffff; font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 999px; margin-bottom: 14px; }
+    .challenge-step-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 24px; margin-bottom: 30px; }
+    .challenge-step-card { background: var(--bg-page); border: 1px solid var(--border); border-radius: 16px; padding: 22px 18px; display: flex; flex-direction: column; transition: transform 0.2s ease, border-color 0.2s ease; }
     @media (min-width: 901px) {
-      .challenge-step-card:hover {
-        transform: translateY(-6px);
-        box-shadow: 0 14px 28px rgba(15, 118, 110, 0.14);
-        border-color: var(--accent-border);
-      }
+      .challenge-step-card:hover { transform: translateY(-4px); border-color: var(--accent-border); }
     }
-    .step-chip {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      align-self: flex-start;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--accent-border);
-      font-size: 12px;
-      font-weight: 900;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-    .challenge-step-card h3 {
-      font-size: 17px;
-      font-weight: 800;
-      margin-bottom: 9px;
-      line-height: 1.35;
-      color: var(--text-main);
-    }
-    .challenge-step-card p {
-      font-size: 13.8px;
-      color: var(--text-sub);
-      line-height: 1.62;
-    }
-    .challenge-cta-row {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      text-align: center;
-    }
-    .btn-challenge-cta {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: var(--accent);
-      color: #ffffff;
-      text-decoration: none;
-      padding: 15px 30px;
-      border-radius: 14px;
-      font-size: 16px;
-      font-weight: 800;
-      box-shadow: 0 10px 22px rgba(15, 118, 110, 0.24);
-      transition: transform 0.15s, opacity 0.15s;
-    }
-    .btn-challenge-cta:hover { transform: translateY(-2px); opacity: 0.94; }
+    .step-chip { display: inline-flex; align-self: flex-start; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); font-size: 11.5px; font-weight: 900; padding: 3px 9px; border-radius: 999px; margin-bottom: 12px; }
+    .challenge-step-card h3 { font-size: 16.5px; font-weight: 800; margin-bottom: 8px; line-height: 1.35; }
+    .challenge-step-card p { font-size: 13.8px; color: var(--text-sub); line-height: 1.62; }
+    .challenge-cta-row { display: flex; justify-content: center; }
+    .btn-challenge-cta { display: inline-flex; align-items: center; justify-content: center; background: var(--accent); color: #fff; text-decoration: none; padding: 14px 28px; border-radius: 12px; font-size: 15.5px; font-weight: 800; transition: background 0.15s; }
+    .btn-challenge-cta:hover { background: var(--accent-hover); }
 
     /* 워너피스 스토리 배너 */
     .story-card {
-      background: linear-gradient(135deg, #f0fdf9 0%, #ffffff 55%, #f8fafc 100%);
-      border: 1px solid #ccebe1;
-      border-radius: 28px;
-      padding: 40px 38px;
-      box-shadow: var(--shadow-sm);
-      display: grid;
-      grid-template-columns: 1.35fr 0.85fr;
-      gap: 32px;
-      align-items: center;
+      background: var(--bg-white); border: 1px solid var(--border); border-radius: 24px;
+      padding: 40px 36px; box-shadow: var(--shadow-sm);
+      display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 32px; align-items: center;
     }
-    .story-badge {
-      display: inline-block;
-      background: #ffffff;
-      border: 1px solid var(--accent-border);
-      color: var(--accent);
-      font-size: 12.5px;
-      font-weight: 800;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-    .story-card h2 {
-      font-size: 28px;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      margin-bottom: 14px;
-      line-height: 1.3;
-    }
-    .story-card p {
-      font-size: 15.5px;
-      color: var(--text-sub);
-      margin-bottom: 12px;
-      line-height: 1.7;
-      font-weight: 600;
-    }
-    .story-regions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 16px;
-    }
-    .region-chip {
-      background: #fff;
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-    .story-visual {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 20px;
-    }
-    .photo-circles {
-      position: relative;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      min-height: 170px;
-    }
-    .circle-main {
-      width: 170px;
-      height: 170px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 5px solid #fff;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
-      background: #e2e8f0;
-    }
-    .circle-sub {
-      width: 108px;
-      height: 108px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 4px solid #fff;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
-      margin-right: -28px;
-      z-index: 2;
-      background: #e2e8f0;
-    }
-    .photo-placeholder {
-      background: #ffffff;
-      border: 1px dashed #99d5c4;
-      border-radius: 20px;
-      padding: 22px 24px;
-      text-align: center;
-      max-width: 290px;
-    }
-    .photo-placeholder strong {
-      display: block;
-      font-size: 15px;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
-    .photo-placeholder span {
-      font-size: 13px;
-      color: var(--text-sub);
-    }
-    .support-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: #e6f6f0;
-      color: #0f5f58;
-      border: 1px solid #b5e4d4;
-      padding: 11px 20px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-    .support-btn:hover { background: #d5f0e6; }
+    .story-badge { display: inline-block; background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent); font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 999px; margin-bottom: 14px; }
+    .story-card h2 { font-size: 27px; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 14px; line-height: 1.32; }
+    .story-card p { font-size: 15px; color: var(--text-sub); margin-bottom: 12px; line-height: 1.72; font-weight: 600; }
+    .story-regions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .region-chip { background: var(--bg-page); border: 1px solid var(--border); padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: var(--text-main); }
+    .story-visual { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+    .photo-circles { position: relative; display: flex; align-items: flex-end; justify-content: center; min-height: 168px; }
+    .circle-main { width: 168px; height: 168px; border-radius: 50%; object-fit: cover; border: 4px solid #fff; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12); background: #e2e8f0; }
+    .circle-sub { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; border: 4px solid #fff; box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12); margin-right: -26px; z-index: 2; background: #e2e8f0; }
+    .photo-placeholder { background: var(--bg-page); border: 1px dashed var(--accent-border); border-radius: 18px; padding: 22px 24px; text-align: center; max-width: 280px; }
+    .photo-placeholder strong { display: block; font-size: 15px; color: var(--accent); margin-bottom: 6px; }
+    .photo-placeholder span { font-size: 13px; color: var(--text-sub); }
+    .support-btn { display: inline-flex; align-items: center; gap: 6px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); padding: 10px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 800; cursor: pointer; transition: background 0.15s; }
+    .support-btn:hover { background: #dcf1ea; }
 
     /* 현장 영상 갤러리 */
-    .video-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-    .video-card {
-      background: var(--bg-white);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-    }
-    .video-thumb-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #111827;
-      cursor: pointer;
-      overflow: hidden;
-    }
-    .video-thumb-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.25s;
-    }
-    .video-thumb-wrap:hover img { transform: scale(1.04); }
-    .play-btn {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: rgba(17, 24, 39, 0.8);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      padding-left: 3px;
-      border: 2px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-    }
-    .video-iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-    .video-body {
-      padding: 18px 20px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      flex: 1;
-    }
-    .video-title {
-      font-size: 16.5px;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-    .video-desc {
-      font-size: 13.5px;
-      color: var(--text-sub);
-    }
-    .video-footer {
-      margin-top: auto;
-      padding-top: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .video-tag {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-    .video-ext {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-decoration: none;
-    }
+    .video-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .video-card { background: var(--bg-white); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; }
+    .video-thumb-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #111827; cursor: pointer; overflow: hidden; }
+    .video-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.25s; }
+    .video-thumb-wrap:hover img { transform: scale(1.03); }
+    .play-btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 52px; height: 52px; border-radius: 50%; background: rgba(17, 24, 39, 0.82); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 18px; padding-left: 3px; border: 2px solid rgba(255, 255, 255, 0.9); }
+    .video-iframe { width: 100%; height: 100%; border: 0; }
+    .video-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .video-title { font-size: 16px; font-weight: 800; color: var(--text-main); }
+    .video-desc { font-size: 13.5px; color: var(--text-sub); }
+    .video-footer { margin-top: auto; padding-top: 10px; display: flex; align-items: center; justify-content: space-between; }
+    .video-tag { background: var(--accent-soft); color: var(--accent); font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+    .video-ext { font-size: 12.5px; font-weight: 700; color: var(--text-muted); text-decoration: none; }
     .video-ext:hover { color: var(--text-main); }
 
     /* 코스 현황 섹션 */
-    .era-box {
-      background: var(--bg-white);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 36px;
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 32px;
-      align-items: center;
-    }
-    .era-list {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    .era-item {
-      padding: 16px;
-      border-radius: 16px;
-      background: var(--bg-page);
-      border: 1px solid var(--border);
-    }
-    .era-item-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 4px;
-    }
-    .era-dot {
-      display: inline-block;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      margin-right: 6px;
-    }
-    .era-item strong { font-size: 15px; display: inline-flex; align-items: center; }
+    .era-box { background: var(--bg-white); border: 1px solid var(--border); border-radius: 22px; padding: 34px; display: grid; grid-template-columns: 1fr 1.2fr; gap: 30px; align-items: center; }
+    .era-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .era-item { padding: 15px; border-radius: 14px; background: var(--bg-page); border: 1px solid var(--border); }
+    .era-item-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
+    .era-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+    .era-item strong { font-size: 14.5px; display: inline-flex; align-items: center; }
     .era-item span { font-size: 13px; color: var(--text-sub); display: block; }
-    .status-pill {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-    .status-pill.live {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--accent-border);
-    }
-    .status-pill.soon {
-      background: #f3f4f6;
-      color: #6b7280;
-      border: 1px solid #d1d5db;
-    }
+    .status-pill { display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+    .status-pill.live { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+    .status-pill.soon { background: #f1f5f9; color: var(--text-muted); border: 1px solid #cbd5e1; }
 
-    /* FAQ 섹션 */
-    .faq-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .faq-item {
-      background: var(--bg-white);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px 24px;
-    }
-    .faq-q {
-      font-size: 16px;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-    .faq-a {
-      font-size: 14.5px;
-      color: var(--text-sub);
-      line-height: 1.65;
-    }
-    .faq-explore-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      color: var(--accent);
-      font-weight: 800;
-      text-decoration: underline;
-      margin-left: 4px;
-    }
+    /* FAQ */
+    .faq-list { display: flex; flex-direction: column; gap: 12px; }
+    .faq-item { background: var(--bg-white); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; }
+    .faq-q { font-size: 15.5px; font-weight: 800; margin-bottom: 8px; }
+    .faq-a { font-size: 14.5px; color: var(--text-sub); line-height: 1.65; }
+    .faq-explore-link { display: inline-flex; align-items: center; color: var(--accent); font-weight: 800; text-decoration: underline; margin-left: 4px; }
 
-    /* 하단 CTA 배너 */
-    .bottom-cta {
-      background: var(--primary);
-      color: #fff;
-      border-radius: 28px;
-      padding: 52px 28px;
-      text-align: center;
-      margin-bottom: 60px;
-    }
-    .bottom-cta h2 {
-      font-size: 30px;
-      font-weight: 900;
-      margin-bottom: 12px;
-    }
-    .bottom-cta p {
-      color: #cbd5e1;
-      font-size: 16px;
-      margin-bottom: 26px;
-    }
-    .bottom-cta-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-    }
-    .btn-white {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #fff;
-      color: var(--primary);
-      text-decoration: none;
-      padding: 15px 26px;
-      border-radius: 14px;
-      font-size: 16px;
-      font-weight: 800;
-    }
-    .btn-outline-white {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.1);
-      color: #ffffff;
-      border: 1.5px solid rgba(255, 255, 255, 0.35);
-      text-decoration: none;
-      padding: 14px 24px;
-      border-radius: 14px;
-      font-size: 15.5px;
-      font-weight: 800;
-      transition: background 0.15s;
-    }
-    .btn-outline-white:hover { background: rgba(255, 255, 255, 0.18); }
+    /* 하단 CTA */
+    .bottom-cta { background: var(--primary); color: #fff; border-radius: 24px; padding: 48px 26px; text-align: center; margin-bottom: 56px; }
+    .bottom-cta h2 { font-size: 28px; font-weight: 900; margin-bottom: 10px; }
+    .bottom-cta p { color: #d1d5db; font-size: 15.5px; margin-bottom: 24px; }
+    .bottom-cta-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
+    .btn-white { display: inline-flex; align-items: center; background: #fff; color: var(--primary); text-decoration: none; padding: 14px 24px; border-radius: 12px; font-size: 15px; font-weight: 800; }
+    .btn-outline-white { display: inline-flex; align-items: center; background: rgba(255, 255, 255, 0.08); color: #ffffff; border: 1.5px solid rgba(255, 255, 255, 0.35); text-decoration: none; padding: 13px 22px; border-radius: 12px; font-size: 15px; font-weight: 800; }
+    .btn-outline-white:hover { background: rgba(255, 255, 255, 0.16); }
 
     /* 푸터 */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 32px 20px;
-      text-align: center;
-      font-size: 13.5px;
-      color: var(--text-muted);
-      background: #fff;
-    }
+    footer { border-top: 1px solid var(--border); padding: 32px 20px; text-align: center; font-size: 13.5px; color: var(--text-muted); background: #fff; }
+    .footer-meta { font-size: 12.5px; margin-top: 6px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 10px; }
+    .footer-privacy-link { color: var(--text-sub); font-weight: 700; text-decoration: underline; }
+    .footer-privacy-link:hover { color: var(--text-main); }
 
     /* 모달 */
-    .modal-bg {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 1000;
-    }
+    .modal-bg { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000; }
     .modal-bg.open { display: flex; }
-    .modal-card {
-      background: #fff;
-      width: 100%;
-      max-width: 460px;
-      border-radius: 22px;
-      padding: 26px;
-      box-shadow: var(--shadow-lg);
-    }
-    .modal-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-    .modal-top h3 { font-size: 18px; font-weight: 800; }
-    .modal-close {
-      background: none;
-      border: none;
-      font-size: 20px;
-      cursor: pointer;
-      color: var(--text-muted);
-    }
-    .guide-box {
-      background: var(--bg-page);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
-      font-size: 13.5px;
-    }
+    .modal-card { background: #fff; width: 100%; max-width: 460px; border-radius: 20px; padding: 24px; box-shadow: var(--shadow-lg); }
+    .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-top h3 { font-size: 17.5px; font-weight: 800; }
+    .modal-close { background: none; border: none; font-size: 20px; cursor: pointer; color: var(--text-muted); }
+    .guide-box { background: var(--bg-page); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; font-size: 13.5px; }
     .guide-box strong { display: block; margin-bottom: 4px; color: var(--text-main); }
     .guide-box p { color: var(--text-sub); line-height: 1.6; }
 
-    @media (max-width: 1024px) {
-      .challenge-step-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
+    @media (max-width: 1024px) { .challenge-step-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 900px) {
-      .nav-inner { padding: 0 12px; height: 62px; }
-      .brand img { height: 32px; }
-      .brand-name { font-size: 16.5px; }
+      .nav-inner { padding: 0 12px; height: 60px; }
+      .brand img { height: 30px; }
+      .brand-name { font-size: 16px; }
       .nav-links { display: none; }
       .nav-actions { gap: 6px; }
-      .nav-challenge-mobile { display: inline-flex; padding: 7px 10px; font-size: 12.5px; }
-      .nav-cta { padding: 8px 12px; font-size: 12.5px; }
+      .nav-challenge-mobile { display: inline-flex; padding: 7px 10px; font-size: 12px; }
+      .nav-cta { padding: 8px 12px; font-size: 12px; }
 
-      .hero {
-        grid-template-columns: 1fr;
-        padding-top: 36px;
-        text-align: center;
-      }
-      .hero h1 { font-size: 33px; }
+      .hero { grid-template-columns: 1fr; padding-top: 36px; text-align: center; }
+      .hero h1 { font-size: 32px; }
       .hero-desc { margin: 0 auto 22px; }
       .hero-metrics { margin: 0 auto 22px; }
       .hero-actions, .hero-checks { justify-content: center; }
       .feature-grid, .video-grid { grid-template-columns: 1fr; }
 
-      /* 모바일 전용: 4단계 카드 쌓기 효과 (position: sticky) */
-      .challenge-guide-wrap { padding: 28px 18px; }
-      .challenge-step-grid {
-        display: flex;
-        flex-direction: column;
-        gap: 18px;
-        padding-bottom: 12px;
-      }
-      .challenge-step-card {
-        position: sticky;
-        background: #ffffff;
-        box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.07), 0 10px 24px rgba(15, 23, 42, 0.08);
-        border: 1px solid #d1e7dd;
-      }
-      .challenge-step-card:nth-child(1) { top: 76px; z-index: 1; }
-      .challenge-step-card:nth-child(2) { top: 88px; z-index: 2; }
-      .challenge-step-card:nth-child(3) { top: 100px; z-index: 3; }
-      .challenge-step-card:nth-child(4) { top: 112px; z-index: 4; }
+      /* 모바일 전용: 4단계 카드 쌓기 효과 유지 */
+      .challenge-guide-wrap { padding: 26px 18px; }
+      .challenge-step-grid { display: flex; flex-direction: column; gap: 16px; padding-bottom: 10px; }
+      .challenge-step-card { position: sticky; background: #fff; box-shadow: 0 -4px 14px rgba(15, 23, 42, 0.06), 0 8px 20px rgba(15, 23, 42, 0.07); border: 1px solid #d1e7dd; }
+      .challenge-step-card:nth-child(1) { top: 74px; z-index: 1; }
+      .challenge-step-card:nth-child(2) { top: 86px; z-index: 2; }
+      .challenge-step-card:nth-child(3) { top: 98px; z-index: 3; }
+      .challenge-step-card:nth-child(4) { top: 110px; z-index: 4; }
 
-      .story-card { grid-template-columns: 1fr; padding: 28px 22px; }
-      .era-box { grid-template-columns: 1fr; padding: 24px; }
+      .story-card { grid-template-columns: 1fr; padding: 26px 20px; }
+      .era-box { grid-template-columns: 1fr; padding: 24px 20px; }
       .era-list { grid-template-columns: 1fr; }
       .float-tag { display: none; }
     }
-
+    @media (max-width: 480px) {
+      .section { padding: 48px 16px; }
+      .section-title { font-size: 24px; }
+      .hero { padding: 28px 16px 56px; }
+      .hero h1 { font-size: 28px; }
+      .btn-primary, .btn-secondary { width: 100%; }
+    }
     @media (max-width: 390px) {
       .nav-inner { padding: 0 10px; gap: 6px; }
       .brand { gap: 6px; }
-      .brand img { height: 28px; }
-      .brand-name { font-size: 15px; }
-      .nav-challenge-mobile { padding: 6px 8px; font-size: 12px; }
-      .nav-cta { padding: 7px 10px; font-size: 12px; }
+      .brand img { height: 26px; }
+      .brand-name { font-size: 14.5px; }
+      .nav-challenge-mobile { padding: 6px 8px; font-size: 11.5px; }
+      .nav-cta { padding: 7px 10px; font-size: 11.5px; }
       .hero-metrics { gap: 8px; }
       .metric-card { padding: 10px 11px; }
-      .metric-value { font-size: 14px; }
+      .metric-value { font-size: 13.5px; }
     }
   </style>
 </head>
@@ -1115,12 +370,7 @@
   <header class="nav">
     <div class="nav-inner">
       <a class="brand" href="#">
-        <img
-          src="마커이미지/여기로.png"
-          alt="여기로 로고"
-          data-idx="0"
-          onerror="fallbackLogo(this)"
-        />
+        <img src="마커이미지/yeogiro-logo.webp" alt="여기로 로고" data-idx="0" onerror="fallbackLogo(this)" />
         <span class="brand-name">여기로</span>
       </a>
       <nav class="nav-links">
@@ -1132,11 +382,10 @@
         <a href="#faq">FAQ</a>
       </nav>
       <div class="nav-actions">
-        <a class="nav-challenge-mobile" href="#peace-challenge">👣 평화 잇기</a>
+        <a class="nav-challenge-mobile" href="#peace-challenge">평화 잇기</a>
         <a class="nav-cta" href="map.html">챌린지 시작하기</a>
       </div>
     </div>
-    <!-- 읽기 진행 막대 (PC · 모바일 공통) -->
     <div class="read-progress-track" aria-hidden="true">
       <div class="read-progress-bar" id="readProgressBar"></div>
     </div>
@@ -1152,7 +401,6 @@
         일상 속 걷기와 러닝 기록을 쌓아 전국의 평화·역사 현장을 실제 도로 경로로 이어 걷고 가상 도장을 모아보세요.
       </p>
 
-      <!-- 3초 이해 핵심 숫자 카드 -->
       <div class="hero-metrics">
         <div class="metric-card">
           <div class="metric-label">평화의 소녀상 코스</div>
@@ -1173,12 +421,12 @@
       </div>
 
       <div class="hero-actions">
-        <a class="btn-primary" href="map.html">👣 평화 잇기 챌린지 시작하기</a>
-        <a class="btn-secondary" href="map.html?mode=explore">🗺️ 일반 지도 바로 보기</a>
-        <button class="btn-secondary" onclick="openModal('installModal')">📱 스마트폰 앱처럼 설치</button>
+        <a class="btn-primary" href="map.html">평화 잇기 챌린지 시작하기</a>
+        <a class="btn-secondary" href="map.html?mode=explore">일반 지도 바로 보기</a>
+        <button class="btn-secondary" onclick="openModal('installModal')">스마트폰 앱처럼 설치</button>
       </div>
       <p class="hero-mode-hint">
-        💡 별도 가입 없이 평화 잇기 챌린지와 일반 지도를 자유롭게 오가며 이용할 수 있습니다.
+        별도 가입 없이 평화 잇기 챌린지와 일반 지도를 자유롭게 오가며 이용할 수 있습니다.
       </p>
       <div class="hero-checks">
         <span><i>✓</i> 완전 무료 이용</span>
@@ -1189,13 +437,13 @@
     </div>
 
     <!-- 스마트폰 미리보기 -->
-    <div class="phone-stage">
-      <div class="float-tag tag-top">📍 소녀상 160 · 한국전쟁 609 · DMZ 34코스</div>
+    <div class="phone-stage reveal-up">
+      <div class="float-tag tag-top">소녀상 160 · 한국전쟁 609 · DMZ 34코스</div>
       <div class="phone-frame">
         <div class="phone-screen">
           <div class="mock-header">
             <span class="mock-title">여기로 평화 잇기</span>
-            <span class="mock-pill">👣 챌린지</span>
+            <span class="mock-pill">챌린지</span>
           </div>
           <div class="mock-map">
             <div class="mock-grid"></div>
@@ -1211,12 +459,12 @@
           </div>
         </div>
       </div>
-      <div class="float-tag tag-bottom">🏅 목표 기간 완주 시 가상 도장 획득</div>
+      <div class="float-tag tag-bottom">목표 기간 완주 시 가상 도장 획득</div>
     </div>
   </section>
 
   <!-- 주요 기능 섹션 -->
-  <section class="section" id="features">
+  <section class="section reveal-up" id="features">
     <div class="section-label">이런 점이 달라요</div>
     <h2 class="section-title">일상의 발걸음으로 역사의 현장을 잇는 방법</h2>
     <p class="section-sub">
@@ -1224,17 +472,17 @@
     </p>
     <div class="feature-grid">
       <div class="feature-card">
-        <div class="feature-icon">🧭</div>
+        <div class="feature-num">01</div>
         <h3>출발 기준점 &amp; 실제 도로 경로</h3>
         <p>현재 GPS, 주소 검색, 지도 클릭으로 내 출발 기준점을 정하면 평화의 소녀상 160곳, 한국전쟁 추모 현장 609곳, DMZ 평화의 길 34개 코스(약 493.7km)가 실제 도로 경로로 연결됩니다.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">👣</div>
+        <div class="feature-num">02</div>
         <h3>걸음·러닝 기록 &amp; 이월 거리</h3>
         <p>오늘 걸은 걸음 수(보폭 70cm 자동 환산)나 뛴 거리(km)를 입력하면 내 아바타가 도로 위를 이동합니다. 목표 거리를 넘겨도 초과 거리는 다음 구간으로 자동 이월됩니다.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">🏅</div>
+        <div class="feature-num">03</div>
         <h3>도장첩 &amp; JSON 기록 백업</h3>
         <p>목적지 도착 시 가상 도장과 현장 해설이 도장첩에 쌓입니다. 로그인 없이도 JSON 백업·불러오기로 내 기록을 안전하게 보관할 수 있습니다. (현장 제보: 준비중)</p>
       </div>
@@ -1242,7 +490,7 @@
   </section>
 
   <!-- 평화 잇기 챌린지 안내 섹션 -->
-  <section class="section" id="peace-challenge" style="padding-top: 16px;">
+  <section class="section reveal-up" id="peace-challenge" style="padding-top: 16px;">
     <div class="challenge-guide-wrap">
       <span class="challenge-new-badge">평화 잇기 챌린지 이용 안내</span>
       <h2 class="section-title">매일의 발걸음으로 전국의 평화 현장을 하나로 이어보세요</h2>
@@ -1256,34 +504,31 @@
           <h3>출발 기준점 정하기</h3>
           <p><strong>[챌린지 시작하기]</strong>로 들어간 뒤, 현재 GPS·주소 검색·지도 클릭으로 내 출발 기준점을 설정하세요. (로그인·비밀번호 없이 누구나 무료)</p>
         </div>
-
         <div class="challenge-step-card">
           <span class="step-chip">STEP 2</span>
           <h3>코스 &amp; 목표 기간 정하기</h3>
           <p>평화의 소녀상(160곳), 한국전쟁 추모 현장(609곳), DMZ 평화의 길 <strong>약 493.7km (34개 코스)</strong> 중 코스를 고르고 목표 기간(1일~100일)을 설정하세요.</p>
         </div>
-
         <div class="challenge-step-card">
           <span class="step-chip">STEP 3</span>
           <h3>발걸음으로 현장 잇기</h3>
-          <p>오늘 걸은 걸음 수(🚶)나 뛴 거리(🏃 km)를 입력하면 실제 도로를 따라 내 발자국이 이어지며, 남은 거리는 다음 목적지로 자동 이월됩니다.</p>
+          <p>오늘 걸은 걸음 수나 뛴 거리(km)를 입력하면 실제 도로를 따라 내 발자국이 이어지며, 남은 거리는 다음 목적지로 자동 이월됩니다.</p>
         </div>
-
         <div class="challenge-step-card">
           <span class="step-chip">STEP 4</span>
           <h3>가상 도장첩 &amp; 기록 백업</h3>
-          <p>목표 거리에 도달하면 가상 도장(현장 방문 인증 시 금색 특별 도장)을 획득합니다. <strong>랭킹 준비 중(시범 운영·데모) — 지금은 내 기록과 경쟁</strong>하며 JSON 백업으로 기록을 보관하세요.</p>
+          <p>목표 거리에 도달하면 평화 도장(현장 방문 인증 시 금색 기억 도장)을 획득합니다. <strong>랭킹 준비 중(시범 운영·데모) — 지금은 내 기록과 경쟁</strong>하며 JSON 백업으로 기록을 보관하세요.</p>
         </div>
       </div>
 
       <div class="challenge-cta-row">
-        <a class="btn-challenge-cta" href="map.html">👣 평화 잇기 챌린지 시작하기</a>
+        <a class="btn-challenge-cta" href="map.html">평화 잇기 챌린지 시작하기</a>
       </div>
     </div>
   </section>
 
   <!-- 워너피스 활동 스토리 섹션 -->
-  <section class="section" id="wannapeace" style="padding-top: 20px;">
+  <section class="section reveal-up" id="wannapeace" style="padding-top: 20px;">
     <div class="story-card">
       <div>
         <span class="story-badge">워너피스 활동 스토리</span>
@@ -1298,14 +543,13 @@
           앞으로도 &lt;워너피스&gt;는 <strong>매년 전국 곳곳을 찾아다니며 안내 팻말을 계속 세우고 기록해 나가겠습니다.</strong>
         </p>
         <div class="story-regions">
-          <span class="region-chip">📍 강화 팻말 설치 완료</span>
-          <span class="region-chip">📍 용인 팻말 설치 완료</span>
-          <span class="region-chip">📍 여주 팻말 설치 완료</span>
-          <span class="region-chip">🌱 매년 전국 확대 예정</span>
+          <span class="region-chip">강화 팻말 설치 완료</span>
+          <span class="region-chip">용인 팻말 설치 완료</span>
+          <span class="region-chip">여주 팻말 설치 완료</span>
+          <span class="region-chip">매년 전국 확대 예정</span>
         </div>
       </div>
 
-      <!-- 구글 시트 연동 동그란 활동 사진 + 운영비 응원하기(준비중) 버튼 -->
       <div class="story-visual">
         <div class="photo-circles" id="activityPhotosContainer">
           <div class="photo-placeholder">
@@ -1314,14 +558,14 @@
           </div>
         </div>
         <button class="support-btn" onclick="openModal('supportModal')">
-          ☕ 운영비 응원하기 (준비중)
+          운영비 응원하기 (준비중)
         </button>
       </div>
     </div>
   </section>
 
-  <!-- 워너피스 팻말 설치 현장 영상 섹션 (구글 시트 자동 연동) -->
-  <section class="section" id="videos" style="padding-top: 24px;">
+  <!-- 워너피스 팻말 설치 현장 영상 섹션 -->
+  <section class="section reveal-up" id="videos" style="padding-top: 24px;">
     <div class="section-label">현장 기록 영상</div>
     <h2 class="section-title">워너피스 팻말 설치 현장 영상</h2>
     <p class="section-sub">
@@ -1331,7 +575,7 @@
   </section>
 
   <!-- 코스 현황 안내 -->
-  <section class="section" id="eras">
+  <section class="section reveal-up" id="eras">
     <div class="era-box">
       <div>
         <div class="section-label">코스 현황</div>
@@ -1343,14 +587,14 @@
       <div class="era-list">
         <div class="era-item">
           <div class="era-item-head">
-            <strong><i class="era-dot" style="background:#7c3aed;"></i>평화의 소녀상</strong>
+            <strong><i class="era-dot" style="background:#334155;"></i>평화의 소녀상</strong>
             <span class="status-pill live">160곳 운영 중</span>
           </div>
           <span>전국 곳곳에 세워진 평화와 인권의 상징 (약 4,366km)</span>
         </div>
         <div class="era-item">
           <div class="era-item-head">
-            <strong><i class="era-dot" style="background:#dc2626;"></i>한국전쟁</strong>
+            <strong><i class="era-dot" style="background:#b91c1c;"></i>한국전쟁</strong>
             <span class="status-pill live">609곳 운영 중</span>
           </div>
           <span>민간인 희생지, 위령비, 팻말 설치 추모 현장</span>
@@ -1374,7 +618,7 @@
   </section>
 
   <!-- 자주 묻는 질문 -->
-  <section class="section" id="faq">
+  <section class="section reveal-up" id="faq">
     <div class="section-label">FAQ</div>
     <h2 class="section-title">자주 묻는 질문</h2>
     <div class="faq-list">
@@ -1390,34 +634,40 @@
         <div class="faq-q">Q. 일반 지도에서 현장을 둘러보거나 길찾기를 할 수 있나요?</div>
         <div class="faq-a">
           일반 지도는 지금 바로 이용할 수 있습니다. <strong>일반 지도 바로 보기</strong> 버튼으로 들어가면 평화의 소녀상 160곳·한국전쟁 추모 현장 609곳·DMZ 평화의 길 34개 코스(약 493.7km)를 지도에서 자유롭게 살펴보고, 핀을 눌러 현장 해설·사진·영상 링크와 카카오맵·네이버지도·구글지도 길찾기를 이용할 수 있습니다. 현장 제보는 준비중입니다.
-          <a class="faq-explore-link" href="map.html?mode=explore">🗺️ 일반 지도 바로 보기 →</a>
+          <a class="faq-explore-link" href="map.html?mode=explore">일반 지도 바로 보기 →</a>
         </div>
       </div>
     </div>
   </section>
 
   <!-- 하단 배너 -->
-  <section class="section" style="padding-top: 10px;">
+  <section class="section reveal-up" style="padding-top: 10px;">
     <div class="bottom-cta">
       <h2>지금 바로 기억의 길을 이어 걸어보세요</h2>
       <p>평화의 소녀상 160곳, 한국전쟁 추모 현장 609곳, DMZ 평화의 길 약 493.7km (34개 코스)가 기다리고 있습니다.</p>
       <div class="bottom-cta-actions">
-        <a class="btn-white" href="map.html">👣 평화 잇기 챌린지 시작하기</a>
-        <a class="btn-outline-white" href="map.html?mode=explore">🗺️ 일반 지도 바로 보기</a>
+        <a class="btn-white" href="map.html">평화 잇기 챌린지 시작하기</a>
+        <a class="btn-outline-white" href="map.html?mode=explore">일반 지도 바로 보기</a>
       </div>
     </div>
   </section>
 
   <footer>
-    <strong>여기로</strong> · &lt;여&gt;기 한국현대사의 아픈 &lt;기&gt;억이 있는 길(路)<br />
-    <span style="font-size: 12.5px;">청년 동아리 &lt;워너피스&gt; 평화·역사 현장 기록 프로젝트 · 운영비 응원하기(준비중)</span>
+    <strong>여기로</strong> · &lt;여&gt;기 한국현대사의 아픈 &lt;기&gt;억이 있는 길(路)
+    <div class="footer-meta">
+      <span>청년 동아리 &lt;워너피스&gt; 평화·역사 현장 기록 프로젝트</span>
+      <span>·</span>
+      <span>운영비 응원하기 (준비중)</span>
+      <span>·</span>
+      <a class="footer-privacy-link" href="privacy.html">개인정보처리방침</a>
+    </div>
   </footer>
 
   <!-- 스마트폰 앱처럼 설치 안내 모달 -->
   <div class="modal-bg" id="installModal" onclick="if(event.target===this) closeModal('installModal')">
     <div class="modal-card">
       <div class="modal-top">
-        <h3>📱 스마트폰 홈 화면에 앱처럼 추가</h3>
+        <h3>스마트폰 홈 화면에 앱처럼 추가</h3>
         <button class="modal-close" onclick="closeModal('installModal')">✕</button>
       </div>
       <div class="guide-box">
@@ -1436,12 +686,12 @@
   <div class="modal-bg" id="supportModal" onclick="if(event.target===this) closeModal('supportModal')">
     <div class="modal-card">
       <div class="modal-top">
-        <h3>☕ 운영비 응원하기 (준비중)</h3>
+        <h3>운영비 응원하기 (준비중)</h3>
         <button class="modal-close" onclick="closeModal('supportModal')">✕</button>
       </div>
       <div class="guide-box" style="margin-bottom: 16px;">
         <strong>여기로 운영비 응원 안내</strong>
-        <p>여기로는 무료예요. 운영비 응원하기(커피 한 잔: 1,000·2,000·5,000원)는 준비 중이며 순수 선택 사항입니다. 세액공제 등 세제 혜택이 없고 디지털 특전이나 보상도 없습니다. 앱 출시 시 Google Play 인앱결제, 웹은 사업용 계좌 안내(예금주: 평화교육연구소 윤슬)로 운영됩니다.</p>
+        <p>여기로는 무료예요. 운영비 응원하기(커피 한 잔: 1,000·2,000·5,000원)는 준비 중이며 순수 선택 사항입니다. 세제 혜택이나 디지털 특전·보상은 제공되지 않습니다. 앱 출시 시 Google Play 인앱결제, 웹은 사업용 계좌 안내(예금주: 평화교육연구소 윤슬)로 운영됩니다.</p>
       </div>
       <button class="btn-primary" style="width:100%; padding:13px; border:none; cursor:pointer;" onclick="closeModal('supportModal')">확인</button>
     </div>
@@ -1452,43 +702,24 @@
     const MEDIA_SHEET_CSV_URL =
       'https://docs.google.com/spreadsheets/d/1HjzNAUecNqMLJXI-AGbMXjuHU5i2XNncz0nhRYiE2wc/gviz/tq?tqx=out:csv';
 
-    // 시트 공유 설정 전에도 바로 보이도록 넣어둔 기본 영상 3편
     const FALLBACK_VIDEOS = [
-      {
-        title: '강화지역 민간인 희생자 추모비',
-        desc: '워너피스 팻말 설치 현장 기록',
-        link: 'https://youtu.be/R5ES19SCLxI'
-      },
-      {
-        title: '용인지역 부역혐의자 학살터',
-        desc: '워너피스 팻말 설치 현장 기록',
-        link: 'https://youtu.be/27Z-RP3S15g'
-      },
-      {
-        title: '여주 양섬 평화공원·추모비',
-        desc: '워너피스 팻말 설치 현장 기록',
-        link: 'https://youtu.be/5P8yGRfQziw'
-      }
+      { title: '강화지역 민간인 희생자 추모비', desc: '워너피스 팻말 설치 현장 기록', link: 'https://youtu.be/R5ES19SCLxI' },
+      { title: '용인지역 부역혐의자 학살터', desc: '워너피스 팻말 설치 현장 기록', link: 'https://youtu.be/27Z-RP3S15g' },
+      { title: '여주 양섬 평화공원·추모비', desc: '워너피스 팻말 설치 현장 기록', link: 'https://youtu.be/5P8yGRfQziw' }
     ];
 
-    const LOGO_PATHS = ['마커이미지/여기로.png', '여기로.png'];
+    const LOGO_PATHS = ['마커이미지/yeogiro-logo.webp', '마커이미지/여기로.png', '여기로.png'];
     function fallbackLogo(img) {
       const next = Number(img.dataset.idx || 0) + 1;
-      if (next < LOGO_PATHS.length) {
-        img.dataset.idx = next;
-        img.src = LOGO_PATHS[next];
-      } else {
-        img.outerHTML = '<div class="brand-fallback">路</div>';
-      }
+      if (next < LOGO_PATHS.length) { img.dataset.idx = next; img.src = LOGO_PATHS[next]; }
+      else { img.outerHTML = '<div class="brand-fallback">路</div>'; }
     }
 
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
-    // CSV 파싱 (따옴표/줄바꿈 안전 처리)
     function parseCSV(text) {
-      const rows = [];
-      let row = [], cell = '', inQuotes = false;
+      const rows = []; let row = [], cell = '', inQuotes = false;
       for (let i = 0; i < text.length; i++) {
         const ch = text[i], next = text[i + 1];
         if (inQuotes) {
@@ -1506,65 +737,38 @@
           } else cell += ch;
         }
       }
-      if (cell.length > 0 || row.length > 0) {
-        row.push(cell.trim());
-        if (row.some(v => v !== '')) rows.push(row);
-      }
+      if (cell.length > 0 || row.length > 0) { row.push(cell.trim()); if (row.some(v => v !== '')) rows.push(row); }
       return rows;
     }
 
-    // 구글 드라이브 사진 공유 링크를 실제 이미지 주소로 변환
     function toDirectImageUrl(rawUrl) {
-      const url = (rawUrl || '').trim();
-      if (!url) return '';
-      const driveMatch = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-      if (driveMatch) {
-        return `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w1000`;
-      }
-      return url;
+      const url = (rawUrl || '').trim(); if (!url) return '';
+      const m = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      return m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1000` : url;
     }
 
-    // 유튜브 URL에서 영상 ID 추출
     function extractYouTubeId(rawUrl) {
-      const url = (rawUrl || '').trim();
-      const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
+      const m = (rawUrl || '').trim().match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
       return m ? m[1] : '';
     }
 
     function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    // 동그란 활동 사진 렌더링
     function renderActivityPhotos(photos) {
       const box = document.getElementById('activityPhotosContainer');
-      const valid = photos
-        .map(p => ({ ...p, imgUrl: toDirectImageUrl(p.link) }))
-        .filter(p => p.imgUrl);
-
-      if (valid.length === 0) return;
-
-      if (valid.length === 1) {
-        box.innerHTML = `<img class="circle-main" src="${escapeHtml(valid[0].imgUrl)}" alt="${escapeHtml(valid[0].title)}" />`;
-      } else {
-        box.innerHTML = `
-          <img class="circle-sub" src="${escapeHtml(valid[1].imgUrl)}" alt="${escapeHtml(valid[1].title)}" />
-          <img class="circle-main" src="${escapeHtml(valid[0].imgUrl)}" alt="${escapeHtml(valid[0].title)}" />
-        `;
-      }
+      const valid = photos.map(p => ({ ...p, imgUrl: toDirectImageUrl(p.link) })).filter(p => p.imgUrl);
+      if (!valid.length) return;
+      box.innerHTML = valid.length === 1
+        ? `<img class="circle-main" src="${escapeHtml(valid[0].imgUrl)}" alt="${escapeHtml(valid[0].title)}" />`
+        : `<img class="circle-sub" src="${escapeHtml(valid[1].imgUrl)}" alt="${escapeHtml(valid[1].title)}" /><img class="circle-main" src="${escapeHtml(valid[0].imgUrl)}" alt="${escapeHtml(valid[0].title)}" />`;
     }
 
-    // 유튜브 현장 영상 카드 렌더링
     function renderVideos(videos) {
       const grid = document.getElementById('videoGrid');
-      const valid = videos
-        .map(v => ({ ...v, ytId: extractYouTubeId(v.link) }))
-        .filter(v => v.ytId);
-
-      const list = valid.length > 0 ? valid : FALLBACK_VIDEOS.map(v => ({ ...v, ytId: extractYouTubeId(v.link) }));
-
+      const valid = videos.map(v => ({ ...v, ytId: extractYouTubeId(v.link) })).filter(v => v.ytId);
+      const list = valid.length ? valid : FALLBACK_VIDEOS.map(v => ({ ...v, ytId: extractYouTubeId(v.link) }));
       grid.innerHTML = list.map((v, idx) => `
         <div class="video-card">
           <div class="video-thumb-wrap" id="vwrap-${idx}" onclick="playVideo(${idx}, '${v.ytId}')">
@@ -1584,54 +788,31 @@
     }
 
     function playVideo(idx, ytId) {
-      const wrap = document.getElementById(`vwrap-${idx}`);
-      if (!wrap) return;
+      const wrap = document.getElementById(`vwrap-${idx}`); if (!wrap) return;
       wrap.onclick = null;
-      wrap.innerHTML = `
-        <iframe class="video-iframe"
-          src="https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0"
-          title="현장 기록 영상"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen>
-        </iframe>
-      `;
+      wrap.innerHTML = `<iframe class="video-iframe" src="https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0" title="현장 기록 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
     }
 
-    // 페이지 열릴 때 구글 시트에서 최신 사진·영상 자동 불러오기
     async function loadHomepageMedia() {
       renderVideos(FALLBACK_VIDEOS);
       try {
         const res = await fetch(`${MEDIA_SHEET_CSV_URL}&_t=${Date.now()}`, { cache: 'no-store' });
         if (!res.ok) return;
-        const text = await res.text();
-        if (text.trim().startsWith('<')) return;
-
-        const rows = parseCSV(text);
-        if (rows.length < 2) return;
-
-        const photos = [];
-        const videos = [];
-
+        const text = await res.text(); if (text.trim().startsWith('<')) return;
+        const rows = parseCSV(text); if (rows.length < 2) return;
+        const photos = [], videos = [];
         for (let i = 1; i < rows.length; i++) {
           const [type, title, desc, link, visible] = rows[i];
-          if ((visible || '').includes('숨김')) continue;
-          if (!link) continue;
-
-          if ((type || '').includes('사진')) {
-            photos.push({ title, desc, link });
-          } else if ((type || '').includes('영상')) {
-            videos.push({ title, desc, link });
-          }
+          if ((visible || '').includes('숨김') || !link) continue;
+          if ((type || '').includes('사진')) photos.push({ title, desc, link });
+          else if ((type || '').includes('영상')) videos.push({ title, desc, link });
         }
-
-        if (photos.length > 0) renderActivityPhotos(photos);
-        if (videos.length > 0) renderVideos(videos);
-      } catch (err) {
-        console.warn('홈페이지 미디어 시트 불러오기 대기 중:', err);
-      }
+        if (photos.length) renderActivityPhotos(photos);
+        if (videos.length) renderVideos(videos);
+      } catch (err) {}
     }
 
-    // 가벼운 스크롤 효과 (읽기 진행 막대 + 글자 채우기)
+    // 기존 스크롤 진행 막대 + 글자 채우기 효과 유지
     (function initScrollEffects() {
       const progressBar = document.getElementById('readProgressBar');
       const fillEls = Array.from(document.querySelectorAll('.scroll-fill-text'));
@@ -1642,32 +823,31 @@
         const scrollTop = window.scrollY || document.documentElement.scrollTop;
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
         const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
-        if (progressBar) {
-          progressBar.style.width = `${pct.toFixed(2)}%`;
-        }
+        if (progressBar) progressBar.style.width = `${pct.toFixed(2)}%`;
 
-        const vh = window.innerHeight || 800;
-        const startLine = vh * 0.9;
-        const endLine = vh * 0.42;
-
+        const vh = window.innerHeight || 800, startLine = vh * 0.9, endLine = vh * 0.42;
         fillEls.forEach(el => {
           const rect = el.getBoundingClientRect();
-          const raw = (startLine - rect.top) / (startLine - endLine);
-          const clamped = Math.min(1, Math.max(0, raw));
+          const clamped = Math.min(1, Math.max(0, (startLine - rect.top) / (startLine - endLine)));
           el.style.setProperty('--fill-pct', `${(clamped * 100).toFixed(1)}%`);
         });
       }
 
-      function requestTick() {
-        if (!ticking) {
-          ticking = true;
-          window.requestAnimationFrame(updateOnScroll);
-        }
-      }
-
+      function requestTick() { if (!ticking) { ticking = true; window.requestAnimationFrame(updateOnScroll); } }
       window.addEventListener('scroll', requestTick, { passive: true });
       window.addEventListener('resize', requestTick, { passive: true });
       updateOnScroll();
+
+      // 절제된 등장 모션 (prefers-reduced-motion 준수)
+      const revealEls = document.querySelectorAll('.reveal-up');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } });
+        }, { threshold: 0.08 });
+        revealEls.forEach(el => io.observe(el));
+      } else {
+        revealEls.forEach(el => el.classList.add('is-visible'));
+      }
     })();
 
     loadHomepageMedia();

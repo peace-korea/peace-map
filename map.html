@@ -272,6 +272,69 @@
       .mode-tab .full-label { display: none; } .mode-tab .short-label { display: inline; }
       .btn-report, .btn-admin { padding: 6px 9px; font-size: 11.5px; }
     }
+
+    /* [수정 1] 모바일 480px 이하(390px·384px 포함): 모드 전환 탭을 2행으로 내려 겹침 완전 해소 */
+    @media (max-width: 480px) {
+      .app-header {
+        height: 96px;
+        flex-wrap: wrap;
+        align-content: center;
+        padding: 6px 10px;
+        gap: 6px;
+      }
+      .header-left {
+        display: contents;
+      }
+      .menu-btn {
+        order: 1;
+        height: 32px;
+        padding: 0 9px;
+        font-size: 12px;
+      }
+      .brand-link {
+        order: 2;
+        margin-right: auto;
+      }
+      .brand-logo-img {
+        height: 30px;
+        max-width: 68px;
+      }
+      .header-right {
+        order: 3;
+        gap: 5px;
+      }
+      .mode-switcher {
+        order: 4;
+        flex: 0 0 100%;
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .mode-tab {
+        justify-content: center;
+        padding: 6px 8px;
+        font-size: 12px;
+      }
+      .btn-report, .btn-admin {
+        padding: 6px 8px;
+        font-size: 11px;
+      }
+      .profile-pill {
+        height: 32px;
+        padding: 0 8px 0 4px;
+        font-size: 11.5px;
+      }
+      #headerNickText {
+        max-width: 72px;
+      }
+      .icon-btn {
+        height: 32px;
+        padding: 0 8px;
+      }
+      #map, .sidebar {
+        top: 96px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -681,10 +744,11 @@
     function makeMarkerIcon(eraOrCid, { isVisited = false, isGold = false, isTarget = false } = {}) {
       const s = String(eraOrCid || ''), f = (s === 'girl' || s.includes('소녀상')) ? '평화나비.png' : (s === 'war' || s.includes('한국전쟁')) ? '한국전쟁.png' : null;
       if (f) {
-        const src = cutoutCache[f] || `마커이미지/${f}`, da = cutoutCache[f] ? 'data-done="1"' : '';
+        // [수정 2] 한국전쟁.png는 루트 './한국전쟁.png'로 직접 연결해 404 콘솔 에러 제거
+        const src = cutoutCache[f] || (f === '한국전쟁.png' ? './한국전쟁.png' : `마커이미지/${f}`), da = cutoutCache[f] ? 'data-done="1"' : '';
         const b = isVisited ? `<span class="marker-done-badge ${isGold ? 'gold' : ''}">${isGold ? '🏆' : '✅'}</span>` : '';
         const r = isTarget ? '<span class="marker-target-ring"></span>' : '';
-        return L.divIcon({ className: 'custom-img-pin', iconSize: [42, 42], iconAnchor: [21, 21], html: `<div class="img-marker-wrap">${r}<img src="${src}" ${da} onload="onMkLoad(this,'${f}')" onerror="this.src='${f}'" />${b}</div>` });
+        return L.divIcon({ className: 'custom-img-pin', iconSize: [42, 42], iconAnchor: [21, 21], html: `<div class="img-marker-wrap">${r}<img src="${src}" ${da} onload="onMkLoad(this,'${f}')" onerror="this.onerror=null;this.src='./${f}'" />${b}</div>` });
       }
       if (isTarget) return L.divIcon({ className: '', html: '<div class="walk-flag-pin">🚩</div>', iconSize: [32, 32], iconAnchor: [16, 16] });
       const st = getCatStyle(eraOrCid);
@@ -946,7 +1010,6 @@
       state.stamps.unshift({ id: `st_${Date.now()}`, courseId: cid, placeId: leg.destId, placeName: leg.to.name, description: leg.to.description, distKm: leg.targetKm, targetDays: leg.targetDays, type, earnedAt: Date.now() });
       cs.pendingCarryKm = Math.max(0, Number(excessKm.toFixed(2))); cs.activeLeg = null; saveState();
       await renderChallengeAll();
-      // 축하 모달
       document.getElementById('celCarryBanner').style.display = cs.pendingCarryKm > 0 ? 'flex' : 'none';
       if (cs.pendingCarryKm > 0) document.getElementById('celCarryText').innerHTML = `✨ 남은 발걸음 <strong>${cs.pendingCarryKm.toFixed(1)}km</strong>가 대기 중입니다!`;
       document.getElementById('celEmoji').textContent = type === 'gold' ? '🏆' : '📍';
@@ -1027,7 +1090,6 @@
         };
       }
 
-      // 코스, 도장첩, 랭킹
       document.getElementById('courseListContainer').innerHTML = COURSE_DEFS.map(c => {
         const pl = getCoursePlaces(c.id), unl = c.id === 'dmz' || ((c.id === 'japanese' || c.id === 'democracy') ? pl.length >= 2 : pl.length >= 1);
         return `<button class="course-card ${cid===c.id?'active':''} ${!unl?'locked':''}" data-c="${c.id}"><div style="display:flex;justify-content:space-between;font-weight:800;margin-bottom:4px;"><span>${c.emoji} ${c.name}</span><span class="mini-badge">${unl?`${state.courses[c.id].visitedIds.length}/${pl.length}`:'준비중'}</span></div><div style="font-size:12px;color:var(--text-sub);">${c.desc}</div></button>`;
@@ -1047,7 +1109,6 @@
       const rk = [...DEMO_RANKERS, me].sort((a, b) => (b[currentRankTab] || 0) - (a[currentRankTab] || 0));
       document.getElementById('rankingListContainer').innerHTML = rk.map((r, i) => `<div class="rank-row ${r.isMe?'me':''}"><span><b>${i+1}.</b> ${escapeHtml(r.nickname)}</span><span style="font-weight:900;color:var(--accent);">${currentRankTab==='weekKm'?`${r.weekKm}km`:`${r[currentRankTab]}개`}</span></div>`).join('');
 
-      // 챌린지 지도 렌더링
       challengeLayerGroup.clearLayers();
       const org = getOrigin(cid), pts = [];
       if (cid !== 'dmz') { L.marker([state.startPoint.lat, state.startPoint.lng], { icon: L.divIcon({ className: '', html: '<div class="walk-home-pin">🏠</div>', iconSize: [32, 32], iconAnchor: [16, 16] }) }).addTo(challengeLayerGroup); pts.push([state.startPoint.lat, state.startPoint.lng]); }
@@ -1095,7 +1156,6 @@
       document.getElementById('closeExploreSidebarBtn').onclick = () => document.getElementById('exploreSidebar').classList.add('closed');
       document.getElementById('closeDetailBtn').onclick = () => document.getElementById('detailSheet').classList.remove('open');
 
-      // 일반 지도 필터 이벤트
       document.getElementById('searchInput').oninput = (e) => { searchQuery = e.target.value.trim(); renderExploreApp(); };
       document.getElementById('signOnlyCheck').onchange = (e) => { signOnly = e.target.checked; renderExploreApp(); };
       document.getElementById('memorialOnlyCheck').onchange = (e) => { memorialOnly = e.target.checked; renderExploreApp(); };
@@ -1103,7 +1163,6 @@
       document.getElementById('rightPerpCheck').onchange = (e) => { rightPerpOnly = e.target.checked; renderExploreApp(); };
       document.getElementById('refreshSheetBtn').onclick = async () => { await loadAllSheetData(true); renderExploreApp(); };
 
-      // 챌린지 탭 & 운동 입력
       document.querySelectorAll('.p-tab').forEach(b => b.onclick = () => { document.querySelectorAll('.p-tab').forEach(x => x.classList.remove('active')); b.classList.add('active'); ['questView','courseView','stampView','rankView'].forEach(id => document.getElementById(id).style.display = id === b.dataset.tab ? 'flex' : 'none'); });
       document.querySelectorAll('.im-tab').forEach(b => b.onclick = () => { document.querySelectorAll('.im-tab').forEach(x => x.classList.remove('active')); b.classList.add('active'); const w = b.dataset.im === 'walk'; document.getElementById('walkInputBox').style.display = w ? 'block' : 'none'; document.getElementById('runInputBox').style.display = w ? 'none' : 'block'; });
       document.getElementById('stepsInput').oninput = (e) => { document.getElementById('stepsKmPreview').textContent = `${(Number(e.target.value||0)*APP_CONFIG.STEP_KM).toFixed(2)} km`; };
@@ -1136,7 +1195,6 @@
       document.querySelectorAll('.layer-btn').forEach(b => b.onclick = () => { document.querySelectorAll('.layer-btn').forEach(x => x.classList.remove('active')); b.classList.add('active'); Object.values(tileLayers).forEach(l => map.removeLayer(l)); tileLayers[b.dataset.layer].addTo(map); });
       document.getElementById('fitRouteBtn').onclick = fitCurrentBounds;
 
-      // 3D 아바타 + 내 사진 모달
       let dStyle = state.profile.style, dAv = normalizeAvatar(state.profile.avatar), avTab = dAv.type, pg = { memoji: 0, sculpted: 0 };
       const draw3d = () => {
         const t = avTab === 'sculpted' ? 'sculpted' : 'memoji', max = AVATAR_COLS[t].max, tot = Math.ceil(max / 16), p = pg[t] % tot, s = p * 16 + 1, e = Math.min(max, s + 15);
@@ -1161,7 +1219,6 @@
       document.getElementById('saveProfileBtn').onclick = () => { state.profile = { nickname: document.getElementById('nickInput').value.trim() || '평화걷기꾼', style: dStyle, avatar: normalizeAvatar(dAv) }; saveState(); closeModal('profileModal'); renderChallengeAll(); showToast('저장되었습니다!'); };
       document.getElementById('resetAllBtn').onclick = async () => { if (!confirm('초기화할까요?')) return; localStorage.removeItem(APP_CONFIG.STORAGE_KEY); state = defState(); closeModal('profileModal'); await ensureActiveLeg('girl'); renderChallengeAll(); };
 
-      // 백업, 제보, 관리자, ESC 닫기
       document.getElementById('openBackupBtn').onclick = () => { document.getElementById('backupTextarea').value = JSON.stringify(state); openModal('backupModal'); };
       document.getElementById('copyBackupBtn').onclick = () => navigator.clipboard.writeText(document.getElementById('backupTextarea').value).then(() => showToast('복사되었습니다.'));
       document.getElementById('downloadBackupBtn').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' })); a.download = 'yeogiro_backup.json'; a.click(); };
